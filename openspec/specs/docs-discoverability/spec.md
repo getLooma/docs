@@ -1,7 +1,7 @@
 # docs-discoverability Specification
 
 ## Purpose
-TBD - created by archiving change docs-site. Update Purpose after archive.
+How the docs are found and read by people, search engines and AI tools: unique titles and descriptions, clean HTML, llms.txt and Markdown copies of every page, robots.txt, the sitemap, metadata and structured data, permanent redirects for removed pages, and light pages.
 
 ## Requirements
 
