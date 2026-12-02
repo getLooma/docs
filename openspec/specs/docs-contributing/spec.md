@@ -1,7 +1,7 @@
 # docs-contributing Specification
 
 ## Purpose
-TBD - created by archiving change docs-site. Update Purpose after archive.
+How people outside the Looma team propose edits to the public docs: the contributing guide, sign-off, the pull request template, issue forms, the style guide, the protected main branch, and how drafted pull requests are received.
 
 ## Requirements
 
@@ -85,9 +85,9 @@ The ruleset SHALL hold these rules:
 
 The ruleset SHALL NOT require approvals from another person. Who may merge is decided by access
 alone: only `@getLooma/dev` and the organization owners can write to the repository, so only they
-can merge, and any of them may merge their own pull request once its checks pass. A pull request
-from a docs bot `drafts/` branch is the exception: `drafted-pr` requires a team member's approval
-before it can merge.
+can merge, and any of them may merge their own pull request once its checks pass. Pull requests from docs bot
+`drafts/` branches follow the same rule: merging one is its review, and `drafted-pr` requires no
+approval.
 
 #### Scenario: The ruleset file holds the phase 1 rules
 
@@ -134,8 +134,8 @@ goes in public docs. Vale SHALL enforce the product vocabulary from a style vend
 A pull request drafted by automation SHALL come from the Looma docs bot on a branch starting
 with `drafts/`, labelled `drafted`, and SHALL pass the same `ci.yml` and the same ruleset as any
 other pull request. It is never merged by the bot; a member of `@getLooma/dev`
-reviews and merges it (by process in phase 1; enforced by the ruleset's approval rule from phase
-3, design.md D19). Its body SHALL describe the user-facing change in user terms and SHALL
+or an organization owner reviews and merges it, and merging is the review: no separate approval is
+required, because only they can merge. Its body SHALL describe the user-facing change in user terms and SHALL
 NOT link to or name a private repository, pull request, issue or person outside the docs repo.
 The docs bot SHALL NOT be able to approve or merge, and SHALL NOT be in the ruleset's bypass
 list.
@@ -146,3 +146,9 @@ list.
   `drafts/` branch
 - **THEN** it fails if the pull request lacks the `drafted` label or its body contains
   `github.com/getLooma/` links to any repository other than this one
+
+#### Scenario: A drafted pull request needs no approval
+
+- **WHEN** the `drafted-pr` job runs on a labelled `drafts/` pull request whose body links no other
+  getLooma repository, and nobody has reviewed it
+- **THEN** it passes, and only someone with write access can merge the pull request
