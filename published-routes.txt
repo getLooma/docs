@@ -9,3 +9,17 @@
 /inbox/saved-views/
 /inbox/tags/
 /inbox/conversation-settings/
+/getting-started/first-conversation/
+/getting-started/setup-wizard/
+/getting-started/sign-up/
+/issues/assign-an-issue/
+/issues/follow-and-mute-issues/
+/issues/issue-alerts/
+/issues/what-is-an-issue/
+/quality/insights-csv/
+/quality/insights/
+/quality/sla-targets/
+/quality/sla-timers/
+/self-service/chat-widget-self-service/
+/self-service/faq-entries/
+/self-service/flows/

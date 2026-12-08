@@ -7,7 +7,6 @@ export const sections = [
   { dir: 'issues', label: 'Issues' },
   { dir: 'ai', label: 'AI replies and analysis' },
   { dir: 'self-service', label: 'Self-service' },
-  { dir: 'automation', label: 'Automation' },
   { dir: 'quality', label: 'Quality and reporting' },
   { dir: 'integrations', label: 'Integrations' },
   { dir: 'team', label: 'Team and roles' },
