@@ -14,6 +14,10 @@
 /team/roles/
 /team/teams/
 /team/your-email-settings/
+/ai/conversation-analysis/
+/ai/correct-an-analysis/
+/ai/suggested-replies/
+/ai/turn-ai-on-or-off/
 /integrations/add-the-chat-widget/
 /integrations/chat-widget-conversations/
 /integrations/manage-the-chat-widget/
