@@ -21,3 +21,5 @@
 /integrations/add-the-chat-widget/
 /integrations/chat-widget-conversations/
 /integrations/manage-the-chat-widget/
+/faq/
+/privacy/how-looma-handles-data/
