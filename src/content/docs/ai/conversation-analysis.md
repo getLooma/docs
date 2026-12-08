@@ -42,9 +42,6 @@ then red.
 The requested remedy is one of **Wants a refund**, **Wants a return**, **Wants a replacement**,
 **Wants credit** or **Wants to cancel**. Nothing is shown when the customer asks for none.
 
-When the analysis marks the conversation as a safety concern, the page also shows a notice above
-it. See [Safety concerns](../safety-concerns/).
-
 ## How your industry shapes the analysis
 
 The analysis takes your organization's industry into account. It tells the analysis what the
@@ -56,10 +53,8 @@ Admins set the industry in **Settings → Industry**. The choices are E-commerce
 Gaming, Services, Health and wellbeing, and Other. With Other, the analysis assumes nothing and
 reads each conversation on its own.
 
-- **Health and wellbeing:** how the customer feels, symptoms and gaps in medication count fully in
-  the sentiment and urgency scores, and a safety concern puts urgency at the top of the scale.
-- **Any other industry:** a safety concern changes no score. The safety concern flag carries it
-  instead.
+For **Health and wellbeing**, how the customer feels, symptoms and gaps in medication count fully
+in the sentiment and urgency scores.
 
 Changing the industry doesn't analyse past conversations again. Each conversation's next analysis
 uses the new industry.
@@ -67,5 +62,5 @@ uses the new industry.
 ## Related
 
 - [Correct a conversation analysis](../correct-an-analysis/) when a field is wrong.
-- [Filter the inbox](../../inbox/filter-the-inbox/) by customer risk or safety concerns.
+- [Filter the inbox](../../inbox/filter-the-inbox/) by customer risk.
 - [Use a suggested reply](../suggested-replies/), written after each new analysis.

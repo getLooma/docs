@@ -20,20 +20,19 @@ the field.
 
 ## The fields you can correct
 
-| Field                | Values                                                                                       |
-| -------------------- | -------------------------------------------------------------------------------------------- |
-| **Sentiment**        | positive, neutral or negative                                                                |
-| **Intent kind**      | question, problem or request                                                                 |
-| **Requested remedy** | none, refund, return, replacement, credit or cancellation                                    |
-| **Safety concern**   | **None**, **Self-harm risk**, **Threat to someone's safety** or **Danger to someone's life** |
-| **Escalation**       | Check or clear **Recommend escalation**                                                      |
-| **Summary**          | Text, up to 1,000 characters                                                                 |
-| **Customer wants**   | Text, up to 200 characters                                                                   |
-| **Topics**           | Up to five topics; type one and click **Add topic**, or remove one with its **×**            |
-| **Language**         | A two-letter language code, such as `en` or `fr`                                             |
-| **Urgency**          | A number from 0 to 1                                                                         |
-| **Frustration**      | A number from 0 to 1                                                                         |
-| **Churn risk**       | A number from 0 to 1                                                                         |
+| Field                | Values                                                                            |
+| -------------------- | --------------------------------------------------------------------------------- |
+| **Sentiment**        | positive, neutral or negative                                                     |
+| **Intent kind**      | question, problem or request                                                      |
+| **Requested remedy** | none, refund, return, replacement, credit or cancellation                         |
+| **Escalation**       | Check or clear **Recommend escalation**                                           |
+| **Summary**          | Text, up to 1,000 characters                                                      |
+| **Customer wants**   | Text, up to 200 characters                                                        |
+| **Topics**           | Up to five topics; type one and click **Add topic**, or remove one with its **×** |
+| **Language**         | A two-letter language code, such as `en` or `fr`                                  |
+| **Urgency**          | A number from 0 to 1                                                              |
+| **Frustration**      | A number from 0 to 1                                                              |
+| **Churn risk**       | A number from 0 to 1                                                              |
 
 The scores are entered from 0 to 1 and shown as percentages: 0.75 shows as 75%. When you correct
 the sentiment, its score is no longer shown.
@@ -51,7 +50,7 @@ over depends on the field.
 - **For the whole conversation:** **Intent kind**, **Requested remedy**, **Customer wants**,
   **Topics** and **Language**. Your correction also applies to later analyses of the conversation.
 - **For one customer message:** **Summary**, **Sentiment**, **Urgency**, **Frustration**,
-  **Churn risk**, **Escalation** and **Safety concern**. These describe how the conversation is
+  **Churn risk** and **Escalation**. These describe how the conversation is
   going, so the analysis of the customer's next message shows its own reading until someone
   corrects it there.
 
@@ -61,4 +60,3 @@ wins.
 ## Related
 
 - [What a conversation analysis shows](../conversation-analysis/)
-- [Safety concerns](../safety-concerns/), including how to correct one

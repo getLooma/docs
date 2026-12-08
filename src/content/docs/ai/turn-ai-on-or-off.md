@@ -10,8 +10,8 @@ from replying.
 
 ## What AI does in Looma
 
-With AI on, Looma analyses conversations, writes suggested replies, detects safety concerns and
-groups conversations into issues.
+With AI on, Looma analyses conversations, writes suggested replies and groups conversations
+into issues.
 
 To do this, Looma sends the conversations of each integration with AI on to its AI providers.
 Conversations of integrations with AI off are not sent.
@@ -45,7 +45,7 @@ If you can't turn a switch on, get in touch with Looma.
 
 ## What happens while AI is off
 
-- No new analysis, suggested reply or safety detection for those conversations. The **Analysis**
+- No new analysis or suggested reply for those conversations. The **Analysis**
   panel says why, for example "AI is off for this organization."
 - A suggested reply that was waiting is no longer shown.
 - An analysis made earlier is still shown, marked "The analysis below is from before AI was turned
@@ -58,4 +58,3 @@ Turn the switch back on to start again.
 
 - [What a conversation analysis shows](../conversation-analysis/)
 - [Use a suggested reply](../suggested-replies/)
-- [Safety concerns](../safety-concerns/)

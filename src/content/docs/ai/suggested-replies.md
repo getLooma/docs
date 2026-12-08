@@ -18,8 +18,7 @@ A suggestion answers one customer message, so Looma sets it aside when:
 - the customer writes again (Looma then writes a new one);
 - the conversation is **Resolved** or **Closed**.
 
-No suggestion is offered for a [safety concern](../safety-concerns/), or while
-[AI is off](../turn-ai-on-or-off/) for the conversation.
+No suggestion is offered while [AI is off](../turn-ai-on-or-off/) for the conversation.
 
 ## Use a suggestion
 

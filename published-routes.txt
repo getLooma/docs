@@ -11,6 +11,5 @@
 /inbox/conversation-settings/
 /ai/conversation-analysis/
 /ai/correct-an-analysis/
-/ai/safety-concerns/
 /ai/suggested-replies/
 /ai/turn-ai-on-or-off/
