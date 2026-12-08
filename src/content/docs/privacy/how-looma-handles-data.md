@@ -60,13 +60,6 @@ See [Turn AI on or off](../../ai/turn-ai-on-or-off/).
 Members of other organizations never see your conversations or customers. A person you remove from
 your organization loses access to it. See [Roles: owner, admin and agent](../../team/roles/).
 
-## When a customer asks about their data
-
-If a customer asks you for a copy of their data, or to erase it, write to
-[Looma support](https://getlooma.io/support). When Looma erases a customer, it removes their
-name, email address and the text of their conversations, and keeps only counts and ids that identify
-no one. Their conversation pages then read "This conversation was redacted".
-
 ## Related
 
 - [Privacy policy](https://getlooma.io/legal/privacy)

@@ -1,6 +1,6 @@
 ---
 title: Frequently asked questions
-description: Short answers to the questions new teams ask first about Looma, from inviting teammates to turning AI off and handling a customer's data.
+description: Short answers to the questions new teams ask first about Looma, from inviting teammates to turning AI off and who can see your data.
 faq:
   - question: How do customers reach us through Looma?
     answer: Through the chat widget on your website. An admin enables it for your sites and pastes its snippet into them, and each chat arrives in your inbox as a conversation.
@@ -18,8 +18,6 @@ faq:
     answer: Every member of your organization, and nobody outside it. Only admins change the organization's settings.
   - question: How do I get fewer notification emails?
     answer: In Settings, under Notifications, clear Email me for the events you don't want, or narrow them in My delivery, for example to a daily digest.
-  - question: A customer asked us to erase their data. What do we do?
-    answer: Write to Looma support. Looma removes the customer's name, email address and the text of their conversations, and keeps only counts and ids that identify no one.
 ---
 
 Short answers to the questions new teams ask first. Each one links to the page with the details.
@@ -69,8 +67,3 @@ settings. See [How Looma handles your data](../privacy/how-looma-handles-data/).
 In **Settings**, under **Notifications**, clear **Email me** for the events you don't want, or
 narrow them in **My delivery**, for example to a daily digest. See
 [Choose which emails you receive](../team/your-email-settings/).
-
-## A customer asked us to erase their data. What do we do?
-
-Write to [Looma support](https://getlooma.io/support). Looma removes the customer's name, email address and the text of their conversations, and keeps only counts and ids that identify no one.
-See [How Looma handles your data](../privacy/how-looma-handles-data/#when-a-customer-asks-about-their-data).
