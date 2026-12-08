@@ -1,0 +1,39 @@
+{
+  "files": [
+    {
+      "path": "src/brand/looma-logo-ink-v1.svg",
+      "url": "https://getlooma.io/brand/looma-logo-ink-v1.svg",
+      "sha256": "151ea123bf9dada2a2f332e23d07d8b5b66630b757d747a5338b4a418f224597"
+    },
+    {
+      "path": "src/brand/looma-logo-paper-v1.svg",
+      "url": "https://getlooma.io/brand/looma-logo-paper-v1.svg",
+      "sha256": "68dc3a20cde381fab18a9a18ef3cc315a4a0fc5bd431802fb48582fb7dcfc695"
+    },
+    {
+      "path": "src/brand/looma-favicon-v1.svg",
+      "url": "https://getlooma.io/brand/looma-favicon-v1.svg",
+      "sha256": "37aaf2786b6dba051a1993fd7c4d9ecad45a9d5173234d2d83fffbbf40247656"
+    },
+    {
+      "path": "src/brand/looma-favicon-paper-v1.svg",
+      "url": "https://getlooma.io/brand/looma-favicon-paper-v1.svg",
+      "sha256": "71968b869fa7f3cbd9d1950f33008d2cccd9575a5303822772ab7170bd1bb24b"
+    },
+    {
+      "path": "src/brand/looma-logo-paper-240-v1.png",
+      "url": "https://getlooma.io/brand/looma-logo-paper-240-v1.png",
+      "sha256": "efaebf6d84f56af6c9b0282c8640a476bae60041bf81223fb89dbe305b9ba1fa"
+    },
+    {
+      "path": "public/brand/looma-icon-512-v1.png",
+      "url": "https://getlooma.io/brand/looma-icon-512-v1.png",
+      "sha256": "15614e56f16c3094eddcdde22b8341f2333aacc320bbf4e023cc3d906c596b86"
+    },
+    {
+      "path": "public/apple-touch-icon.png",
+      "url": "https://getlooma.io/brand/looma-icon-192-v1.png",
+      "sha256": "2baaedb8e30706e35367b67c69e2a68f110521f18a631b32c6ba6466c8bb78c9"
+    }
+  ]
+}

@@ -29,6 +29,10 @@ image:
     docker run -d --name looma-docs-smoke -p 18080:8080 looma-docs:local
     scripts/smoke http://127.0.0.1:18080; status=$?; docker rm -f looma-docs-smoke >/dev/null; exit $status
 
+# Fetch the pinned brand files from getlooma.io/brand and regenerate the favicon (docs-brand)
+brand:
+    node scripts/brand.mjs
+
 # --- Formatting ---
 
 # Rewrite every file Prettier understands

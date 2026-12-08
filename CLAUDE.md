@@ -37,7 +37,13 @@ rely on it.
 - A page that moves or disappears needs an entry in `redirects.json`; after adding a page run
   `just routes` (it appends to `published-routes.txt`, never removes).
 - Licences: text and images (`src/content/`, `src/assets/`) CC BY 4.0 (`LICENSE-docs`), everything
-  else MIT (`LICENSE`), fonts in `src/fonts/` SIL OFL.
+  else MIT (`LICENSE`), fonts in `src/fonts/` SIL OFL. The brand files in `src/brand/` and
+  `public/brand/` are Looma's trademarks under neither licence (`src/brand/NOTICE`).
+- The brand (OpenSpec change `docs-brand`): byte copies of `https://getlooma.io/brand/*-v1`, pinned
+  by sha256 in `src/brand/sources.json`; `just brand` fetches them and regenerates
+  `public/favicon.svg`; `just check` verifies them offline. Colours and fonts live in
+  `src/styles/brand.css`, held to WCAG AA by `scripts/test/brand.test.mjs`. Never edit a brand
+  file by hand; a new kit version is a new change.
 
 ## Commands
 

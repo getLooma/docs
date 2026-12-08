@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Built-site checks for `just check` (openspec change docs-site, docs-discoverability spec):
 // semantic HTML, metadata, JSON-LD, Markdown copies, llms.txt, sitemap, robots.txt, edit links,
-// the client JavaScript budget and the optional support chat embed.
+// the client JavaScript budget, the optional support chat embed and the brand (docs-brand spec).
 // Usage: check-site.mjs [dist] [root]
 import fs from 'node:fs';
 import path from 'node:path';
@@ -19,6 +19,7 @@ import {
   sortNewestFirst,
 } from '../src/lib/changelog.mjs';
 import { CSP_FILE, cspCaddy, supportChatConfig } from '../src/lib/support-chat.mjs';
+import { brandFileErrors, contrastErrors, pngSize } from './lib/brand.mjs';
 
 export const REQUIRED_CRAWLERS = [
   'GPTBot',
@@ -115,6 +116,92 @@ function jsonLdErrors(root, route, page, siteUrl, source) {
     if (JSON.stringify(questions) !== JSON.stringify(faq.map((f) => f.question))) {
       errors.push(`${route}: FAQPage questions do not match the faq frontmatter`);
     }
+  }
+  return errors;
+}
+
+/** The header wordmark, the icon links and the Organization logo (docs-brand spec). */
+export function brandPageErrors(root, route, dist, siteUrl) {
+  const errors = [];
+  const title = root.querySelector('.site-title');
+  const logos = title?.querySelectorAll('img') ?? [];
+  const names = logos.map((img) => path.basename(img.getAttribute('src') ?? ''));
+  for (const want of ['looma-logo-ink-v1', 'looma-logo-paper-v1']) {
+    const img = logos[names.findIndex((n) => n.startsWith(want))];
+    if (!img) errors.push(`${route}: header has no ${want} wordmark`);
+    else if (img.getAttribute('alt') !== 'Looma')
+      errors.push(`${route}: header ${want} wordmark's alt is not "Looma"`);
+    else if (!img.getAttribute('src').startsWith('/'))
+      errors.push(`${route}: header ${want} wordmark is not served by the site`);
+  }
+  const visible = title?.childNodes
+    .filter((n) => !n.classList?.contains('sr-only'))
+    .map((n) => n.text)
+    .join('');
+  if (visible && /looma/i.test(visible)) errors.push(`${route}: header shows the text "Looma"`);
+
+  const link = (rel) =>
+    root
+      .querySelectorAll('link[rel]')
+      .find((l) => l.getAttribute('rel').split(/\s+/).includes(rel))
+      ?.getAttribute('href');
+  for (const [rel, want] of [
+    ['icon', '/favicon.svg'],
+    ['apple-touch-icon', '/apple-touch-icon.png'],
+  ]) {
+    const href = link(rel);
+    if (href !== want) errors.push(`${route}: rel="${rel}" is ${href}, expected ${want}`);
+    else if (!fs.existsSync(path.join(dist, want))) errors.push(`${route}: ${want} not built`);
+  }
+
+  for (const s of root.querySelectorAll('script[type="application/ld+json"]')) {
+    let graph;
+    try {
+      const data = JSON.parse(s.text);
+      graph = data['@graph'] ?? [data];
+    } catch {
+      continue; // jsonLdErrors reports it
+    }
+    const org = graph.find((n) => n['@type'] === 'Organization');
+    if (!org) continue;
+    const logo = new URL(org.logo ?? '', siteUrl);
+    const file = path.join(dist, logo.pathname);
+    const size = fs.existsSync(file) ? pngSize(fs.readFileSync(file)) : null;
+    if (logo.origin !== new URL(siteUrl).origin || !size) {
+      errors.push(`${route}: Organization logo ${org.logo} is not a PNG on the docs site`);
+    } else if (size.width !== size.height || size.width < 112) {
+      errors.push(
+        `${route}: Organization logo is ${size.width}x${size.height}, expected square, >= 112`
+      );
+    }
+  }
+  return errors;
+}
+
+const remote = (url, siteUrl) =>
+  /^(https?:)?\/\//i.test(url ?? '') && new URL(url, siteUrl).origin !== new URL(siteUrl).origin;
+
+/** No font, stylesheet or image from another origin (docs-brand spec). */
+export function sameOriginErrors(root, route, siteUrl) {
+  const errors = [];
+  for (const l of root.querySelectorAll('link[rel~="stylesheet"], link[rel="preload"]')) {
+    if (remote(l.getAttribute('href'), siteUrl))
+      errors.push(`${route}: loads ${l.getAttribute('href')} from another origin`);
+  }
+  for (const img of root.querySelectorAll('img')) {
+    if (remote(img.getAttribute('src'), siteUrl))
+      errors.push(`${route}: image ${img.getAttribute('src')} from another origin`);
+  }
+  for (const style of root.querySelectorAll('style'))
+    errors.push(...cssUrlErrors(style.text, route, siteUrl));
+  return errors;
+}
+
+export function cssUrlErrors(css, where, siteUrl) {
+  const errors = [];
+  for (const m of css.matchAll(/url\(\s*['"]?([^'")]+)['"]?\s*\)|@import\s+['"]([^'"]+)['"]/g)) {
+    const url = m[1] ?? m[2];
+    if (remote(url, siteUrl)) errors.push(`${where}: CSS loads ${url} from another origin`);
   }
   return errors;
 }
@@ -315,6 +402,10 @@ export function checkSite({ dist, root = '.', site = defaultSite, env = process.
     }
 
     errors.push(...jsonLdErrors(html, route, page, site, source));
+    errors.push(
+      ...brandPageErrors(html, route, dist, site),
+      ...sameOriginErrors(html, route, site)
+    );
 
     const md = markdownOf(route);
     const alternate = html
@@ -345,6 +436,18 @@ export function checkSite({ dist, root = '.', site = defaultSite, env = process.
     }
   }
   if (!budget) errors.push('scripts/budget.json missing');
+
+  errors.push(...brandFileErrors(root));
+  const brandCss = path.join(root, 'src/styles/brand.css');
+  if (!fs.existsSync(brandCss)) errors.push('src/styles/brand.css missing');
+  else
+    errors.push(...contrastErrors(fs.readFileSync(brandCss, 'utf8')).map((e) => `brand.css: ${e}`));
+  for (const file of fs.existsSync(dist) ? fs.readdirSync(dist, { recursive: true }) : []) {
+    if (String(file).endsWith('.css')) {
+      const css = fs.readFileSync(path.join(dist, String(file)), 'utf8');
+      errors.push(...cssUrlErrors(css, String(file), site));
+    }
+  }
 
   if (pages.some((p) => p.route === '/changelog/')) {
     errors.push(...changelogSiteErrors(dist, readEntries(path.join(root, changelogDir)), site));

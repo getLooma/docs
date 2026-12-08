@@ -24,7 +24,8 @@ const organization = {
   '@id': `${site.origin}/#organization`,
   name: 'Looma',
   url: 'https://getlooma.io/',
-  logo: new URL('/favicon.svg', site).href,
+  // A square raster logo, as search engines require (openspec change docs-brand, D7).
+  logo: new URL('/brand/looma-icon-512-v1.png', site).href,
 };
 
 // Breadcrumbs: Docs home, then each URL segment (the first labelled by its section).
@@ -78,6 +79,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
 ---
 
 <Default />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="alternate" type="text/markdown" href={markdownPath} />
 <link rel="alternate" type="application/atom+xml" title="Looma changelog" href={FEED_PATH} />
 <meta property="og:image" content={ogImage.href} />

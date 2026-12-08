@@ -12,6 +12,8 @@ function passingRepo() {
     'package.json',
     'LICENSE',
     'LICENSE-docs',
+    'README.md',
+    'CONTRIBUTING.md',
     '.github/PULL_REQUEST_TEMPLATE.md',
     '.github/ISSUE_TEMPLATE/config.yml',
     '.github/ISSUE_TEMPLATE/docs-error.yml',
@@ -63,6 +65,14 @@ describe('check-repo', () => {
   it('rejects a missing licence text', () => {
     write(root, 'LICENSE', 'All rights reserved.');
     expect(checkRepo(root).join('\n')).toMatch(/LICENSE: must hold the MIT License/);
+  });
+
+  it('rejects a README or CONTRIBUTING without the brand exception', () => {
+    write(root, 'README.md', '# Looma docs\n');
+    write(root, 'CONTRIBUTING.md', '# Contributing\n');
+    const errors = checkRepo(root).join('\n');
+    expect(errors).toMatch(/README\.md: must name src\/brand\/ and public\/brand\//);
+    expect(errors).toMatch(/CONTRIBUTING\.md: must name src\/brand\//);
   });
 
   it('rejects a template without the checklist', () => {

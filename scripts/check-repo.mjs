@@ -99,6 +99,13 @@ function checkLicenses(root, errors) {
   if (!cc.includes('Attribution 4.0 International') || !cc.includes('Section 1 -- Definitions.')) {
     errors.push('LICENSE-docs: must hold the CC BY 4.0 legal code');
   }
+  // The brand files are trademarks, under neither licence (openspec change docs-brand).
+  for (const file of ['README.md', 'CONTRIBUTING.md']) {
+    const text = read(root, file) ?? '';
+    if (!text.includes('src/brand/') || !text.includes('public/brand/')) {
+      errors.push(`${file}: must name src/brand/ and public/brand/ as excluded from both licenses`);
+    }
+  }
 }
 
 export const TEMPLATE_ITEMS = [
