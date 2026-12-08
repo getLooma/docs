@@ -1,0 +1,63 @@
+/*
+ * The Looma brand on Starlight (openspec change docs-brand, design.md D3 to D5): the brand kit's
+ * paper, ink and iris palette, and its typefaces, self-hosted. Unlayered, so it overrides
+ * Starlight's base layer; the light block is more specific than the dark one. Every text pair is
+ * held to WCAG AA by scripts/test/brand.test.mjs.
+ */
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/sora';
+@import '@fontsource-variable/jetbrains-mono';
+
+/* Dark: paper text on the dark ink surface. */
+:root {
+  --sl-color-white: #f6f1e7;
+  --sl-color-gray-1: #efeae0;
+  --sl-color-gray-2: #c9c4de;
+  --sl-color-gray-3: #a39dc2;
+  --sl-color-gray-4: #8e88ba;
+  /* The brand's input border, so the search box reaches 3:1 on the header. */
+  --sl-color-gray-5: #7a74a8;
+  --sl-color-gray-6: #1e1b3a;
+  --sl-color-black: #141228;
+  --sl-color-accent-low: #2e2a5a;
+  --sl-color-accent: #8b80e6;
+  --sl-color-accent-high: #a79ef0;
+  /* Starlight derives these from gray-5; they stay the brand's dark surfaces. */
+  --sl-color-bg-inline-code: #28244a;
+  --sl-color-hairline-light: #3d3866;
+
+  --sl-font: 'Inter Variable';
+  --sl-font-mono: 'JetBrains Mono Variable';
+}
+
+/* Light: ink text on paper. Starlight's light scale runs from text (white) to page (black). */
+:root[data-theme='light'] {
+  --sl-color-white: #1e1b3a;
+  --sl-color-gray-1: #1e1b3a;
+  --sl-color-gray-2: #322d57;
+  --sl-color-gray-3: #4a4766;
+  --sl-color-gray-4: #6b6788;
+  --sl-color-gray-5: #8c8473;
+  --sl-color-gray-6: #ddd6c8;
+  --sl-color-gray-7: #efeae0;
+  --sl-color-black: #f6f1e7;
+  --sl-color-accent-low: #eeecfa;
+  --sl-color-accent: #5b4fb8;
+  --sl-color-accent-high: #2e2a5a;
+  /* Set in :root above, so restored here: an unlayered :root value would leak into light. */
+  --sl-color-bg-inline-code: #efeae0;
+  --sl-color-hairline-light: #ddd6c8;
+}
+
+/* Headings in Sora 600. */
+h1#_top,
+.sl-markdown-content :is(h1, h2, h3, h4, h5, h6) {
+  font-family: 'Sora Variable', var(--__sl-font);
+  font-weight: 600;
+}
+
+/* The wordmark at 24px, the brand kit's sidebar size (never below 20px). */
+.site-title img {
+  height: 1.5rem;
+  width: auto;
+}

@@ -65,4 +65,8 @@ Every page has a Markdown copy at `<page>.md` (or ask for a page with `Accept: t
   [MIT License](LICENSE).
 - The fonts in `src/fonts/` are under the [SIL Open Font License 1.1](src/fonts/OFL.txt).
 - The Looma name and logo, and the names and logos of other providers, are trademarks of their
-  owners and are not covered by either license.
+  owners and are not covered by either license. The Looma brand files in `src/brand/` and
+  `public/brand/` (and `public/favicon.svg` and `public/apple-touch-icon.png`, made from them) are
+  copies of the kit published at <https://getlooma.io/brand/>, licensed under neither CC BY 4.0
+  nor MIT ([`src/brand/NOTICE`](src/brand/NOTICE)). `just brand` fetches them; never edit them
+  by hand.

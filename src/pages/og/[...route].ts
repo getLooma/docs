@@ -7,17 +7,19 @@ const pages = Object.fromEntries(entries.map(({ id, data }) => [id, data]));
 
 export const { getStaticPaths, GET } = await OGImageRoute({
   pages,
+  // The brand (openspec change docs-brand, design.md D6): the paper wordmark on ink.
   getImageOptions: (_path, page) => ({
     title: page.title,
     description: page.description,
-    bgGradient: [[24, 24, 46]],
-    border: { color: [79, 70, 229], width: 24, side: 'inline-start' },
+    bgGradient: [[30, 27, 58]],
+    border: { color: [167, 158, 240], width: 24, side: 'inline-start' },
     padding: 80,
+    logo: { path: './src/brand/looma-logo-paper-240-v1.png', size: [240] },
     font: {
-      title: { size: 72, weight: 'Bold', families: ['Inter'], color: [255, 255, 255] },
-      description: { size: 36, families: ['Inter'], color: [200, 200, 220] },
+      title: { size: 72, weight: 'SemiBold', families: ['Sora'], color: [246, 241, 231] },
+      description: { size: 36, families: ['Inter'], color: [201, 196, 222] },
     },
     // Vendored (SIL OFL 1.1, src/fonts/OFL.txt) so the build needs no network.
-    fonts: ['./src/fonts/inter-400.ttf', './src/fonts/inter-700.ttf'],
+    fonts: ['./src/fonts/sora-600.ttf', './src/fonts/inter-400.ttf'],
   }),
 });

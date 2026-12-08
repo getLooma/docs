@@ -1,0 +1,7 @@
+The Looma name, wordmark and ring icon are trademarks of Looma.
+
+The files in src/brand/ and public/brand/, and public/favicon.svg and public/apple-touch-icon.png
+made from them, are byte copies of (or generated from) the brand kit published at
+https://getlooma.io/brand/. They are not licensed under the Creative Commons Attribution 4.0
+license (LICENSE-docs) or the MIT license (LICENSE) that cover the rest of this repository. They
+may be used only to refer to Looma, following the usage rules published with the kit.

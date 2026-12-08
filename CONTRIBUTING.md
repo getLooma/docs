@@ -75,6 +75,10 @@ of the repository ("inbound = outbound"):
   [CC BY 4.0](LICENSE-docs);
 - everything else under the [MIT License](LICENSE).
 
+The Looma brand files in `src/brand/` and `public/brand/` are Looma's trademarks, licensed under
+neither CC BY 4.0 nor MIT ([`src/brand/NOTICE`](src/brand/NOTICE)). They are copies of the
+published brand kit: don't change them in a contribution.
+
 ## What never goes in these docs
 
 The repository is public. Never add internal host names or URLs, names of private repositories

@@ -44,7 +44,14 @@ export default defineConfig({
       title: 'Looma Docs',
       description:
         'User documentation for Looma, the support platform that turns customer conversations into issues, analysis and suggested replies.',
-      logo: { src: './src/assets/logo.svg', alt: 'Looma' },
+      // The brand kit's wordmark in place of the title text (openspec change docs-brand).
+      logo: {
+        light: './src/brand/looma-logo-ink-v1.svg',
+        dark: './src/brand/looma-logo-paper-v1.svg',
+        alt: 'Looma',
+        replacesTitle: true,
+      },
+      customCss: ['./src/styles/brand.css'],
       favicon: '/favicon.svg',
       defaultLocale: 'root',
       locales: { root: { label: 'English', lang: 'en' } },
