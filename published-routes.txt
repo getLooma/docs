@@ -9,6 +9,11 @@
 /inbox/saved-views/
 /inbox/tags/
 /inbox/conversation-settings/
+/team/email-notifications/
+/team/invite-members/
+/team/roles/
+/team/teams/
+/team/your-email-settings/
 /ai/conversation-analysis/
 /ai/correct-an-analysis/
 /ai/suggested-replies/
