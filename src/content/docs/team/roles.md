@@ -28,7 +28,7 @@ ownership to another member.
 An agent who opens **Settings** sees the notification settings, their own email settings and the
 teams, with the note "Only an organization admin can change the organization's settings."
 
-Being a team lead isn't a role. A lead can receive the [weekly insights email](../weekly-insights-email/). See [Create teams](../teams/).
+Being a team lead isn't a role. See [Create teams](../teams/).
 
 ## The owner
 

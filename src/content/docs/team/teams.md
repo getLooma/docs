@@ -52,8 +52,6 @@ Teams decide who is told about what:
   it was assigned to their team, except the member who assigned it. While the issue stays with the
   team, its members follow it and are emailed about its updates. A member added to the team later
   follows the team's issues too, and a member taken out stops following them.
-- **The weekly insights email.** Team leads can receive the
-  [weekly insights email](../weekly-insights-email/), as admins do.
 
 Each member's own email settings still apply. For example, a member who cleared **Email me** for
 **Issues assigned to me** gets no email when an issue is assigned to their team. See

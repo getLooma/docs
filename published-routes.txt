@@ -13,5 +13,4 @@
 /team/invite-members/
 /team/roles/
 /team/teams/
-/team/weekly-insights-email/
 /team/your-email-settings/

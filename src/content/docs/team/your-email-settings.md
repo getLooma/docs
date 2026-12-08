@@ -41,7 +41,6 @@ cleared **Email me** for that event yourself.
 | **Email me about**                     | **Everything my settings above allow**, or **Only issues and conversations assigned to me or that I follow** | Everything my settings above allow |
 | **Email me instantly about issues of** | **Any severity**, **Medium and up**, **High and up** or **Critical only**                                    | Any severity                       |
 | **Less severe issues**                 | **Don't email me**, or **Send a daily digest (07:00 UTC)**                                                   | Don't email me                     |
-| **Weekly insights report**             | On or off; admins and team leads only. See [the weekly insights email](../weekly-insights-email/).           | On                                 |
 
 These settings only ever remove emails. They never add an email that **Email me** and **Email
 goes to** wouldn't send you.
@@ -89,10 +88,9 @@ Every notification email ends with a link to stop them. It opens a page that ask
 of your email app does the same.
 
 Unsubscribing turns off every notification email from that organization: each **Email me**
-event, the daily digest and the weekly insights report. Your other organizations are unaffected.
+event and the daily digest. Your other organizations are unaffected.
 To get emails again, turn them back on in **Settings**.
 
 ## Related
 
 - [Choose who gets notification emails](../email-notifications/)
-- [The weekly insights email](../weekly-insights-email/)

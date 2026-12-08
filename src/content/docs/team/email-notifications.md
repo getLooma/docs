@@ -87,4 +87,3 @@ and links to it.
 
 - [Choose which emails you receive](../your-email-settings/)
 - [Create teams](../teams/)
-- [The weekly insights email](../weekly-insights-email/)
