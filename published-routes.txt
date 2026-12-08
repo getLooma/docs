@@ -9,3 +9,6 @@
 /inbox/saved-views/
 /inbox/tags/
 /inbox/conversation-settings/
+/integrations/add-the-chat-widget/
+/integrations/chat-widget-conversations/
+/integrations/manage-the-chat-widget/
