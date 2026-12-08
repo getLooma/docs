@@ -24,8 +24,7 @@ by hand before sending.
 - **Customer values** come from what your organization holds about the customer: the details from
   the integration the conversation arrived through first, then the newest details from your
   other integrations.
-- **Order values** come from the customer's most recent order in your organization, for example
-  from your connected Shopify store.
+- **Order values** come from the customer's most recent order in your organization.
 - Looma reads only your organization's data.
 
 ## How values are written
