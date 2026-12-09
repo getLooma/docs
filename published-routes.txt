@@ -23,3 +23,6 @@
 /integrations/manage-the-chat-widget/
 /faq/
 /privacy/how-looma-handles-data/
+/quality/auto-qa/
+/quality/set-up-auto-qa/
+/quality/review-qa-scores/

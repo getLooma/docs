@@ -6,6 +6,7 @@ export const sections = [
   { dir: 'inbox', label: 'Inbox and conversations' },
   { dir: 'issues', label: 'Issues' },
   { dir: 'ai', label: 'AI replies and analysis' },
+  { dir: 'quality', label: 'Quality and reporting' },
   { dir: 'integrations', label: 'Integrations' },
   { dir: 'team', label: 'Team and roles' },
   { dir: 'privacy', label: 'Privacy and data requests' },
