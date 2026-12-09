@@ -1,0 +1,62 @@
+---
+title: Chat widget conversations
+description: What a visitor sees in the chat widget, how their chat becomes a conversation in your inbox, and how your replies reach them.
+---
+
+When a visitor writes in the chat widget, their chat arrives in your inbox as a conversation on
+the **Chat widget** channel. You reply from Looma as usual, and your reply appears in the
+visitor's chat.
+
+## What your visitors see
+
+The widget adds a **Chat** button to the bottom-right corner of your pages. Clicking it opens a
+chat window titled "Chat with us".
+
+1. Before the first message, the visitor enters a **Name** and an **Email**, both required, and
+   clicks **Start chatting**. The form tells them that this website's team handles the
+   conversation through Looma, and that their email is used only to reach them about it.
+2. They write a message and click **Send**, or press <kbd>Enter</kbd>. A message can be up to 4,000
+   characters.
+3. Your replies appear in the same window, under the first name of the member who wrote them.
+
+**New conversation** at the top of the window starts a separate conversation. The window's ×
+button closes it.
+
+If your organization has set up FAQ entries or flows, the widget can show them before the visitor
+writes.
+
+## How a chat arrives in Looma
+
+Each chat is a conversation in your inbox. To see only chats, filter the inbox by **Channel** and
+choose **Chat widget**.
+
+The visitor becomes a customer named with the name they typed. Looma doesn't verify the email
+address a visitor types, so it never links a chat to an existing customer who has that address,
+even when it's the same person. Each visitor is a customer of their own.
+
+## Reply to a visitor
+
+1. Open the conversation.
+2. Write your reply in the reply box ("Write a reply…") and click **Send**.
+
+Your reply shows **Queued**, then **Sent** once Looma has passed it to the chat. Internal notes
+never reach the visitor.
+
+If the chat window is open, the visitor sees your reply as soon as it's sent. If they've left your
+site, they see it the next time they open the chat on your site, in the same browser. Looma
+doesn't send chat replies by email.
+
+The widget remembers a visitor in their browser for up to 30 days. After that, or in another
+browser, they fill in the form again and start a new conversation.
+
+## When the widget is disabled
+
+While the widget is disabled, or after you rotate its key and before your pages have the new
+snippet, visitors can't send messages. Conversations already in your inbox stay there. See
+[Manage the chat widget](../manage-the-chat-widget/).
+
+## Related
+
+- [Add the chat widget to your website](../add-the-chat-widget/)
+- [Filter the inbox](../../inbox/filter-the-inbox/)
+- [Set a conversation's status, assignee and priority](../../inbox/conversation-settings/)
