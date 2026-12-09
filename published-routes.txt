@@ -23,3 +23,5 @@
 /integrations/manage-the-chat-widget/
 /faq/
 /privacy/how-looma-handles-data/
+/issues/assign-and-follow-an-issue/
+/issues/mute-an-issue-and-set-alerts/
