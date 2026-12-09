@@ -9,6 +9,7 @@
 /inbox/saved-views/
 /inbox/tags/
 /inbox/conversation-settings/
+/inbox/sla-targets/
 /team/email-notifications/
 /team/invite-members/
 /team/roles/
