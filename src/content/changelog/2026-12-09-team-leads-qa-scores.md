@@ -2,7 +2,7 @@
 date: 2026-12-09
 title: Team leads see their team's Auto QA scores
 category: improved
-docs: /ai/auto-qa/
+docs: /quality/auto-qa/
 ---
 
 Team leads now see the Auto QA scores of the members of the teams they lead. Members are told by

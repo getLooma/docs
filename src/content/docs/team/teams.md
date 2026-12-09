@@ -31,7 +31,7 @@ organization has at most 50 teams.
    its lead, and a team can have several leads.
 4. Click **Save members**.
 
-When [Auto QA](../../ai/auto-qa/) is on, a lead also sees the Auto QA scores of the team's
+When [Auto QA](../../quality/auto-qa/) is on, a lead also sees the Auto QA scores of the team's
 members. Naming the first lead can email every member and starts a notice period first.
 
 A team has at most 200 members, and only members of your organization can be added. A person

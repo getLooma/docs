@@ -26,7 +26,7 @@ doesn't apply reads **Not applicable**.
 | Policy       | Whether it follows your organization's policies        |
 
 Looma scores a conversation only when AI is on for its integration. See
-[Turn AI on or off](../turn-ai-on-or-off/).
+[Turn AI on or off](../../ai/turn-ai-on-or-off/).
 
 ## Who sees which scores
 
