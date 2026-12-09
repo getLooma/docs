@@ -1,6 +1,6 @@
 ---
 title: Manage the chat widget
-description: Admins change the chat widget's allowed origins, rotate its key or disable it from its page under Integrations.
+description: Admins change the chat widget's allowed origins, rotate its key, disable it or re-enable it with its saved origins from Integrations.
 ---
 
 Admins manage the chat widget from its page: click **Integrations** in the sidebar, then **Chat
@@ -52,16 +52,17 @@ stops working everywhere.
 Click **Disable chat widget**. The widget then answers no visitor: they can't start a chat or send
 a message. Conversations already in your inbox stay there, and the snippet can stay on your pages.
 
-A disabled widget no longer appears under **Connections**.
+A disabled widget stays under **Connections** with a **Disabled** badge. Its settings page keeps the
+key, the snippet and the allowed origins.
 
 ## Enable it again
 
-1. Click **Integrations** in the sidebar.
-2. Under **Where your customers reach you**, click **Chat widget**. If your organization has other
-   connections, click **Add connector** first.
-3. Enter the **Allowed origins** and click **Enable chat widget**.
+1. Click **Integrations** in the sidebar, then **Chat widget** under **Connections**.
+2. Check the **Allowed origins**. Looma fills in the ones you had, and you can change them.
+3. Click **Re-enable chat widget**. If Looma refuses an origin, it says why under the field.
 
-The widget keeps its key, so the snippet already on your pages works again.
+The widget keeps its key, so the snippet already on your pages works again. Members who aren't
+admins see the notice that the widget is disabled, without the form.
 
 ## Related
 
