@@ -36,10 +36,6 @@ change them.
 When you turn on an integration's switch, Looma analyses its conversations from the last 24
 hours.
 
-The switches can be turned on only when AI is included in your organization's plan. Otherwise
-the page says so, and a conversation's **Analysis** card says "AI is not included in this
-organization's plan."
-
 Turning off **Use AI in this organization** turns AI off for every integration at once.
 
 ## Conversation analysis

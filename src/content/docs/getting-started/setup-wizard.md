@@ -38,7 +38,7 @@ optional, and **Continue** works with any of them left blank.
 
 | Question                                   | Choices                                                                                                                                                                               |
 | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **How many people answer your customers?** | One of **Just me**, **2 to 10**, **11 to 50**, **51 to 200** or **More than 200**                                                                                                     |
+| **How many people answer your customers?** | One of **Just me**, **2–10**, **11–50**, **51–200** or **More than 200**                                                                                                              |
 | **Where do your customers reach you?**     | Any of **Shopify**, **Our own system (API)**, **Email (our own inbox)**, **Chat on our site**, **Discord**, **HubSpot**, **Gorgias**, **Slack**, **Zendesk**, **Intercom**, **Other** |
 | **What do you want from Looma?**           | Any of **Reply faster**, **Find recurring issues**, **Reduce churn**, **Catch risky customers**, **Understand how customers feel**                                                    |
 
@@ -100,13 +100,14 @@ already have a Looma account.
 
 ## Step 4: Thresholds and notifications
 
-This step sets how conversations cluster into issues, when an issue counts as escalated, and
-whether your team hears about new issues. It is optional, and the defaults suit most teams.
+This step sets how conversations cluster into issues, when an issue triggers the threshold
+alert, and whether your team hears about new issues. It is optional, and the defaults suit most
+teams.
 
 | Field                                    | What it sets                                                                                                     | Allowed values                    | Default |
 | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | --------------------------------- | ------- |
 | **Bucketing distance threshold**         | The largest distance at which a conversation still joins its nearest issue. Above it, Looma creates a new issue. | Greater than 0 and at most 2      | 0.25    |
-| **Occurrences before escalation**        | How many conversations an issue needs before it is treated as escalated.                                         | A whole number between 1 and 1000 | 3       |
+| **Occurrences before escalation**        | How many conversations an issue needs before Looma sends the threshold alert.                                    | A whole number between 1 and 1000 | 3       |
 | **Notify the team about each new issue** | Whether your team hears about each new issue.                                                                    | Checked or unchecked              | Checked |
 
 **Continue** saves the three values. If a value is outside its range, the field shows the allowed

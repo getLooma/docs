@@ -36,7 +36,7 @@ Only admins can change these settings.
 | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ----------------------------- | ------- |
 | **Bucketing distance threshold**         | The largest distance at which a conversation still joins its nearest issue. Above it, Looma creates a new issue. | Greater than 0 and at most 2  | 0.25    |
 | **Occurrences before escalation**        | How many conversations an issue needs before Looma sends the threshold alert.                                    | A whole number from 1 to 1000 | 3       |
-| **Notify the team about each new issue** | Whether Looma sends the new issue alert.                                                                         | On or off                     | On      |
+| **Notify the team about each new issue** | Whether Looma sends the new issue alert.                                                                         | Checked or unchecked          | Checked |
 
 A smaller bucketing distance gives more issues, each more specific. A larger one gives fewer,
 broader issues.

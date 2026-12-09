@@ -45,10 +45,12 @@ top_issue,Discount code rejected at checkout,9
 | `intent`          | The conversations by intent                                                          |
 | `remedy`          | The conversations by requested remedy                                                |
 | `topic`           | The entries of **Top topics**, with their counts                                     |
-| `ai`              | The hand-off reasons, and the suggested replies by outcome and by rating             |
+| `ai`              | The suggested replies by outcome and by rating                                       |
 | `top_issue`       | The top issues by title, with their conversations in the period                      |
 | `new_issue`       | The new issues by title, with their total number of conversations                    |
 | `regressed_issue` | The regressed issues by title, with their total number of conversations              |
+
+The list isn't complete: the file can hold sections that this page doesn't describe.
 
 How values are written:
 

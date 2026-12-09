@@ -5,9 +5,9 @@ sidebar:
   order: 3
 ---
 
-Click **Follow** on an issue's page to be emailed about its updates, whoever your organization
-normally emails. To quiet an issue your team already knows about, mute it until it receives a
-number of new conversations, or until it suddenly grows. Any member can do both.
+Click **Follow** on an issue's page to be emailed about its updates, even if your organization's
+settings wouldn't email you. To quiet an issue your team already knows about, mute it until it
+receives a number of new conversations, or until it suddenly grows. Any member can do both.
 
 ## Follow an issue
 

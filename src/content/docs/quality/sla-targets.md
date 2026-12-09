@@ -4,9 +4,9 @@ description: Admins set first response and resolution targets by priority, chann
 ---
 
 An SLA target is the time your team gives itself to send a first response to a conversation, or
-to resolve it. Admins set targets as policies under **Settings → SLA**, along with the business
-hours and holidays the targets are counted in. Looma then times each new conversation and warns
-you before a target is missed.
+to resolve it. Admins set targets as policies from the **SLA** card in **Settings**, along with
+the business hours and holidays the targets are counted in. Looma then times each new
+conversation and warns you before a target is missed.
 
 ## Before you start
 
