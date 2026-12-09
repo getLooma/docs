@@ -23,3 +23,7 @@
 /integrations/manage-the-chat-widget/
 /faq/
 /privacy/how-looma-handles-data/
+/ai/set-up-the-help-center/
+/ai/write-help-articles/
+/ai/help-articles-in-the-chat-widget/
+/ai/knowledge-gaps/
