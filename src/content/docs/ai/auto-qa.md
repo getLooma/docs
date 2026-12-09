@@ -22,7 +22,7 @@ doesn't apply reads **Not applicable**.
 | Accuracy     | Whether the reply is correct                           |
 | Completeness | Whether it answers everything the customer asked       |
 | Tone         | Whether it sounds right for the customer and situation |
-| Empathy      | Whether it acknowledges how the customer feels        |
+| Empathy      | Whether it acknowledges how the customer feels         |
 | Policy       | Whether it follows your organization's policies        |
 
 Looma scores a conversation only when AI is on for its integration. See
@@ -30,11 +30,11 @@ Looma scores a conversation only when AI is on for its integration. See
 
 ## Who sees which scores
 
-| You are                | You see                                                      |
-| ---------------------- | ------------------------------------------------------------ |
-| An admin               | Every score                                                  |
-| A team lead            | Your own scores, the AI's, and those of the members of teams you lead |
-| Any other member       | Your own scores and the AI's, never a colleague's           |
+| You are          | You see                                                               |
+| ---------------- | --------------------------------------------------------------------- |
+| An admin         | Every score                                                           |
+| A team lead      | Your own scores, the AI's, and those of the members of teams you lead |
+| Any other member | Your own scores and the AI's, never a colleague's                     |
 
 A member's averages appear only after five reviewed conversations in the period you look at.
 Removing someone as a lead, or from the team, ends their access at once.
