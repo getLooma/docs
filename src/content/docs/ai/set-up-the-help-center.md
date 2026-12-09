@@ -22,13 +22,13 @@ Under **Address**, Looma shows the public link once the help center is on. Chang
 
 ## Make it yours
 
-| Setting                                         | What it does                                                                         |
-| ----------------------------------------------- | ------------------------------------------------------------------------------------ |
-| **Accent colour**                               | Colours links and buttons. Looma refuses a colour that is hard to read on white.     |
-| **Logo address (optional)**                     | An https image shown in the header. Visitors' browsers load it from its own host.    |
-| **Contact link (optional)**                     | An https page or a `mailto:` address, shown to visitors as **Contact us**.           |
-| **Let search engines index the help center**    | Lets search engines list your articles.                                              |
-| **Show the FAQ page (your enabled FAQ entries)** | Adds a **Frequently asked questions** page with your enabled FAQ entries.            |
+| Setting                                          | What it does                                                                      |
+| ------------------------------------------------ | --------------------------------------------------------------------------------- |
+| **Accent colour**                                | Colours links and buttons. Looma refuses a colour that is hard to read on white.  |
+| **Logo address (optional)**                      | An https image shown in the header. Visitors' browsers load it from its own host. |
+| **Contact link (optional)**                      | An https page or a `mailto:` address, shown to visitors as **Contact us**.        |
+| **Let search engines index the help center**     | Lets search engines list your articles.                                           |
+| **Show the FAQ page (your enabled FAQ entries)** | Adds a **Frequently asked questions** page with your enabled FAQ entries.         |
 
 :::note
 Published articles are public. They also become a source for AI answers, but only while the help center is on.
