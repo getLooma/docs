@@ -9,16 +9,16 @@ back button and a link you share all show the same list.
 
 ## The filters
 
-| Filter            | Shows                                                                                 |
-| ----------------- | ------------------------------------------------------------------------------------- |
-| **Status**        | Open, Pending, Resolved or Closed conversations, or **Any status**                    |
-| **Customer risk** | Conversations whose customer is at least at the risk level you choose                 |
-| **Assignee**      | **Anyone**, conversations assigned to **Me**, or **Unassigned** ones                  |
-| **Channel**       | Conversations that arrived through one channel, such as **Chat widget**               |
-| **Tags**          | Conversations that carry any of the tags you check, up to 10                          |
-| **Priority**      | Conversations with a priority from 1 up to the value you choose; 1 is the most urgent |
-| **Issue**         | Conversations in one issue, set from the issue's page                                 |
-| **Breaching soon** | Conversations whose [response-time target](../sla-targets/) is close to being missed |
+| Filter             | Shows                                                                                 |
+| ------------------ | ------------------------------------------------------------------------------------- |
+| **Status**         | Open, Pending, Resolved or Closed conversations, or **Any status**                    |
+| **Customer risk**  | Conversations whose customer is at least at the risk level you choose                 |
+| **Assignee**       | **Anyone**, conversations assigned to **Me**, or **Unassigned** ones                  |
+| **Channel**        | Conversations that arrived through one channel, such as **Chat widget**               |
+| **Tags**           | Conversations that carry any of the tags you check, up to 10                          |
+| **Priority**       | Conversations with a priority from 1 up to the value you choose; 1 is the most urgent |
+| **Issue**          | Conversations in one issue, set from the issue's page                                 |
+| **Breaching soon** | Conversations whose [response-time target](../sla-targets/) is close to being missed  |
 
 Filters combine: a conversation shows only when it matches every filter you set. When nothing
 matches, the inbox says so; clear a filter to see more.

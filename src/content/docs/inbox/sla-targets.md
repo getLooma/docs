@@ -41,8 +41,7 @@ A policy says which conversations get which targets.
 2. Enter a **Name**.
 3. Optionally narrow the policy with **Priority**, **Channel** or **Tag**. Each stays on **Any**
    unless you choose a value. A conversation must match every condition you set.
-4. Enter **First response (minutes)**, **Resolution (minutes)**, or both. Each can be from 1 to
-   525600.
+4. Enter **First response (minutes)**, **Resolution (minutes)**, or both. Each can be from 1 to 525600.
 5. Save the policy.
 
 You can have up to 50 policies. Use the arrows to move a policy up or down, **Edit** to change
@@ -60,10 +59,10 @@ conversation that has no targets yet.
 
 ## How the time is counted
 
-| Target             | Met when                                                              |
-| ------------------ | --------------------------------------------------------------------- |
-| **First response** | A member sends a reply, or Looma sends an AI reply to the customer    |
-| **Resolution**     | The conversation's status becomes **Resolved** or **Closed**          |
+| Target             | Met when                                                           |
+| ------------------ | ------------------------------------------------------------------ |
+| **First response** | A member sends a reply, or Looma sends an AI reply to the customer |
+| **Resolution**     | The conversation's status becomes **Resolved** or **Closed**       |
 
 - Internal notes and suggested replies that nobody sent don't meet the first response target.
   Neither does a reply whose delivery failed or bounced. If the reply that met the target fails,
@@ -76,11 +75,11 @@ conversation that has no targets yet.
 
 Each conversation row with a running or paused target shows a badge for its most pressing target:
 
-| Badge                   | Meaning                                                  |
-| ----------------------- | -------------------------------------------------------- |
-| **SLA due in 25 min**   | The time left, in business time                          |
-| **SLA missed**          | The due time passed before the target was met            |
-| **SLA paused**          | The conversation isn't open                              |
+| Badge                 | Meaning                                       |
+| --------------------- | --------------------------------------------- |
+| **SLA due in 25 min** | The time left, in business time               |
+| **SLA missed**        | The due time passed before the target was met |
+| **SLA paused**        | The conversation isn't open                   |
 
 Check **Breaching soon** above the inbox list to show only the conversations that have used up
 most of a target, so you can work on them first. You can [save it as a view](../saved-views/).
