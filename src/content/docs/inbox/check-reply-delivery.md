@@ -9,16 +9,16 @@ plain words, and you can often send it again with **Resend**.
 
 ## Delivery states
 
-| State                | What it means                                                                |
-| -------------------- | ---------------------------------------------------------------------------- |
-| **Sending…**         | Looma is delivering the reply. The reply is faded, and the page updates by itself. |
-| **Waiting to send**  | The reply has been queued for more than two minutes and is not out yet.      |
-| **Sent**             | The channel accepted the reply.                                              |
-| **Delivered**        | The channel confirmed that the customer's side received it.                  |
-| **Not sent**         | The channel refused the reply. You can send it again.                        |
-| **Not delivered**    | The reply failed and Looma can't tell whether it went out.                   |
-| **Bounced**          | The customer's mail server rejected the reply.                               |
-| **Marked as spam**   | The customer's mail provider marked the reply as spam.                       |
+| State               | What it means                                                                      |
+| ------------------- | ---------------------------------------------------------------------------------- |
+| **Sending…**        | Looma is delivering the reply. The reply is faded, and the page updates by itself. |
+| **Waiting to send** | The reply has been queued for more than two minutes and is not out yet.            |
+| **Sent**            | The channel accepted the reply.                                                    |
+| **Delivered**       | The channel confirmed that the customer's side received it.                        |
+| **Not sent**        | The channel refused the reply. You can send it again.                              |
+| **Not delivered**   | The reply failed and Looma can't tell whether it went out.                         |
+| **Bounced**         | The customer's mail server rejected the reply.                                     |
+| **Marked as spam**  | The customer's mail provider marked the reply as spam.                             |
 
 A reply that failed has a red outline and the reason after the state, such as "Not sent: the
 email provider refused it". Customer messages and internal notes show no delivery state.
