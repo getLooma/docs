@@ -113,11 +113,10 @@ teams.
 **Continue** saves the three values. If a value is outside its range, the field shows the allowed
 range and nothing is saved.
 
-These settings apply to the whole team. Each member chooses which emails they get under
-**Notifications** in **Settings**.
+These settings apply to the whole team. Each member chooses which emails they get in
+**Settings → Notifications**.
 
-To change the thresholds later, go to **Settings** and click **Edit thresholds** in the
-**Thresholds** card. Only admins can change them.
+To change the thresholds later, go to **Settings → Thresholds → Edit thresholds**. Only admins can change them.
 
 ## Step 5: A first look at Looma
 
@@ -152,7 +151,8 @@ are done.
 
 Which steps count:
 
-- **Connect a channel** is done once your organization has connected an integration.
+- **Connect a channel** is done once your organization has connected an integration such as Shopify or an
+  API source. The chat widget and inbound email don't count.
 - **Invite your team** is done once your organization has a second member or an open
   invitation. It is optional for a team of one, and required otherwise, including when you
   haven't said how big your team is.
@@ -161,8 +161,8 @@ Which steps count:
 
 The checklist disappears when every required step is done. A skipped step doesn't count as done.
 
-To hide the checklist before that, click **Dismiss**. To bring it back, go to **Settings** and
-click **Show the setup checklist** in the **Setup checklist** card.
+To hide the checklist before that, click **Dismiss**. To bring it back, go to
+**Settings → Setup checklist → Show the setup checklist**.
 
 ## What happens next
 

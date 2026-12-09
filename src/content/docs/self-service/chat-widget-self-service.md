@@ -41,7 +41,7 @@ write to your team.
 
 Everything you write is shown as plain text. Line breaks are kept, and a link opens in a new tab.
 
-Changes you make can take a couple of minutes to reach the widget.
+Changes you make can take up to two minutes to reach the widget.
 
 ## See what self-service answered
 

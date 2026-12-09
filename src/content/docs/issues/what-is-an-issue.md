@@ -1,6 +1,6 @@
 ---
 title: What an issue is
-description: An issue groups similar conversations, with a kind, a severity, a status, a trend over time and links to issues that may be about the same thing.
+description: An issue groups similar conversations about the same question, problem or request, with a kind, a severity, a status and a trend over time.
 sidebar:
   order: 1
 ---
@@ -29,9 +29,6 @@ to one, it joins that issue. If not, Looma creates a new issue for it.
 
 Admins can change how close "close enough" is. See
 [Set your organization's issue thresholds](../issue-alerts/#set-your-organizations-thresholds).
-
-Issues are never merged into one another. When two issues look alike, Looma links them as
-[possibly related](#possibly-related-issues) instead.
 
 ## Kind, severity and status
 
@@ -94,15 +91,6 @@ percentage, and when it joined. Click a subject to open the conversation.
 
 To work through them in the inbox, click **Open in inbox**. See
 [See the conversations of an issue](../../inbox/filter-the-inbox/#see-the-conversations-of-an-issue).
-
-## Possibly related issues
-
-When Looma finds that two issues are close but not the same, it links them. The issue's page then
-shows a **Possibly related** card with up to 10 linked issues, most recently seen first. Each one
-shows its title, status and number of occurrences, and the title opens that issue.
-
-The links are suggested automatically, so treat them as a hint to check. An issue with no linked
-issues has no **Possibly related** card.
 
 ## Related
 

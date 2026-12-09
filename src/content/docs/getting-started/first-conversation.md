@@ -25,22 +25,13 @@ Everything in the inbox works without AI: you can open the conversation, reply t
 
 ## Turn on AI
 
-AI has two switches, and both must be on for a conversation to be analysed. Only admins can
-change them.
-
-1. Go to **Settings** and click **AI settings** in the **AI** card.
-2. Under **AI for the organization**, turn on **Use AI in this organization**.
-3. Under **Connectors**, turn on the switch for each integration whose conversations Looma
-   should analyse.
-
-When you turn on an integration's switch, Looma analyses its conversations from the last 24
-hours.
-
-Turning off **Use AI in this organization** turns AI off for every integration at once.
+An admin turns AI on for the organization and for each integration. See
+[Turn AI on or off](../../ai/turn-ai-on-or-off/).
 
 ## Conversation analysis
 
-Open the conversation. The **Analysis** card shows what Looma made of it:
+Open the conversation. The **Analysis** card shows the
+[conversation analysis](../../ai/conversation-analysis/), what Looma made of it:
 
 - the kind of conversation (question, problem or request), and whether Looma recommends
   escalating it;
@@ -53,7 +44,8 @@ Until the conversation is analysed, the card says "No analysis yet." If AI is of
 conversation, the card says what is off, for example "AI is off for this organization.", and
 admins get an **AI settings** link.
 
-If the analysis got something wrong, click **Edit** on the card to correct it.
+If the analysis got something wrong, click **Edit** on the card to
+[correct it](../../ai/correct-an-analysis/).
 
 ## Issues
 
@@ -74,7 +66,8 @@ labelled **AI suggestion**.
 - Click **Discard** to remove it.
 - Click **Helpful** or **Not helpful** to rate it.
 
-Nothing is sent to the customer until you send the reply yourself.
+Nothing is sent to the customer until you send the reply yourself. See
+[Use a suggested reply](../../ai/suggested-replies/).
 
 ## Related
 

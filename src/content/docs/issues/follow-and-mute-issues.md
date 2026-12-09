@@ -26,8 +26,8 @@ As a subscriber you are emailed when the issue:
 You get these emails even when the organization's setting for that event leaves you out, for
 example when it emails admins only. You get one email for each event, never two.
 
-Your own choices still apply. If you cleared **Email me** for an event in the **Notifications**
-table of **Settings**, you aren't emailed about that event for any issue.
+Your own choices still apply. If you cleared **Email me** for an event in
+**Settings → Notifications**, you aren't emailed about that event for any issue.
 
 ### Who follows an issue automatically
 
@@ -42,7 +42,7 @@ assigned to you.
 
 ### Hear only about your own issues
 
-Under **My delivery** in **Settings**, choose **Only issues and conversations assigned to me or
+In **Settings → My delivery**, choose **Only issues and conversations assigned to me or
 that I follow** for **Email me about**. Issue emails then reach you only for issues you follow or
 that are assigned to you or your team.
 

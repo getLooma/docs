@@ -54,7 +54,7 @@ soon** in the [inbox filters](../../inbox/filter-the-inbox/). A
 Looma raises each alert once per conversation and target: one when the target is at risk, and one
 when it is missed. If the target is met before the at-risk email goes out, no email is sent.
 
-In the **Notifications** table in **Settings**, the rows **SLA targets at risk** and **SLA targets
+In **Settings → Notifications**, the rows **SLA targets at risk** and **SLA targets
 missed** set who is emailed:
 
 - **Email goes to** is the organization's choice, set by an admin. It starts as **Assignee

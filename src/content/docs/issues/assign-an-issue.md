@@ -12,8 +12,8 @@ long as it is theirs.
 ## Before you start
 
 - Any member can assign an issue, to themselves or to someone else.
-- To assign to a team, the team has to exist. Admins create teams in the **Teams** section of
-  **Settings**.
+- To assign to a team, the team has to exist. Admins create teams in
+  **Settings → Teams**.
 
 ## Assign an issue
 
@@ -44,8 +44,8 @@ When you assign an issue to a team:
 In both cases, the other people who [follow the issue](../follow-and-mute-issues/) are emailed
 about who it was assigned to. The emails don't carry anything a customer wrote.
 
-To stop these emails for yourself, go to **Settings**, find **Issues assigned to me** in the
-**Notifications** table and clear **Email me**.
+To stop these emails for yourself, go to **Settings → Notifications**, find the
+**Issues assigned to me** row and clear **Email me**.
 
 ## Find issues by assignee
 

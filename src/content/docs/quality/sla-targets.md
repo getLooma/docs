@@ -4,7 +4,7 @@ description: Admins set first response and resolution targets by priority, chann
 ---
 
 An SLA target is the time your team gives itself to send a first response to a conversation, or
-to resolve it. Admins set targets as policies from the **SLA** card in **Settings**, along with
+to resolve it. Admins set targets as policies in **Settings → SLA → SLA targets**, along with
 the business hours and holidays the targets are counted in. Looma then times each new
 conversation and warns you before a target is missed.
 
@@ -19,7 +19,7 @@ conversation and warns you before a target is missed.
 Without business hours, timers count around the clock. With them, timers count only while you
 are open.
 
-1. Go to **Settings** and click **SLA targets** in the **SLA** card.
+1. Go to **Settings → SLA → SLA targets**.
 2. Under **Business hours**, enter your **Time zone** as a region name, such as `Europe/Paris`.
    An offset such as `UTC+3` isn't accepted.
 3. For each weekday, check **Open** and set the **From** and **To** times, or uncheck it for a

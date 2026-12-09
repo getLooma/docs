@@ -26,7 +26,7 @@ period, or connect a channel.
 
 ## The summary tiles
 
-Five tiles sum up the period. Click a tile to open the inbox with the matching filter.
+Summary tiles sum up the period. Click a tile to open the inbox with the matching filter.
 
 | Tile                              | What it counts                                                                                             | Opens                                           |
 | --------------------------------- | ---------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |

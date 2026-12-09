@@ -28,7 +28,7 @@ carry what customers wrote.
 
 Only admins can change these settings.
 
-1. Go to **Settings** and click **Edit thresholds** in the **Thresholds** card.
+1. Go to **Settings → Thresholds → Edit thresholds**.
 2. Change the values you need.
 3. Click **Save thresholds**. The page confirms with "Thresholds saved."
 
@@ -113,7 +113,7 @@ Members can't set **Regressed** themselves. Once you have looked at a regressed 
 
 ## Choose who is emailed
 
-The **Notifications** table in **Settings** has one row for each alert.
+The table in **Settings → Notifications** has one row for each alert.
 
 - **Email goes to** is the organization's choice, set by admins: **All members**, **Admins only**,
   **Nobody**, or **Chosen teams and members**. It starts on **All members**.
