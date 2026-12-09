@@ -17,14 +17,14 @@ If no conversation was created in the period, the page says so and links to your
 
 ## The tiles
 
-| Tile                           | What it shows                                                             |
-| ------------------------------ | ------------------------------------------------------------------------- |
-| **Conversations**              | Conversations created in the period                                       |
-| **Median first response**      | Typical time to the first reply from a member or the AI, internal notes left out |
-| **Median resolution**          | Typical time from creation to resolution, for resolved conversations      |
-| **Open backlog**               | Conversations from the period that are still open or pending              |
-| **High churn-risk conversations** | Conversations whose churn risk is 70% or more                          |
-| **Answered by AI**             | The share of chat conversations the AI handled without a hand-off         |
+| Tile                              | What it shows                                                                    |
+| --------------------------------- | -------------------------------------------------------------------------------- |
+| **Conversations**                 | Conversations created in the period                                              |
+| **Median first response**         | Typical time to the first reply from a member or the AI, internal notes left out |
+| **Median resolution**             | Typical time from creation to resolution, for resolved conversations             |
+| **Open backlog**                  | Conversations from the period that are still open or pending                     |
+| **High churn-risk conversations** | Conversations whose churn risk is 70% or more                                    |
+| **Answered by AI**                | The share of chat conversations the AI handled without a hand-off                |
 
 A median reads empty when no conversation in the period qualifies. The satisfaction and quality
 tiles appear on the page too. The quality tile shows scores only for conversations you may see,
