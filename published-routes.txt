@@ -37,3 +37,4 @@
 /self-service/chat-widget-self-service/
 /self-service/faq-entries/
 /self-service/flows/
+/integrations/powered-by-looma/
