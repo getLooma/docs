@@ -37,7 +37,8 @@ organization." See [Turn AI on or off](../turn-ai-on-or-off/).
 
 Urgency, frustration, churn risk and confidence are shown as a percentage with a bar. For the
 first three, a higher value is more serious, and the bar turns from the accent colour to amber,
-then red.
+then red. When the analysis has no value for a score, Looma shows **n/a** with an empty bar,
+and screen readers don't announce a bar for it.
 
 The requested remedy is one of **Wants a refund**, **Wants a return**, **Wants a replacement**,
 **Wants credit** or **Wants to cancel**. Nothing is shown when the customer asks for none.

@@ -48,6 +48,13 @@ conversation's integration. A new integration starts with AI off.
 
 See [Turn AI on or off](../../ai/turn-ai-on-or-off/).
 
+## Page performance
+
+To measure how fast Looma's pages load and respond, your browser reports a few timings, such as how
+long a page took to appear. Each report names the kind of page, for example the inbox, and not its
+address. It sets no cookie and carries no identifier, so it can't be linked to a person,
+conversation or customer.
+
 ## Who in your organization can see what
 
 | What                                                   | Who can see it                        |
