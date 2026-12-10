@@ -38,13 +38,20 @@ Your own choices still apply. If you cleared **Email me** for an event in
 ### Stop following
 
 Click **Unfollow**. It removes you from the issue's subscribers, including when the issue is
-assigned to you.
+assigned to you or your team. You stop getting the emails you get as the issue's assignee or
+subscriber. Your organization's notification settings may still email you about the issue.
+
+If the issue is assigned to you or your team, Looma asks "You're assigned to this issue. Stop
+getting its alerts?" first. Click **Unfollow** to confirm, or **Cancel** to stay subscribed.
+
+Following the issue again subscribes you again. So does a new assignment to you or your team.
 
 ### Hear only about your own issues
 
 In **Settings → My delivery**, choose **Only issues and conversations assigned to me or
-that I follow** for **Email me about**. Issue emails then reach you only for issues you follow or
-that are assigned to you or your team.
+that I follow** for **Email me about**. Issue emails then reach you only for issues you're
+subscribed to: the ones you follow, and the ones assigned to you or your team unless you
+unfollowed them.
 
 ## Mute an issue until more conversations arrive
 
