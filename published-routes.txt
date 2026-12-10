@@ -38,3 +38,4 @@
 /self-service/faq-entries/
 /self-service/flows/
 /inbox/check-reply-delivery/
+/issues/issue-status-and-trend/

@@ -23,6 +23,11 @@ back button and a link you share all show the same list.
 Filters combine: a conversation shows only when it matches every filter you set. When nothing
 matches, the inbox says so; clear a filter to see more.
 
+## Load more conversations
+
+The inbox lists 25 conversations at a time. When more match, click **Load more** below the list to
+add the next 25. Changing a filter starts the list again from the first page.
+
 ## Filter by tags
 
 1. Click **Tags** in the filter bar.
