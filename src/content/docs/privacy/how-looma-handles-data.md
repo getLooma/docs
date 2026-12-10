@@ -50,10 +50,12 @@ See [Turn AI on or off](../../ai/turn-ai-on-or-off/).
 
 ## Page performance
 
-To measure how fast Looma's pages load and respond, your browser reports a few timings, such as how
-long a page took to appear. Each report names the kind of page, for example the inbox, and not its
-address. It sets no cookie and carries no identifier, so it can't be linked to a person,
-conversation or customer.
+To measure how fast the Looma app loads and responds, your browser sends Looma a few measurements
+when you leave or hide a page. One example is how long the page took to appear. Each report names
+the kind of page, for example the inbox, and not its address. The report itself doesn't set a
+cookie and doesn't include your name, your organization or the conversation or customer you were
+viewing.
+Looma records the measurements only as totals for each kind of page.
 
 ## Who in your organization can see what
 
