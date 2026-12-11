@@ -25,7 +25,7 @@ the field.
 | **Sentiment**        | positive, neutral or negative                                                     |
 | **Intent kind**      | question, problem or request                                                      |
 | **Requested remedy** | none, refund, return, replacement, credit or cancellation                         |
-| **Escalation**       | Check or clear **Recommend escalation**                                           |
+| **Needs a person**   | Check or clear **Needs a person**                                                 |
 | **Summary**          | Text, up to 1,000 characters                                                      |
 | **Customer wants**   | Text, up to 200 characters                                                        |
 | **Topics**           | Up to five topics; type one and click **Add topic**, or remove one with its **×** |
@@ -50,7 +50,7 @@ over depends on the field.
 - **For the whole conversation:** **Intent kind**, **Requested remedy**, **Customer wants**,
   **Topics** and **Language**. Your correction also applies to later analyses of the conversation.
 - **For one customer message:** **Summary**, **Sentiment**, **Urgency**, **Frustration**,
-  **Churn risk** and **Escalation**. These describe how the conversation is
+  **Churn risk** and **Needs a person**. These describe how the conversation is
   going, so the analysis of the customer's next message shows its own reading until someone
   corrects it there.
 

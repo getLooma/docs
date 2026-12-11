@@ -51,7 +51,7 @@ With **Only issues and conversations assigned to me or that I follow**, you're e
 
 - the issues you follow, including the ones you created and the ones assigned to you or to your
   team;
-- escalations and SLA alerts about conversations assigned to you.
+- conversations that need a person and SLA alerts, for conversations assigned to you.
 
 You no longer get emails about other issues and conversations, and none about new issues.
 

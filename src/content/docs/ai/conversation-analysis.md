@@ -23,7 +23,7 @@ organization." See [Turn AI on or off](../turn-ai-on-or-off/).
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
 | Kind                     | Whether the customer has a **question**, a **problem** or a **request**                                                   |
 | Requested remedy         | What the customer asks for, when they ask for something: **Wants a refund**, **Wants a return**, and so on                |
-| **Escalate**             | Shown when the analysis recommends handing the conversation to a senior agent or a manager                                |
+| **Needs a person**       | Shown when the analysis recommends handing the conversation to a senior agent or a manager                                |
 | Summary                  | A few sentences on what the conversation is about                                                                         |
 | **Customer wants**       | The customer's goal in one line                                                                                           |
 | Topics                   | Up to five short labels, such as the subject of the request                                                               |
