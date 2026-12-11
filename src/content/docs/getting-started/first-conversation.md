@@ -55,7 +55,7 @@ status, kind and severity. Until the conversation is grouped, the card says "Not
 
 A conversation joins the nearest existing issue when it is close enough to it. Otherwise Looma
 creates a new issue. Admins set how close is close enough, and whether the team hears about each
-new issue, in the [thresholds](../setup-wizard/#step-4-thresholds-and-notifications).
+new issue, in the [thresholds](../setup-wizard/#step-5-thresholds-and-notifications).
 
 ## Suggested replies
 
