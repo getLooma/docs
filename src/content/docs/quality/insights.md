@@ -33,7 +33,7 @@ Summary tiles sum up the period. Click a tile to open the inbox with the matchin
 | **Conversations**                 | The conversations created in the period                                                                    | The inbox, any status                           |
 | **Median first response**         | The median time from a conversation's creation to the first reply by a member. Internal notes don't count. | The inbox, any status                           |
 | **Median resolution**             | The median time from creation to resolution, over the resolved conversations                               | The inbox, resolved conversations               |
-| **Open backlog**                  | The period's conversations that are open or pending now                                                    | The inbox, open conversations                   |
+| **Open conversations**            | The period's conversations that are open now. Pending ones are under **Backlog by status**.                | The inbox, open conversations                   |
 | **High churn-risk conversations** | The conversations whose latest conversation analysis gives a churn risk of 70% or more                     | Nothing: the inbox has no filter for churn risk |
 
 A conversation that your team started doesn't enter the median first response. A median reads
