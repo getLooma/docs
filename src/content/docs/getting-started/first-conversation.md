@@ -33,8 +33,8 @@ An admin turns AI on for the organization and for each integration. See
 Open the conversation. The **Analysis** card shows the
 [conversation analysis](../../ai/conversation-analysis/), what Looma made of it:
 
-- the kind of conversation (question, problem or request), and whether Looma recommends
-  escalating it;
+- the kind of conversation (question, problem or request), and whether it needs a
+  person;
 - a summary, and what the customer wants under **Customer wants**;
 - topics, and **Suggested next steps**;
 - **Sentiment** and **Language**;
