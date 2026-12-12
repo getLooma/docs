@@ -1,14 +1,14 @@
 ---
 title: Set up your organization with the setup wizard
-description: The setup wizard takes an admin through five steps, from describing the team to a first look at Looma. Every step can be skipped and resumed later.
+description: The setup wizard takes an admin through six steps, from describing the team to a first look at Looma. Every step can be skipped and resumed later.
 sidebar:
   order: 2
 ---
 
-The setup wizard opens right after you create an organization. It takes an admin through five
-steps: **About your team**, **Connect a channel**, **Invite your team**, **Thresholds and
-notifications** and **A first look at Looma**. You can skip any step, leave at any time, and
-pick up later from the setup checklist in the inbox.
+The setup wizard opens right after you create an organization. It takes an admin through six
+steps: **About your team**, **Connect a channel**, **Let Looma analyse your conversations**,
+**Invite your team**, **Thresholds and notifications** and **A first look at Looma**. You can
+skip any step, leave at any time, and pick up later from the setup checklist in the inbox.
 
 ## Before you start
 
@@ -19,7 +19,7 @@ pick up later from the setup checklist in the inbox.
 
 ## Move through the wizard
 
-Each step shows its position, for example "Step 2 of 5", and the list of steps at the top links
+Each step shows its position, for example "Step 2 of 6", and the list of steps at the top links
 to each one.
 
 - **Continue** saves the step and opens the next one. On the last step it is called **Finish**.
@@ -50,7 +50,7 @@ customers use, and it doesn't connect anything by itself.
 Your answers change the next steps:
 
 - The channels you choose decide which integrations the next step shows first.
-- A team of one doesn't get the **Invite your team** step, so the wizard has four steps.
+- A team of one doesn't get the **Invite your team** step, so the wizard has five steps.
 - The goals you choose decide which features the last step shows first.
 
 To change your answers later, open this step again from the setup checklist.
@@ -79,7 +79,31 @@ How the step chooses what to show:
 **Continue** appears only once a channel is connected. Until then, use **Skip** and connect one
 later.
 
-## Step 3: Invite your team
+## Step 3: Let Looma analyse your conversations
+
+Looma's AI reads each conversation to say what the customer wants and how they feel, groups
+recurring problems into issues, flags customers at risk of leaving and drafts replies. AI is off
+until you turn it on. This step does it in one click.
+
+If AI is in your plan, click **Turn on AI**. Looma turns AI on for the organization and for
+each integration that is connected now and brings in conversations, such as the chat widget,
+email or Shopify. Notification-only connectors, such as Linear, Slack notifications and Discord
+notifications, are left as they are.
+
+If AI isn't in your plan, the step says what to do instead. If you can't turn AI on, get in touch
+with Looma.
+
+Once AI is on, the step says "AI is on." Looma analyses the conversations of the last 24 hours,
+then each new customer message on those integrations as it arrives.
+
+An integration you connect later starts with AI off, even after this step. To turn it on, go to
+**Settings → AI settings**. See [Turn AI on or off](../../ai/turn-ai-on-or-off/).
+
+**Continue** appears once AI is on. You don't have to turn AI on now: on this step the skip
+button reads **Not now**. Unlike a skipped step elsewhere, **Not now** counts toward setup. You
+can turn AI on later in **Settings → AI settings**.
+
+## Step 4: Invite your team
 
 Invite the teammates who answer customers with you. This step isn't shown to a team of one.
 
@@ -98,7 +122,7 @@ already have a Looma account.
 | "This person is already a member."                          | The address belongs to a member of the organization. |
 | "Too many invitations were sent recently. Try again later." | Looma limits how many invitations you send at once.  |
 
-## Step 4: Thresholds and notifications
+## Step 5: Thresholds and notifications
 
 This step sets how conversations cluster into issues, when an issue triggers the threshold
 alert, and whether your team hears about new issues. It is optional, and the defaults suit most
@@ -118,7 +142,7 @@ These settings apply to the whole team. Each member chooses which emails they ge
 
 To change the thresholds later, go to **Settings → Thresholds → Edit thresholds**. Only admins can change them.
 
-## Step 5: A first look at Looma
+## Step 6: A first look at Looma
 
 The last step shows what Looma does with every conversation it receives, one card per feature:
 **Suggested replies**, **Issues**, **Churn risk in every analysis**, **Customer risk** and
@@ -126,6 +150,9 @@ The last step shows what Looma does with every conversation it receives, one car
 
 - If you chose goals in step 1, their features come first and the others follow under **Also in
   Looma**.
+- While AI is off, every feature that needs it is marked **Needs AI**, with a **Turn on AI** link
+  back to step 3. **Customer risk** works without AI: it comes from your orders' refunds and
+  chargebacks.
 - If a conversation has arrived, the step shows it under **Your first conversation** (or **Your
   latest conversation**, with the number so far): its subject, the one-line summary of its
   analysis or "Not analysed yet", and an **Open the conversation** link.
@@ -139,7 +166,7 @@ Click **Finish** to open the inbox.
 Until setup is done, admins see a setup checklist at the top of the inbox, titled "Set up" and
 your organization's name. Other members never see it.
 
-The checklist lists the five steps, each with a status, and says how many of the required steps
+The checklist lists the six steps, each with a status, and says how many of the required steps
 are done.
 
 | Status       | Meaning                                                     |
@@ -153,13 +180,19 @@ Which steps count:
 
 - **Connect a channel** is done once your organization has connected an integration such as Shopify or an
   API source. The chat widget and inbound email don't count.
+- **Turn on AI analysis** is done once AI is in your plan and is on for your organization and for
+  at least one integration that brings in conversations. Here the chat widget and email count;
+  Linear, Slack notifications and Discord notifications don't. Choosing **Not now** shows the
+  step as **Skipped** with **Resume** while the checklist is shown. Once every required step is
+  done the checklist disappears, so turn AI on in **Settings → AI settings** instead.
 - **Invite your team** is done once your organization has a second member or an open
   invitation. It is optional for a team of one, and required otherwise, including when you
   haven't said how big your team is.
 - **Take a first look** is done when you click **Finish** on the last step.
 - **Tell us about your team** and **Set thresholds and notifications** are always optional.
 
-The checklist disappears when every required step is done. A skipped step doesn't count as done.
+The checklist disappears when every required step is done. A skipped step doesn't count, except
+**Turn on AI analysis**, where **Not now** counts toward setup.
 
 To hide the checklist before that, click **Dismiss**. To bring it back, go to
 **Settings → Setup checklist → Show the setup checklist**.
