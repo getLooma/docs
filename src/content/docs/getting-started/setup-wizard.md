@@ -85,29 +85,23 @@ Looma's AI reads each conversation to say what the customer wants and how they f
 recurring problems into issues, flags customers at risk of leaving and drafts replies. AI is off
 until you turn it on. This step does it in one click.
 
-What the step offers depends on your plan:
+If AI is in your plan, click **Turn on AI**. Looma turns AI on for the organization and for
+each integration that is connected now and brings in conversations, such as the chat widget,
+email or Shopify. Notification-only connectors, such as Linear, Slack notifications and Discord
+notifications, are left as they are.
 
-| Your plan                              | What to click                           | What happens                                                                                                                                                                       |
-| -------------------------------------- | --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Includes AI                            | **Turn on AI**                          | Looma turns AI on for the organization and for every channel that carries conversations.                                                                                           |
-| Free, and you haven't had a trial      | **Start the free trial and turn on AI** | Stripe opens to start the 14-day Growth trial. It asks for a billing address but not a card. When you come back, the step says your trial is starting, then turns AI on by itself. |
-| Free, and you have already had a trial | **Choose a plan**                       | The billing page opens so you can choose a plan that includes AI.                                                                                                                  |
+If AI isn't in your plan, the step says what to do instead. If you can't turn AI on, get in touch
+with Looma.
 
-If your trial is already active by the time you come back from Stripe, the step offers **Turn on
-AI** instead: click it to finish.
+Once AI is on, the step says "AI is on." Looma analyses the conversations of the last 24 hours,
+then each new customer message on those integrations as it arrives.
 
-Once AI is on, the step says "AI is on." Looma then analyses every new conversation and the
-conversations of the last 24 hours. The trial covers up to 100 AI conversations. When it ends,
-AI continues if you have added a card, and stops if you haven't; nothing is deleted. On a plan
-that includes AI, usage counts toward the monthly AI limit that admins set in
-**Settings → Billing**.
-
-If you leave Stripe without starting the trial, the step says "Checkout was cancelled. Nothing
-was charged." and offers the trial again.
+An integration you connect later starts with AI off, even after this step. To turn it on, go to
+**Settings → AI settings**. See [Turn AI on or off](../../ai/turn-ai-on-or-off/).
 
 **Continue** appears once AI is on. You don't have to turn AI on now: on this step the skip
 button reads **Not now**. Unlike a skipped step elsewhere, **Not now** counts toward setup. You
-can turn AI on later from the setup checklist.
+can turn AI on later in **Settings → AI settings**.
 
 ## Step 4: Invite your team
 
@@ -186,8 +180,11 @@ Which steps count:
 
 - **Connect a channel** is done once your organization has connected an integration such as Shopify or an
   API source. The chat widget and inbound email don't count.
-- **Turn on AI analysis** is done once AI is on for your organization and at least one channel.
-  Choosing **Not now** shows the step as **Skipped** with **Resume**, so you can come back to it.
+- **Turn on AI analysis** is done once AI is in your plan and is on for your organization and for
+  at least one integration that brings in conversations. Here the chat widget and email count;
+  Linear, Slack notifications and Discord notifications don't. Choosing **Not now** shows the
+  step as **Skipped** with **Resume** while the checklist is shown. Once every required step is
+  done the checklist disappears, so turn AI on in **Settings → AI settings** instead.
 - **Invite your team** is done once your organization has a second member or an open
   invitation. It is optional for a team of one, and required otherwise, including when you
   haven't said how big your team is.
