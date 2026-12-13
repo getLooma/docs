@@ -1,6 +1,6 @@
 ---
 title: Manage the chat widget
-description: Admins change the chat widget's allowed origins, rotate its key, disable it or re-enable it with its saved origins from Integrations.
+description: Admins change the chat widget's allowed origins and appearance, rotate its key, disable it or re-enable it with its saved origins.
 ---
 
 Admins manage the chat widget from its page: click **Integrations** in the sidebar, then **Chat
@@ -32,6 +32,30 @@ still there.
 ## Copy the snippet again
 
 Under **Install snippet**, click **Copy snippet**. It's the same snippet until you rotate the key.
+
+## Change how the widget looks
+
+While the widget is enabled, the **Appearance** card on its page changes how it looks to your visitors. Only admins see it.
+
+1. Click **Integrations** in the sidebar, then **Chat widget** under **Connections**.
+2. In **Appearance**, change any of the following:
+   - **Main color**: the header, the chat button and your visitors' messages. Looma picks white or dark text for it. Leave it empty to keep Looma's color.
+   - **Logo address**: a link to a PNG, JPEG, GIF or WebP image over `https`, shown in the header.
+   - **Title**, up to 40 characters.
+   - **Welcome message**, up to 120 characters, shown at the top of a new conversation.
+   - **Start form text**, up to 300 characters, the first sentence above the name and email fields.
+   - **Button position**: left or right, and its distance from the side and from the bottom, 0 to 100 px.
+   - **Button style**: icon only, or icon with **Button text** of up to 24 characters.
+3. Check the preview next to the form, which shows the widget with the values you typed. A new logo appears in the preview only after you save.
+4. Click **Save appearance**.
+
+Visitors see the change within about a minute. The snippet on your pages doesn't change.
+
+If neither white nor dark text can be read on the main color you chose, Looma refuses it and says so. Choose a darker or lighter color.
+
+The notice that an AI assistant may answer, the notice about handing a chat to a person, and the privacy notice on the start form always stay. **Show "Powered by Looma" in the widget** is a separate setting on the same page.
+
+To undo every change, click **Reset to Looma's default**. Resetting doesn't change the "Powered by Looma" setting.
 
 ## Rotate the key
 
