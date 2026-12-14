@@ -12,13 +12,13 @@ again at each step as the issue grows.
 
 ## The alerts at a glance
 
-| Alert             | Sent when                                                                     | Row in **Settings**    |
-| ----------------- | ----------------------------------------------------------------------------- | ---------------------- |
-| New issue         | Looma or a member creates an issue                                            | **New issues**         |
-| Threshold crossed | An issue's conversations reach the organization's threshold, or its own steps | **Thresholds crossed** |
-| Back from mute    | A muted issue has received the conversations it was muted for                 | **Thresholds crossed** |
-| Escalating        | An issue has far more conversations in the last 24 hours than usual           | **Escalating issues**  |
-| Regression        | A resolved issue receives a new conversation                                  | **Regressions**        |
+| Alert             | Sent when                                                                                             | Row in **Settings**    |
+| ----------------- | ----------------------------------------------------------------------------------------------------- | ---------------------- |
+| New issue         | Looma or a member creates an issue                                                                    | **New issues**         |
+| Threshold crossed | An issue's conversations within the alert window reach the organization's threshold, or its own steps | **Thresholds crossed** |
+| Back from mute    | A muted issue has received the conversations it was muted for                                         | **Thresholds crossed** |
+| Escalating        | An issue has far more conversations in the last 24 hours than usual                                   | **Escalating issues**  |
+| Regression        | A resolved issue receives a new conversation                                                          | **Regressions**        |
 
 An issue whose status is **Ignored** sends no alerts, and neither does a
 [muted issue](../follow-and-mute-issues/). Alert emails name the issue and link to it. They never
@@ -32,17 +32,25 @@ Only admins can change these settings.
 2. Change the values you need.
 3. Click **Save thresholds**. The page confirms with "Thresholds saved."
 
-| Setting                                  | What it does                                                                                                     | Allowed values                | Default |
-| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ----------------------------- | ------- |
-| **Bucketing distance threshold**         | The largest distance at which a conversation still joins its nearest issue. Above it, Looma creates a new issue. | Greater than 0 and at most 2  | 0.25    |
-| **Occurrences before escalation**        | How many conversations an issue needs before Looma sends the threshold alert.                                    | A whole number from 1 to 1000 | 3       |
-| **Notify the team about each new issue** | Whether Looma sends the new issue alert.                                                                         | Checked or unchecked          | Checked |
+| Setting                                  | What it does                                                                                                     | Allowed values                | Default                         |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ----------------------------- | ------------------------------- |
+| **Bucketing distance threshold**         | The largest distance at which a conversation still joins its nearest issue. Above it, Looma creates a new issue. | Greater than 0 and at most 2  | 0.25                            |
+| **Occurrences before escalation**        | How many conversations an issue needs within the alert window before Looma sends the threshold alert.            | A whole number from 1 to 1000 | 3                               |
+| **Alert window (hours)**                 | The period in which an issue's conversations count toward the threshold.                                         | A whole number from 1 to 720  | 24                              |
+| **Notify the team about each new issue** | Whether Looma sends the new issue alert.                                                                         | Checked or unchecked          | Unchecked for new organizations |
 
 A smaller bucketing distance gives more issues, each more specific. A larger one gives fewer,
 broader issues.
 
-With the organization's threshold, an issue alerts once: when its conversations reach the number
-you set.
+Organizations created before this setting keep their choice for **Notify the team about each new
+issue**.
+
+With the organization's threshold, an issue alerts when the conversations it received within the
+alert window reach the number you set. By default, that is 3 conversations in 24 hours. The alert
+email says, for example, "3 conversations in the last 24 hours".
+
+Looma alerts at most once per window. If the issue flares up again after that window, it alerts
+again. Conversations older than the window don't count.
 
 ## Give one issue its own alert steps
 
