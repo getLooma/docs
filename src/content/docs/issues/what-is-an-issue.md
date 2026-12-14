@@ -58,8 +58,14 @@ An issue that is suddenly growing also shows an **Escalating** badge next to its
 
 ## The issues list
 
-**Issues** in the sidebar lists your organization's issues, most recently seen first.
+**Issues** in the sidebar lists your organization's recurring issues, most recently seen first. A
+recurring issue has 2 or more conversations. Issues you create by hand always show.
 
+- **Show** switches between **Recurring issues** (the default) and **All issues**. The choice is
+  kept in the page's address, so you can share the link.
+- When the list hides issues, the page says how many, for example "3 issues with fewer than 2
+  conversations are hidden", with a **Show all issues** link. Before any issue recurs, the page
+  reads "No recurring issues yet."
 - **Search** finds issues by their title or description.
 - Click a column heading to sort by it.
 - **Assigned to** narrows the list to one owner. See
