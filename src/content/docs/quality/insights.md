@@ -45,10 +45,11 @@ Under the tiles, each section breaks the period down one way.
 
 - **Conversations per day:** a chart of the conversations created on each day.
 - **Top issues:** up to ten issues, ordered by how many of the period's conversations they hold.
-  Each row has the issue, its **Conversations** count and a daily **Trend**. Click the issue to
-  open it, or the count to see its conversations in the inbox. **New in this period** lists the
-  issues first seen in the period, and **Regressed** the regressed issues that got a
-  conversation in it.
+  The table has the columns **Issue**, **Kind**, **Status**, **Conversations** and **Trend**.
+  Click the issue to open it, or the count to see its conversations in the inbox. A long title is
+  cut short; hover over it or move focus to it to read it in full. On a narrow screen the table
+  scrolls sideways. Below it, **New in this period** lists the issues first seen in the period,
+  and **Regressed** the regressed issues that got a conversation in it.
 
 <!-- vale Looma.Terms = NO -->
 <!-- The section's label in the app. -->
@@ -66,6 +67,33 @@ Under the tiles, each section breaks the period down one way.
 The reasons and the mood come from each conversation's latest conversation analysis. When a
 member corrected a value of the analysis, Insights counts the corrected value. The reasons section
 says how many conversations of the period were analysed.
+
+## Read the trend of a top issue
+
+The **Trend (conversations per day)** column says in words where an issue is heading. It compares
+the later half of the period's days with the earlier half.
+
+| Trend              | Meaning                                                       |
+| ------------------ | ------------------------------------------------------------- |
+| **Growing, up N**  | The later half has N more conversations than the earlier half |
+| **Fading, down N** | The later half has N fewer conversations                      |
+| **No change**      | Both halves have the same number                              |
+| **New**            | The issue was first seen in this period                       |
+
+Each trend has an icon and a word as well as a colour. Hover over it to see the two sums. Beside
+it, a small chart shows the conversations for each day; hover over a bar for its date and count.
+The chart appears only when at least three days of the period have a conversation. A line under
+the table says what is compared.
+
+## Resize the table columns
+
+Drag the edge of a column heading to change its width. With the keyboard, move focus to the
+column's resize handle, then press <kbd>←</kbd> or <kbd>→</kbd> to resize it, <kbd>Home</kbd> for
+the narrowest width, or <kbd>Enter</kbd> for the default width. Double-click a handle for the
+default width too.
+
+Your browser remembers the widths for your organization, so they don't follow you to another
+browser. Choose **Reset to defaults** to clear them. The issues list resizes the same way.
 
 ## Related
 
