@@ -11,15 +11,17 @@ keywords that help agents find it.
 
 - You need the admin role. Other members don't see the **Macros** page, but they can use every
   macro from the reply box.
-- An organization has at most 300 macros.
+- An organization has at most 300 macros. The page shows how many you have used, as "240 of 300
+  macros used", once you reach 240.
 
 ## Create a macro
 
-1. Click **Macros** in the sidebar, then **New macro**.
+1. Click **Macros** in the sidebar, then **New macro**. If your organization has no macros yet,
+   choose a starter template instead, or **Start from scratch**.
 2. Enter a **Name** of up to 80 characters. Two macros can't share a name, whatever their case.
 3. Write the **Reply**, up to 5,000 characters of plain text. Line breaks are kept.
 4. To add a variable, put the cursor where it goes and click its button under
-   **Insert a variable**, such as **Customer first name**.
+   **Fill in automatically**, such as **Customer first name**.
 5. Optionally, enter **Keywords** separated by commas: up to 10, each up to 40 characters.
 6. Optionally, choose what the macro does to the conversation under **When sent**. See
    [Add actions to a macro](#add-actions-to-a-macro).
@@ -30,6 +32,13 @@ says which one. See [Macro variables](../macro-variables/) for the full list.
 
 For example, a reply can start with "Hi `{{customer.first_name}}`," and end with
 "`{{agent.first_name}}` at `{{organization.name}}`".
+
+## Start from a template
+
+When your organization has no macros, the **Macros** page offers four starter templates: **Ask for
+more details**, **We are looking into it**, **Sorry for the slow reply** and **All sorted**.
+Choosing one opens the editor with the name and reply filled in. Change the text if you want,
+then click **Create macro**. Nothing is created until you click it.
 
 ## Add actions to a macro
 
@@ -71,7 +80,8 @@ Nothing is saved until you click **Create macro**.
 
 ## See how macros are used
 
-The list shows each macro's keywords, how many times it was **Used**, and when it was **Last
+The list shows a one-line preview of each reply, with variables as labelled chips, and its
+keywords as badges. It also shows how many times it was **Used**, and when it was **Last
 used**, with the most used macros first. A macro counts once for each reply sent with it.
 
 ## Edit or delete a macro
