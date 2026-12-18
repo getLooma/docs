@@ -39,6 +39,7 @@
 /self-service/flows/
 /inbox/check-reply-delivery/
 /issues/issue-status-and-trend/
+/ai/guide-the-ai/
 /inbox/snooze-a-conversation/
 /inbox/send-a-reply-later/
 /integrations/office-hours-auto-reply/
