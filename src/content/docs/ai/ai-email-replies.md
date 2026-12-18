@@ -22,9 +22,9 @@ To turn it off, choose **Off**. The AI settings page shows the current choice, f
 
 ## Review a suggested reply
 
-On an email conversation, the suggestion appears above the reply box, labeled **AI draft from
-your FAQ**, with the FAQ entries it is **Based on**. Use, edit or discard it as you would any
-[suggested reply](../suggested-replies/).
+On an email conversation, the suggestion appears above the reply box with a note that it comes
+from your FAQ, and links to the FAQ entries it is **Based on**. Use, edit or discard it as you
+would any [suggested reply](../suggested-replies/).
 
 Every suggestion counts as AI usage.
 
