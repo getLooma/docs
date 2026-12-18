@@ -39,3 +39,5 @@
 /self-service/flows/
 /inbox/check-reply-delivery/
 /issues/issue-status-and-trend/
+/ai/ai-answers-in-chat/
+/ai/ai-email-replies/
