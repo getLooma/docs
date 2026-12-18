@@ -29,7 +29,7 @@ when.
 ## Choose topics the AI always hands off
 
 These topics apply when the AI answers customers itself: when AI answers are on for your chat
-widget, or AI drafts replies for your email inbox.
+widget, or for the suggested replies it writes on your email inbox.
 
 Under **Always hand off**, select the topics your team should always handle:
 
