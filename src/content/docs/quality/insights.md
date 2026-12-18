@@ -68,6 +68,35 @@ The reasons and the mood come from each conversation's latest conversation analy
 member corrected a value of the analysis, Insights counts the corrected value. The reasons section
 says how many conversations of the period were analysed.
 
+## Satisfaction, quality and experience cards
+
+Further down, cards show how customers rate the help they got and how the conversations score.
+
+- **CSAT by who answered:** two tiles, **Team** and **AI**. Each shows the share of customers who
+  rated 4 or 5 and the number of ratings, such as "2 ratings". A tile with no rating reads "No
+  ratings yet".
+- **Auto QA:** the average review scores, once the period has at least 5 reviewed conversations.
+  Before that, the card says how many more reviewed conversations it needs, for example "3 more
+  reviewed conversations needed", and shows progress such as "2 of 5 reviews". Scores appear as
+  conversations are resolved.
+- **Customer experience:** the experience scores of resolved conversations. Until one is scored, the
+  card says "No experience score yet".
+
+A card that is still waiting for data, and the Auto QA and **Help center** cards, end in a button
+to the page behind them: **Open Quality**, **Open resolved conversations** or **Open
+Self-service**.
+
+## Read the conversations-per-day chart
+
+The chart labels evenly spaced dates, counted back from the last day of the period, and draws a
+zero line and whole-number gridlines. A day with no conversation shows a faint mark. Hover over a
+bar, or focus it, to see its date and count. With a keyboard, press <kbd>Tab</kbd> to enter the
+chart, then <kbd>←</kbd> and <kbd>→</kbd> to move between bars, and <kbd>Home</kbd> and
+<kbd>End</kbd> to jump to the first and last. The chart on an issue's page works the same way.
+
+Values such as sentiment and intent kind appear in sentence case, with short forms like AI, CSAT
+and SLA kept in capitals.
+
 ## Read the trend of a top issue
 
 The **Trend (conversations per day)** column says in words where an issue is heading. It compares
