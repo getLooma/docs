@@ -17,6 +17,8 @@ when the time runs out.
 | **Resolved** or **Closed**    | Paused for first response. The resolution target is met. |
 | **Open** again, after a pause | Runs again, with the business time that was left         |
 
+A [snoozed conversation](../../inbox/snooze-a-conversation/) is **Pending**, so its timers are paused until it wakes.
+
 A paused timer is never missed. A message from the customer doesn't change a timer.
 
 **The first response target** is met by the first reply to the customer from a member.
