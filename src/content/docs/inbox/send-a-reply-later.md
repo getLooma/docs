@@ -14,8 +14,8 @@ its time comes, so the customer sees nothing before then.
    time zone.
 4. Click **Schedule**. The composer empties.
 
-A scheduled reply is text only: it can't carry attachments. It doesn't reopen a resolved
-conversation, just as a reply you send by hand doesn't.
+A scheduled reply is text only: it can't carry attachments. Like a reply you send by hand, it
+doesn't reopen a resolved conversation.
 
 ## Edit or cancel a scheduled reply
 
