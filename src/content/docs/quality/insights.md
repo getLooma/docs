@@ -67,6 +67,24 @@ The reasons and the mood come from each conversation's latest conversation analy
 member corrected a value of the analysis, Insights counts the corrected value. The reasons section
 says how many conversations of the period were analysed.
 
+## Change how a breakdown is shown
+
+Six breakdowns have a **View options** button next to their heading: **Intent**, **Top topics**,
+**Requested remedies**, **Sentiment**, **Backlog by status** and **Suggested replies**. It lets
+you choose how that breakdown looks.
+
+1. Click **View options** next to the breakdown's heading.
+2. Under **Chart**, choose **Bars** (the default) or **Donut**.
+3. Under **Values**, choose **Count** (the default), **Percent** or **Ratio**.
+
+**Percent** is each row's share of the breakdown's total. **Ratio** reads like "7 of 10": the row's
+count out of the total. For **Top topics**, the total is the number of topic mentions. Every chart
+also lists each label with its value, and the labels that link to the inbox keep their links.
+
+An admin's choice is saved for the organization, so every member sees it, including after a
+reload. When a member who is not an admin chooses a view, it applies only for that visit, and
+the menu says so.
+
 ## Related
 
 - [Download the Insights numbers as a CSV file](../insights-csv/).
