@@ -1,5 +1,5 @@
 ---
-date: 2026-12-15
+date: 2026-12-17
 title: Guide the AI and test its answers
 category: new
 docs: /ai/guide-the-ai/

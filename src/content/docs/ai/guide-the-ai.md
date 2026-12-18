@@ -28,6 +28,9 @@ when.
 
 ## Choose topics the AI always hands off
 
+These topics apply when the AI answers customers itself: when AI answers are on for your chat
+widget, or AI drafts replies for your email inbox.
+
 Under **Always hand off**, select the topics your team should always handle:
 
 | Group          | Topics                                                 |
@@ -45,7 +48,8 @@ take a little longer while you have topics selected.
 
 ### Set the hand-off message
 
-In **Hand-off message**, write what a chat visitor sees when the AI hands off. You can use up to
+In **Hand-off message**, write what a chat visitor sees when the AI hands off. It applies when AI
+answers are on for your chat widget. You can use up to
 500 characters. If you leave it empty, Looma shows a default message, "Thanks for your message. A
 person from the team will reply here."
 
