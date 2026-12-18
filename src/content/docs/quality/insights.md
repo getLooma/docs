@@ -67,6 +67,21 @@ The reasons and the mood come from each conversation's latest conversation analy
 member corrected a value of the analysis, Insights counts the corrected value. The reasons section
 says how many conversations of the period were analysed.
 
+## How scores are coloured
+
+Insights colours each score by how good it is and puts a face beside it, so the colour is never
+the only signal. A green smiling face reads **Good**, an amber neutral face **Middling** and a red
+unhappy face **Bad**. A score without a value has no colour and no face.
+
+| Measure                                        | Good        | Middling   | Bad       |
+| ---------------------------------------------- | ----------- | ---------- | --------- |
+| Percentage, such as the CSAT number            | 80% or more | 60% to 79% | below 60% |
+| **Average frustration**, where lower is better | 20% or less | 21% to 40% | above 40% |
+| **Sentiment** rows                             | Positive    | Neutral    | Negative  |
+
+The same colours and faces mark scores on the Quality page, where **Lowest-scoring conversations**
+and **By issue** list the score first.
+
 ## Related
 
 - [Download the Insights numbers as a CSV file](../insights-csv/).
