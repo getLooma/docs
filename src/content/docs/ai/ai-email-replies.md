@@ -26,9 +26,11 @@ On an email conversation, the suggestion appears above the reply box with a note
 from your FAQ, and links to the FAQ entries it is **Based on**. Use, edit or discard it as you
 would any [suggested reply](../suggested-replies/).
 
-Every suggestion counts as AI usage.
+Every suggestion counts as AI usage. The AI writes no suggestion for a topic you chose to always
+hand off. See [Guide the AI and test its answers](../guide-the-ai/).
 
 ## Related
 
+- [Guide the AI and test its answers](../guide-the-ai/)
 - [Use a suggested reply](../suggested-replies/)
 - [Write FAQ entries for the chat widget](../../self-service/faq-entries/)

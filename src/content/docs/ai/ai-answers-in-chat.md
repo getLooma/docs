@@ -32,7 +32,9 @@ The AI hands the conversation to your team when:
 
 - it can't answer from your FAQ entries, or it is unsure;
 - the visitor asks for a person;
-- the conversation reaches its number of answers.
+- the conversation reaches its number of answers;
+- the conversation is about a topic you chose to always hand off. See
+  [Guide the AI and test its answers](../guide-the-ai/).
 
 Every answer counts as AI usage.
 
@@ -59,5 +61,6 @@ conversation. Once confirmed, the email stays verified for that conversation for
 
 ## Related
 
+- [Guide the AI and test its answers](../guide-the-ai/)
 - [Write FAQ entries for the chat widget](../../self-service/faq-entries/)
 - [Manage the chat widget](../../integrations/manage-the-chat-widget/)
