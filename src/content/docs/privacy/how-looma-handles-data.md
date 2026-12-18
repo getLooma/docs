@@ -37,7 +37,8 @@ With AI on, Looma sends a conversation to its AI providers to analyse it, write 
 and group it into an issue. Looma doesn't sell your data or use it for advertising.
 
 AI runs for a conversation only when an admin has turned it on for both the organization and the
-conversation's integration. A new integration starts with AI off.
+conversation's integration. While the organization uses AI, a new integration that brings in
+conversations starts with AI on, and an admin can turn it off.
 
 - Conversations of an integration with AI off are not sent.
 - When an admin turns AI off, Looma stops sending that integration's new messages. Analyses made
