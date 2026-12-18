@@ -1,5 +1,5 @@
 ---
-date: 2026-12-14
+date: 2026-12-17
 title: Office-hours auto-reply
 category: new
 docs: /integrations/office-hours-auto-reply/
