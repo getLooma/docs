@@ -42,3 +42,5 @@
 /inbox/snooze-a-conversation/
 /inbox/send-a-reply-later/
 /integrations/office-hours-auto-reply/
+/ai/ai-answers-in-chat/
+/ai/ai-email-replies/
