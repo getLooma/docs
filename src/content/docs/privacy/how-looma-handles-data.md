@@ -37,7 +37,8 @@ With AI on, Looma sends a conversation to its AI providers to analyse it, write 
 and group it into an issue. Looma doesn't sell your data or use it for advertising.
 
 AI runs for a conversation only when an admin has turned it on for both the organization and the
-conversation's integration. A new integration starts with AI off.
+conversation's integration. While the organization uses AI, a new integration that brings in
+conversations starts with AI on, and an admin can turn it off.
 
 - Conversations of an integration with AI off are not sent.
 - When an admin turns AI off, Looma stops sending that integration's new messages. Analyses made
@@ -47,6 +48,15 @@ conversation's integration. A new integration starts with AI off.
   **Send**.
 
 See [Turn AI on or off](../../ai/turn-ai-on-or-off/).
+
+## Page performance
+
+To measure how fast the Looma app loads and responds, your browser sends Looma a few measurements
+when you leave or hide a page. One example is how long the page took to appear. Each report names
+the kind of page, for example the inbox, and not its address. The report itself doesn't set a
+cookie and doesn't include your name, your organization or the conversation or customer you were
+viewing.
+Looma records the measurements only as totals for each kind of page.
 
 ## Who in your organization can see what
 
