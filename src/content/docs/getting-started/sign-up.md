@@ -1,12 +1,14 @@
 ---
 title: Sign up and create your organization
-description: Create a Looma account from Get started, then name your organization and choose its slug and industry. You become its admin and owner.
+description: Join the Looma beta waitlist or accept an invitation, then name your organization and choose its slug and industry. You become its admin and owner.
 sidebar:
   order: 1
 ---
 
-To start using Looma, click **Get started** on the [Looma home page](https://getlooma.io),
-create your account, then fill in the **Create your organization** form. You become the
+During the private beta, you can create a new Looma account only if a teammate invited your
+email address or Looma approved your place on the waitlist. Click **Get started** on the
+[Looma home page](https://getlooma.io) to join the waitlist or, if you are invited, to create
+your account, then fill in the **Create your organization** form. You become the
 organization's admin and its owner, and Looma opens the setup wizard.
 
 ## Before you start
@@ -14,6 +16,24 @@ organization's admin and its owner, and Looma opens the setup wizard.
 - You need an email address you can receive mail at. Looma verifies it before you can sign in.
 - If a teammate already uses Looma, ask them for an invitation instead. An invitation adds you to
   their organization, so you don't create one.
+
+## Join the waitlist
+
+If you have no invitation yet, **Get started** opens the **Join the Looma beta** form.
+
+1. Enter **Your name**, **Work email** and **Company**.
+2. Optionally, add **Your role**, **Team size**, the channels where your customers reach you and
+   anything else you want us to know.
+3. Click **Join the waitlist**. The page says "Thanks, you are on the list."
+
+When your place is ready, Looma emails you a link to sign up. Looma uses your answers only to
+decide who joins the beta and to tell you when you can, keeps them for up to two years, and
+deletes them sooner if you ask.
+
+If you try to sign in with an email address that has no invitation or approved place, Looma
+shows the form with the notice "Accounts are by invitation during the beta." Join the waitlist,
+ask a teammate to invite you, or click **Sign in with a different account**. People who already
+have an account sign in as usual.
 
 ## Create your account
 
