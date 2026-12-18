@@ -28,8 +28,7 @@ when.
 
 ## Choose topics the AI always hands off
 
-These topics apply when the AI answers customers itself: when AI answers are on for your chat
-widget, or for the suggested replies it writes on your email inbox.
+These apply when AI answers are on for your chat widget or email inbox.
 
 Under **Always hand off**, select the topics your team should always handle:
 
@@ -43,14 +42,13 @@ When a conversation's analysis matches a selected topic, the AI doesn't answer a
 conversation to your team. Analysis includes any [corrections](../correct-an-analysis/) your team
 made. Click **Save guidance** to apply your choice.
 
-Looma may wait for the analysis of a customer's latest message before it answers, so a reply can
-take a little longer while you have topics selected.
-
 ### Set the hand-off message
 
-In **Hand-off message**, write what a chat visitor sees when the AI hands off. It applies when AI
-answers are on for your chat widget. You can use up to 500 characters. If you leave it empty,
-Looma shows a default message, "Thanks for your message. A person from the team will reply here."
+This applies when AI answers are on for your chat widget or email inbox.
+
+In **Hand-off message**, write what a chat visitor sees when the AI hands off. You can use up to
+500 characters. If you leave it empty, Looma shows a default message, "Thanks for your message. A
+person from the team will reply here."
 
 ## Replay recent conversations in the sandbox
 
