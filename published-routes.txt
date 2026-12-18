@@ -40,3 +40,5 @@
 /inbox/check-reply-delivery/
 /issues/issue-status-and-trend/
 /ai/guide-the-ai/
+/ai/ai-answers-in-chat/
+/ai/ai-email-replies/
