@@ -13,7 +13,8 @@ whether or not they already have a Looma account, and it expires after 7 days.
 
 - To invite people, resend or revoke invitations, change roles or remove members, you need the
   admin role. See [Roles: owner, admin and agent](../roles/).
-- Every member sees the **Members** page, with each member's name, email address and role.
+- Every member sees the **Members** page. It lists each member's name, email address and role in
+  columns under a heading with the member count.
 
 ## Invite someone
 
@@ -74,11 +75,12 @@ leaves the others pending. **Create your own organization instead** leaves them 
 Admins manage members from the same page:
 
 - To change a role, choose **Admin** or **Agent** in the member's row. The change applies at once.
-- To remove a member, click **Remove** in their row, then **Remove member** to confirm.
+- To remove a member, click **Remove** (the red-bordered button) in their row, then **Remove member** to confirm.
 
 Removing a member also takes them out of every team in the organization.
 
-The owner's row reads **Owner** and has neither control. "The owner can't be removed or have
+The owner's row shows an **Owner** tag in the **Role** column, in line with the other members'
+role controls, and has neither control. "The owner can't be removed or have
 their role changed. Ownership must be transferred first." See
 [Transfer ownership](../roles/#transfer-ownership).
 
