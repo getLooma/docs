@@ -49,9 +49,8 @@ take a little longer while you have topics selected.
 ### Set the hand-off message
 
 In **Hand-off message**, write what a chat visitor sees when the AI hands off. It applies when AI
-answers are on for your chat widget. You can use up to
-500 characters. If you leave it empty, Looma shows a default message, "Thanks for your message. A
-person from the team will reply here."
+answers are on for your chat widget. You can use up to 500 characters. If you leave it empty,
+Looma shows a default message, "Thanks for your message. A person from the team will reply here."
 
 ## Replay recent conversations in the sandbox
 
