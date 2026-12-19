@@ -30,8 +30,13 @@ Conversations of integrations with AI off are not sent.
 When you turn an integration on, Looma analyses its conversations from the last 24 hours. New
 customer messages are then analysed as they arrive.
 
-A new integration starts with AI off. You can also turn it on from the integration's own settings
-page, with **AI for this connector**.
+While your organization uses AI, a new integration that brings in conversations starts with AI on.
+Its setup shows "AI is on for this connector", with a link to its settings. Notification-only
+connectors, such as Linear, Slack notifications and Discord notifications, start with AI off.
+Turning AI on for the organization doesn't change integrations you already connected.
+
+You can turn AI on or off for any integration from its own settings page, with **AI for this
+connector**.
 
 If you can't turn a switch on, get in touch with Looma.
 
