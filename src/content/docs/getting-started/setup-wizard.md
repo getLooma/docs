@@ -103,8 +103,9 @@ with Looma.
 Once AI is on, the step says "AI is on." Looma analyses the conversations of the last 24 hours,
 then each new customer message on those integrations as it arrives.
 
-An integration you connect later starts with AI off, even after this step. To turn it on, go to
-**Settings → AI settings**. See [Turn AI on or off](../../ai/turn-ai-on-or-off/).
+An integration you connect later that brings in conversations starts with AI on, as long as your
+organization uses AI. To turn it off, go to **Settings → AI settings**. See
+[Turn AI on or off](../../ai/turn-ai-on-or-off/).
 
 **Continue** appears once AI is on. You don't have to turn AI on now: on this step the skip
 button reads **Not now**. Unlike a skipped step elsewhere, **Not now** counts toward setup. You

@@ -34,6 +34,12 @@ The count next to each view refreshes every minute. Above 999 it shows "999+".
 In a shared view that filters on **Me**, each member sees the conversations assigned to
 themselves.
 
+## Built-in views
+
+Two views are built in under **Inbox**: **Snoozed** lists [snoozed conversations](../snooze-a-conversation/)
+and **Scheduled** lists conversations with a [scheduled reply](../send-a-reply-later/). Each shows
+its count, and only while it holds at least one conversation. You can't change or delete them.
+
 ## Change or delete a view
 
 When you change a filter in an open view, the view is marked **Edited**.

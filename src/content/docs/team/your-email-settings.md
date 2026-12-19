@@ -67,6 +67,12 @@ Issues you follow or that are assigned to you always reach you instantly, whatev
 then, the page explains: "At Any severity every issue is emailed instantly, so nothing waits for
 a digest."
 
+## Snoozed conversations waking
+
+**Snoozed conversations waking** is a switch in **My delivery**. When it is on, Looma emails you
+when a conversation assigned to you comes back from its snooze at the time you set. See
+[Snooze a conversation](../../inbox/snooze-a-conversation/).
+
 ## The daily digest
 
 With **Send a daily digest (07:00 UTC)**, the issues held back by your minimum severity arrive as
