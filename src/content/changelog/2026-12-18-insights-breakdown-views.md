@@ -5,4 +5,4 @@ category: new
 docs: /quality/insights/
 ---
 
-Six Insights breakdowns now have a **View options** menu. Show them as bars or a donut, and as counts, percents or ratios. An admin's choice is saved for the whole organization.
+Six Insights breakdowns now have a view options menu. Show them as bars or a donut, and as counts, percents or ratios. An admin's choice is saved for the whole organization.

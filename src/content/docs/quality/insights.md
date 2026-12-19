@@ -69,11 +69,12 @@ says how many conversations of the period were analysed.
 
 ## Change how a breakdown is shown
 
-Six breakdowns have a **View options** button next to their heading: **Intent**, **Top topics**,
+Six breakdowns have a view options button, with a sliders icon, next to their heading: **Intent**, **Top topics**,
 **Requested remedies**, **Sentiment**, **Backlog by status** and **Suggested replies**. It lets
 you choose how that breakdown looks.
 
-1. Click **View options** next to the breakdown's heading.
+1. Click the sliders button next to the breakdown's heading. Screen readers name it "View options
+   for" and the breakdown.
 2. Under **Chart**, choose **Bars** (the default) or **Donut**.
 3. Under **Values**, choose **Count** (the default), **Percent** or **Ratio**.
 
