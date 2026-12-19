@@ -19,8 +19,15 @@ skip any step, leave at any time, and pick up later from the setup checklist in 
 
 ## Move through the wizard
 
-Each step shows its position, for example "Step 2 of 6", and the list of steps at the top links
-to each one.
+Each step shows its position, for example "Step 2 of 6". The step bar at the top, under **Set up**
+and your organization's name, shows every step as a box with its number, a status icon and its
+title. Click a box to open that step.
+
+- On a wide screen, all the steps sit in one row. On a medium screen they sit in three columns.
+- On a narrow screen, each box shows only the number and the status icon. Hover over a box, or
+  move to it with the keyboard, to see the step's full name. The step's name is also the heading
+  below the bar.
+- The status icon differs for each status, so you don't depend on color to read it.
 
 - **Continue** saves the step and opens the next one. On the last step it is called **Finish**.
 - **Skip** marks the step as skipped and opens the next one.
@@ -36,11 +43,11 @@ optional, and **Continue** works with any of them left blank.
 
 <!-- vale Looma.Weasel = NO -->
 
-| Question                                   | Choices                                                                                                                                                                               |
-| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **How many people answer your customers?** | One of **Just me**, **2–10**, **11–50**, **51–200** or **More than 200**                                                                                                              |
-| **Where do your customers reach you?**     | Any of **Shopify**, **Our own system (API)**, **Email (our own inbox)**, **Chat on our site**, **Discord**, **HubSpot**, **Gorgias**, **Slack**, **Zendesk**, **Intercom**, **Other** |
-| **What do you want from Looma?**           | Any of **Reply faster**, **Find recurring issues**, **Reduce churn**, **Catch risky customers**, **Understand how customers feel**                                                    |
+| Question                                        | Choices                                                                                                                                                                               |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **How many people answer your customers?**      | One of **Just me**, **2–10**, **11–50**, **51–200** or **More than 200**                                                                                                              |
+| **Where do your customers reach you?**          | Any of **Shopify**, **Our own system (API)**, **Email (our own inbox)**, **Chat on our site**, **Discord**, **HubSpot**, **Gorgias**, **Slack**, **Zendesk**, **Intercom**, **Other** |
+| **What are you looking to achieve with Looma?** | Any of **Reply faster**, **Find recurring issues**, **Reduce churn**, **Catch risky customers**, **Understand how customers feel**                                                    |
 
 <!-- vale Looma.Weasel = YES -->
 
@@ -96,8 +103,9 @@ with Looma.
 Once AI is on, the step says "AI is on." Looma analyses the conversations of the last 24 hours,
 then each new customer message on those integrations as it arrives.
 
-An integration you connect later starts with AI off, even after this step. To turn it on, go to
-**Settings → AI settings**. See [Turn AI on or off](../../ai/turn-ai-on-or-off/).
+An integration you connect later that brings in conversations starts with AI on, as long as your
+organization uses AI. To turn it off, go to **Settings → AI settings**. See
+[Turn AI on or off](../../ai/turn-ai-on-or-off/).
 
 **Continue** appears once AI is on. You don't have to turn AI on now: on this step the skip
 button reads **Not now**. Unlike a skipped step elsewhere, **Not now** counts toward setup. You
