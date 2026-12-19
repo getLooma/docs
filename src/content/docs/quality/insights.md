@@ -124,6 +124,23 @@ default width too.
 Your browser remembers the widths for your organization, so they don't follow you to another
 browser. Choose **Reset to defaults** to clear them. The issues list resizes the same way.
 
+## How scores are coloured
+
+Insights colours each score by how good it is and puts a symbol beside it, so the colour is never
+the only signal. Green with a smiling face reads **Good**, amber with a minus sign **Middling** and red
+with an unhappy face **Bad**. A score without a value has no colour and no symbol.
+
+| Measure                                        | Good        | Middling   | Bad       |
+| ---------------------------------------------- | ----------- | ---------- | --------- |
+| Percentage, such as the CSAT number            | 80% or more | 60% to 79% | below 60% |
+| **Average frustration**, where lower is better | 20% or less | 21% to 40% | above 40% |
+| Average out of 5, on the Quality page          | 4.0 or more | 3.0 to 3.9 | below 3.0 |
+| **Sentiment** rows                             | Positive    | Neutral    | Negative  |
+
+A score is judged as it is shown, so a CSAT that reads 80% is **Good**. The same colours and
+symbols mark scores on the Quality page, where **Lowest-scoring conversations** and **By issue**
+list the score first.
+
 ## Related
 
 - [Download the Insights numbers as a CSV file](../insights-csv/).
