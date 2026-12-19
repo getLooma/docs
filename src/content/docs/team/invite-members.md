@@ -79,8 +79,7 @@ Admins manage members from the same page:
 
 Removing a member also takes them out of every team in the organization.
 
-The owner's row shows an **Owner** tag in the **Role** column, in line with the other members'
-role controls, and has neither control. "The owner can't be removed or have
+The owner's row shows an **Owner** tag in the **Role** column and has neither control. "The owner can't be removed or have
 their role changed. Ownership must be transferred first." See
 [Transfer ownership](../roles/#transfer-ownership).
 
