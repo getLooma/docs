@@ -45,10 +45,11 @@ Under the tiles, each section breaks the period down one way.
 
 - **Conversations per day:** a chart of the conversations created on each day.
 - **Top issues:** up to ten issues, ordered by how many of the period's conversations they hold.
-  Each row has the issue, its **Conversations** count and a daily **Trend**. Click the issue to
-  open it, or the count to see its conversations in the inbox. **New in this period** lists the
-  issues first seen in the period, and **Regressed** the regressed issues that got a
-  conversation in it.
+  The table has the columns **Issue**, **Kind**, **Status**, **Conversations** and **Trend**.
+  Click the issue to open it, or the count to see its conversations in the inbox. A long title is
+  cut short; hover over it or move focus to it to read it in full. On a narrow screen the table
+  scrolls sideways. Below it, **New in this period** lists the issues first seen in the period,
+  and **Regressed** the regressed issues that got a conversation in it.
 
 <!-- vale Looma.Terms = NO -->
 <!-- The section's label in the app. -->
@@ -66,6 +67,79 @@ Under the tiles, each section breaks the period down one way.
 The reasons and the mood come from each conversation's latest conversation analysis. When a
 member corrected a value of the analysis, Insights counts the corrected value. The reasons section
 says how many conversations of the period were analysed.
+
+## Satisfaction, quality and experience cards
+
+Further down, cards show how customers rate the help they got and how the conversations score.
+
+- **CSAT by who answered:** two tiles, **Team** and **AI**. Each shows the share of customers who
+  rated 4 or 5 and the number of ratings, such as "2 ratings". A tile with no rating reads "No
+  ratings yet".
+- **Auto QA:** the average review scores, once the period has at least 5 reviewed conversations.
+  Before that, the card says how many more reviewed conversations it needs, for example "3 more
+  reviewed conversations needed", and shows progress such as "2 of 5 reviews". Scores appear as
+  conversations are resolved.
+- **Customer experience:** the experience scores of resolved conversations. Until one is scored, the
+  card says "No experience score yet".
+
+A card that is still waiting for data, and the Auto QA and **Help center** cards, end in a button
+to the page behind them: **Open Quality**, **Open resolved conversations** or **Open
+Self-service**.
+
+## Read the conversations-per-day chart
+
+The chart labels evenly spaced dates, counted back from the last day of the period, and draws a
+zero line and whole-number gridlines. A day with no conversation shows a faint mark. Hover over a
+bar, or focus it, to see its date and count. With a keyboard, press <kbd>Tab</kbd> to enter the
+chart, then <kbd>←</kbd> and <kbd>→</kbd> to move between bars, and <kbd>Home</kbd> and
+<kbd>End</kbd> to jump to the first and last. The chart on an issue's page works the same way.
+
+Values such as sentiment and intent kind appear in sentence case, with short forms like AI, CSAT
+and SLA kept in capitals.
+
+## Read the trend of a top issue
+
+The **Trend (conversations per day)** column says in words where an issue is heading. It compares
+the later half of the period's days with the earlier half.
+
+| Trend              | Meaning                                                       |
+| ------------------ | ------------------------------------------------------------- |
+| **Growing, up N**  | The later half has N more conversations than the earlier half |
+| **Fading, down N** | The later half has N fewer conversations                      |
+| **No change**      | Both halves have the same number                              |
+| **New**            | The issue was first seen in this period                       |
+
+Each trend has an icon and a word as well as a colour. Hover over it to see the two sums. Beside
+it, a small chart shows the conversations for each day; hover over a bar for its date and count.
+The chart appears only when at least three days of the period have a conversation. A line under
+the table says what is compared.
+
+## Resize the table columns
+
+Drag the edge of a column heading to change its width. With the keyboard, move focus to the
+column's resize handle, then press <kbd>←</kbd> or <kbd>→</kbd> to resize it, <kbd>Home</kbd> for
+the narrowest width, or <kbd>Enter</kbd> for the default width. Double-click a handle for the
+default width too.
+
+Your browser remembers the widths for your organization, so they don't follow you to another
+browser. Choose **Reset to defaults** to clear them. The issues list resizes the same way.
+
+## How scores are coloured
+
+Insights colours each score by how good it is and puts a symbol beside it, so the colour is never
+the only signal. Green with a smiling face reads **Good**, amber with a minus sign **Middling** and red
+with an unhappy face **Bad**. A score without a value has no colour and no symbol.
+
+| Measure                                        | Good        | Middling   | Bad       |
+| ---------------------------------------------- | ----------- | ---------- | --------- |
+| Percentage, such as the CSAT number            | 80% or more | 60% to 79% | below 60% |
+| **Average frustration**, where lower is better | 20% or less | 21% to 40% | above 40% |
+| Average out of 5, on the Quality page          | 4.0 or more | 3.0 to 3.9 | below 3.0 |
+| **Sentiment** rows                             | Positive    | Neutral    | Negative  |
+
+A score is judged as it is shown, so a CSAT that reads 80% is **Good**. The same colours and
+symbols mark scores on the Quality page, where **Lowest-scoring conversations** and **By issue**
+list the score first.
 
 ## Change how a breakdown is shown
 
