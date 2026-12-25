@@ -1,6 +1,8 @@
 ---
 title: Recognize signed-in customers in the chat
 description: Admins create a sign-in key so customers who are signed in to your website skip the chat form and appear in Looma with their history.
+sidebar:
+  order: 5
 ---
 
 When a customer is signed in to your website, the chat widget can know who they are. They skip the

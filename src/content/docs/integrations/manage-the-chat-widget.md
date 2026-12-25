@@ -1,6 +1,8 @@
 ---
 title: Manage the chat widget
 description: Admins change the chat widget's allowed origins and appearance, rotate its key, disable it or re-enable it with its saved origins.
+sidebar:
+  order: 2
 ---
 
 Admins manage the chat widget from its page: click **Integrations** in the sidebar, then **Chat

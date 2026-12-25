@@ -1,6 +1,8 @@
 ---
 title: What a conversation analysis shows
 description: Looma reads each customer message and shows a summary, what the customer wants, sentiment, urgency, frustration and churn risk on the conversation page.
+sidebar:
+  order: 2
 ---
 
 Looma reads a conversation when a customer writes and shows the result in the **Analysis** panel

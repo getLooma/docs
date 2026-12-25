@@ -1,23 +1,25 @@
 ---
 title: Macro variables
 description: The nine variables a macro can use, such as the customer's first name or latest order total, and where Looma finds each value.
+sidebar:
+  order: 10
 ---
 
 A macro can use nine variables. Looma fills each one in from your organization's own data when an
 agent inserts the macro, and keeps the placeholder when it has no value, so the agent fills it in
-by hand before sending.
+by hand before sending. The name in bold is the variable's button in the macro editor.
 
-| Variable                  | Button in the editor    | Filled in with                                            |
-| ------------------------- | ----------------------- | --------------------------------------------------------- |
-| `{{customer.name}}`       | **Customer name**       | The customer's name                                       |
-| `{{customer.first_name}}` | **Customer first name** | The first word of the customer's name                     |
-| `{{customer.email}}`      | **Customer email**      | The customer's email address                              |
-| `{{order.latest.number}}` | **Latest order number** | The number of the customer's most recent order            |
-| `{{order.latest.total}}`  | **Latest order total**  | That order's total and currency, such as `42.50 EUR`      |
-| `{{order.latest.date}}`   | **Latest order date**   | The day that order was placed, such as `20 November 2026` |
-| `{{agent.name}}`          | **Agent name**          | The name of the member inserting the macro                |
-| `{{agent.first_name}}`    | **Agent first name**    | The first word of that member's name                      |
-| `{{organization.name}}`   | **Organization name**   | Your organization's name                                  |
+| Variable                                          | Filled in with                                            |
+| ------------------------------------------------- | --------------------------------------------------------- |
+| **Customer name** `{{customer.name}}`             | The customer's name                                       |
+| **Customer first name** `{{customer.first_name}}` | The first word of the customer's name                     |
+| **Customer email** `{{customer.email}}`           | The customer's email address                              |
+| **Latest order number** `{{order.latest.number}}` | The number of the customer's most recent order            |
+| **Latest order total** `{{order.latest.total}}`   | That order's total and currency, such as `42.50 EUR`      |
+| **Latest order date** `{{order.latest.date}}`     | The day that order was placed, such as `20 November 2026` |
+| **Agent name** `{{agent.name}}`                   | The name of the member inserting the macro                |
+| **Agent first name** `{{agent.first_name}}`       | The first word of that member's name                      |
+| **Organization name** `{{organization.name}}`     | Your organization's name                                  |
 
 ## Where the values come from
 

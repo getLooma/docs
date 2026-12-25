@@ -1,6 +1,8 @@
 ---
 title: Reply with macros
 description: Insert a saved reply with Ctrl+/ or ⌘/, check its preview and actions for this conversation, and fill in any missing value before you send.
+sidebar:
+  order: 5
 ---
 
 A macro is a saved reply your admins write once, with variables such as the customer's first

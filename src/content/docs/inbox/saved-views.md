@@ -1,6 +1,8 @@
 ---
 title: Save inbox views
 description: Save the inbox's current filters as a named view in the sidebar, for yourself or, as an admin, for the whole organization, with a live count.
+sidebar:
+  order: 4
 ---
 
 A saved view is a set of inbox filters with a name. Save the filters you use often, and open

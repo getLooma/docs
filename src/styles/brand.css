@@ -8,6 +8,67 @@
 @import '@fontsource-variable/sora';
 @import '@fontsource-variable/jetbrains-mono';
 
+/*
+ * Fallback faces over fonts already on the device, stretched to the brand fonts' metrics, so the
+ * text does not move when Inter and Sora arrive (openspec change ux-docs-pass, design.md D5).
+ * size-adjust is the brand font's average width over the local font's, on this site's own text;
+ * ascent and descent are the brand font's, divided by size-adjust.
+ */
+@font-face {
+  font-family: 'Inter Fallback Arial';
+  font-weight: 100 500;
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans');
+  size-adjust: 106.65%;
+  ascent-override: 90.86%;
+  descent-override: 22.6%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Inter Fallback Arial';
+  font-weight: 501 900;
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold');
+  size-adjust: 101.07%;
+  ascent-override: 95.87%;
+  descent-override: 23.84%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Inter Fallback Roboto';
+  font-weight: 100 500;
+  src: local('Roboto'), local('Roboto-Regular');
+  size-adjust: 107.13%;
+  ascent-override: 90.45%;
+  descent-override: 22.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Inter Fallback Roboto';
+  font-weight: 501 900;
+  src: local('Roboto Bold'), local('Roboto-Bold');
+  size-adjust: 107.65%;
+  ascent-override: 90.01%;
+  descent-override: 22.39%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Sora Fallback Arial';
+  font-weight: 100 800;
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold');
+  size-adjust: 105.77%;
+  ascent-override: 91.71%;
+  descent-override: 27.42%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Sora Fallback Roboto';
+  font-weight: 100 800;
+  src: local('Roboto Bold'), local('Roboto-Bold');
+  size-adjust: 112.65%;
+  ascent-override: 86.11%;
+  descent-override: 25.74%;
+  line-gap-override: 0%;
+}
+
 /* Dark: paper text on the dark ink surface. */
 :root {
   --sl-color-white: #f6f1e7;
@@ -26,8 +87,19 @@
   --sl-color-bg-inline-code: #28244a;
   --sl-color-hairline-light: #3d3866;
 
-  --sl-font: 'Inter Variable';
+  --sl-font: 'Inter Variable', 'Inter Fallback Arial', 'Inter Fallback Roboto';
   --sl-font-mono: 'JetBrains Mono Variable';
+
+  /* Badges: solid iris, the iris tint and the inline-code surface (design.md D6). */
+  --sl-badge-success-bg: var(--sl-color-bg-accent);
+  --sl-badge-success-border: var(--sl-color-bg-accent);
+  --sl-badge-success-text: var(--sl-color-text-invert);
+  --sl-badge-note-bg: var(--sl-color-accent-low);
+  --sl-badge-note-border: var(--sl-color-accent);
+  --sl-badge-note-text: var(--sl-color-white);
+  --sl-badge-caution-bg: var(--sl-color-bg-inline-code);
+  --sl-badge-caution-border: var(--sl-color-gray-5);
+  --sl-badge-caution-text: var(--sl-color-text);
 }
 
 /* Light: ink text on paper. Starlight's light scale runs from text (white) to page (black). */
@@ -52,7 +124,7 @@
 /* Headings in Sora 600. */
 h1#_top,
 .sl-markdown-content :is(h1, h2, h3, h4, h5, h6) {
-  font-family: 'Sora Variable', var(--__sl-font);
+  font-family: 'Sora Variable', 'Sora Fallback Arial', 'Sora Fallback Roboto', var(--__sl-font);
   font-weight: 600;
 }
 
@@ -60,4 +132,78 @@ h1#_top,
 .site-title img {
   height: 1.5rem;
   width: auto;
+}
+
+/* The iris focus ring, on every surface. */
+:focus-visible {
+  outline: 2px solid var(--sl-color-text-accent);
+  outline-offset: 2px;
+}
+/* This row fills the width of the screen, so its ring goes inside. */
+mobile-starlight-toc summary:focus-visible {
+  outline-offset: var(--sl-outline-offset-inside);
+}
+/* A link card is one big link: the ring goes around the card. */
+.sl-link-card:has(a:focus-visible) {
+  outline: 2px solid var(--sl-color-text-accent);
+  outline-offset: 2px;
+}
+.sl-link-card a:focus-visible {
+  outline: none;
+}
+
+/* Three cards make one row, or one column where a row would squeeze them ("Start here"). */
+@media (min-width: 50rem) {
+  .card-grid:has(> :nth-child(3):last-child) {
+    grid-template-columns: 100%;
+    gap: 1rem;
+  }
+}
+@media (min-width: 64rem) {
+  .card-grid:has(> :nth-child(3):last-child) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.sl-badge {
+  font-family: var(--__sl-font);
+  font-weight: 600;
+}
+
+/* Show code as it is typed: no joined === or //. */
+code,
+kbd,
+pre {
+  font-variant-ligatures: none;
+}
+
+/*
+ * A table wider than the page scrolls inside itself. A shadow at the edge says there is more: the
+ * page-coloured covers move with the content and hide it once that end is reached.
+ */
+.sl-markdown-content table:not(:where(.not-content *)) {
+  --table-shadow: color-mix(in srgb, var(--sl-color-white) 28%, transparent);
+  background:
+    linear-gradient(to right, var(--sl-color-bg) 40%, transparent) left / 2.5rem 100% no-repeat
+      local,
+    linear-gradient(to left, var(--sl-color-bg) 40%, transparent) right / 2.5rem 100% no-repeat
+      local,
+    linear-gradient(to right, var(--table-shadow), transparent) left / 0.75rem 100% no-repeat scroll,
+    linear-gradient(to left, var(--table-shadow), transparent) right / 0.75rem 100% no-repeat scroll;
+}
+
+/* Phone header buttons: a 44px tap area around the same drawing. */
+@media (max-width: 49.99rem) {
+  button.sl-menu-button::after,
+  site-search button[data-open-modal]::after {
+    content: '';
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: 2.75rem;
+    height: 2.75rem;
+    transform: translate(-50%, -50%);
+  }
+  site-search button[data-open-modal] {
+    position: relative;
+  }
 }

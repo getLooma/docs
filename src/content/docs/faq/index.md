@@ -9,11 +9,11 @@ faq:
   - question: What is the difference between an admin and an agent?
     answer: Agents work in the inbox and on issues. Admins can also invite and manage members and change the organization's settings. One admin, the owner, can transfer ownership.
   - question: Does Looma reply to customers on its own?
-    answer: No. Looma writes a suggested reply when a customer is waiting, and nothing is sent until a member clicks Send.
+    answer: Not unless you turn it on. Suggested replies wait for a member to click Send. If an admin switches on AI answers, the AI answers chat visitors itself.
   - question: Can we use Looma without AI?
     answer: Yes. Admins turn AI off for the whole organization or for one integration in Settings → AI settings. Replies, internal notes and the rest of the inbox keep working.
   - question: What does Looma send to AI providers?
-    answer: The conversations of integrations where an admin turned AI on, to analyse them, suggest replies and group them into issues. Conversations of integrations with AI off are not sent.
+    answer: The conversations of integrations where an admin turned AI on, to analyse them, suggest replies, group them into issues and, if you turn it on, answer chat visitors. Conversations of integrations with AI off are not sent.
   - question: Who can see our conversations?
     answer: Every member of your organization, and nobody outside it. Only admins change the organization's settings.
   - question: How do I get fewer notification emails?
@@ -42,8 +42,10 @@ organization's settings. One admin, the owner, can transfer ownership. See
 
 ## Does Looma reply to customers on its own?
 
-No. Looma writes a suggested reply when a customer is waiting, and nothing is sent until a member
-clicks **Send**. See [Use a suggested reply](../ai/suggested-replies/).
+Not unless you turn it on. Suggested replies wait for a member to click **Send**. If an admin
+switches on AI answers, the AI answers chat visitors itself. See
+[Use a suggested reply](../ai/suggested-replies/) and
+[Let the AI answer chat visitors](../ai/ai-answers-in-chat/).
 
 ## Can we use Looma without AI?
 
@@ -53,8 +55,9 @@ Yes. Admins turn AI off for the whole organization or for one integration in
 
 ## What does Looma send to AI providers?
 
-The conversations of integrations where an admin turned AI on, to analyse them, suggest replies
-and group them into issues. Conversations of integrations with AI off are not sent. See
+The conversations of integrations where an admin turned AI on, to analyse them, suggest replies,
+group them into issues and, if you turn it on, answer chat visitors. Conversations of integrations
+with AI off are not sent. See
 [How Looma handles your data](../privacy/how-looma-handles-data/).
 
 ## Who can see our conversations?

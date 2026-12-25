@@ -1,6 +1,8 @@
 ---
 title: Self-service in the chat widget
 description: FAQ entries and flows answer common questions in the chat widget before a visitor writes to your team, and a visitor can always ask for a person.
+sidebar:
+  order: 1
 ---
 
 Self-service answers common questions in your chat widget before a person is needed. Admins

@@ -45,6 +45,15 @@ export function groupByDate(sorted) {
   return groups;
 }
 
+/** Sorted entries → one table of contents item per date, in Starlight's shape. */
+export const changelogToc = (sorted) =>
+  groupByDate(sorted).map(({ date }) => ({
+    depth: 2,
+    slug: date,
+    text: formatDate(date),
+    children: [],
+  }));
+
 export const escapeXml = (s) =>
   String(s)
     .replaceAll('&', '&amp;')

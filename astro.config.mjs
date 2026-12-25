@@ -60,12 +60,20 @@ export default defineConfig({
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/getLooma/docs' }],
       sidebar: populated.map((s) => ({
         label: s.label,
+        // Starlight opens the group of the current page (openspec change ux-docs-pass).
+        collapsed: true,
         items: [{ autogenerate: { directory: s.dir } }],
       })),
       components: {
         Head: './src/components/Head.astro',
         Footer: './src/components/Footer.astro',
+        Sidebar: './src/components/Sidebar.astro',
+        // Ours, not starlight-page-actions' (it lets the site's own override win).
+        PageTitle: './src/components/PageTitle.astro',
       },
+      routeMiddleware: './src/route-data.mjs',
+      // src/pages/404.astro
+      disable404Route: true,
       plugins: [
         starlightLinksValidator({ errorOnRelativeLinks: false }),
         starlightLlmsTxt({
@@ -79,11 +87,10 @@ export default defineConfig({
             paths: [`${s.dir}/**`],
           })),
         }),
-        // No baseUrl: starlight-llms-txt owns every llms*.txt file (design.md D1).
-        starlightPageActions({
-          prompt: 'Read {url} and answer my questions about Looma using it.',
-          actions: { chatgpt: true, claude: true, markdown: true },
-        }),
+        // Only for the Markdown copies: src/components/PageActions.astro draws the buttons
+        // (openspec change ux-docs-pass, design.md D1). No baseUrl: starlight-llms-txt owns
+        // every llms*.txt file (openspec change docs-site, design.md D1).
+        starlightPageActions(),
       ],
     }),
     markdownCopies(pages),

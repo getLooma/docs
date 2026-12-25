@@ -1,14 +1,17 @@
 ---
-// Starlight's footer, plus the docs licence notice (openspec change docs-site, design.md D4).
+// Starlight's footer, plus the page actions on phones and the docs licence notice (openspec change
+// docs-site, design.md D4). The {' '} keep the spaces the build drops at a line break.
 import Default from '@astrojs/starlight/components/Footer.astro';
+import PageActions from './PageActions.astro';
 ---
 
+<PageActions placement="end" />
 <Default />
-<p class="docs-license">
-  Text licensed under
+<p class="docs-license" data-pagefind-ignore>
+  Text licensed under{' '}
   <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">
     CC BY 4.0
-  </a>
+  </a>{' '}
   by the Looma docs contributors. Site code under the MIT License.
 </p>
 
@@ -17,5 +20,11 @@ import Default from '@astrojs/starlight/components/Footer.astro';
     margin-top: 1.5rem;
     font-size: var(--sl-text-xs);
     color: var(--sl-color-gray-3);
+  }
+  .docs-license a {
+    color: var(--sl-color-text-accent);
+  }
+  .docs-license a:hover {
+    color: var(--sl-color-white);
   }
 </style>

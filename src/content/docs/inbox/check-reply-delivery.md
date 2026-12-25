@@ -1,6 +1,8 @@
 ---
 title: Check whether a reply was delivered
 description: See whether each reply is sending, sent or not delivered on the conversation page, and resend a reply that the channel refused.
+sidebar:
+  order: 9
 ---
 
 Each reply you send shows its delivery state in the line above the message. A reply reads

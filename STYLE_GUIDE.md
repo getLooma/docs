@@ -121,6 +121,8 @@ description: Admins invite teammates by email and choose each person's role; the
   adds it.
 - `description`: one complete sentence that answers the page's question. It becomes the search
   result snippet and the summary in `llms.txt`.
+- `sidebar.order`: the page's place in its section, a number no other page of the section uses:
+  basics and setup first, reference last. Previous and Next follow the same order.
 - `faq` (FAQ page only): a list of `question` and `answer` pairs, each also a heading on the page.
 
 ## Changelog entries

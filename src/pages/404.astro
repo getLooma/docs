@@ -1,0 +1,35 @@
+---
+// The 404 page (openspec change ux-docs-pass, design.md D4). Not a content page, so it stays out of
+// the sitemap, llms.txt and the route list. It answers at any URL: links are absolute paths.
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+---
+
+<StarlightPage
+  frontmatter={{
+    title: 'Page not found',
+    description: 'This address leads to no page of the Looma docs. Start from one of these guides.',
+    tableOfContents: false,
+    pagefind: false,
+    prev: false,
+    next: false,
+  }}
+>
+  <p>
+    The page may have moved, or the address may have a typo. Search from the top of the page, or
+    start here:
+  </p>
+  <ul>
+    <li>
+      <a href="/">Documentation home</a>
+    </li>
+    <li>
+      <a href="/getting-started/setup-wizard/">Set up your organization with the setup wizard</a>
+    </li>
+    <li>
+      <a href="/integrations/add-the-chat-widget/">Add the chat widget to your website</a>
+    </li>
+    <li>
+      <a href="/faq/">Frequently asked questions</a>
+    </li>
+  </ul>
+</StarlightPage>

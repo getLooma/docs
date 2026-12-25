@@ -1,6 +1,8 @@
 ---
 title: Set a conversation's status, assignee and priority
 description: Any member changes a conversation's status, assignee and priority from the selects at the top of the conversation page.
+sidebar:
+  order: 2
 ---
 
 Any member sets a conversation's **Status**, **Assignee** and **Priority** from the selects at

@@ -1,6 +1,8 @@
 ---
 title: Send a reply later
 description: Schedule a reply to go out at a time you choose; until then it is not on the thread, and its author or an admin can edit or cancel it.
+sidebar:
+  order: 7
 ---
 
 Write a reply now and have Looma send it later. A scheduled reply isn't on the conversation until

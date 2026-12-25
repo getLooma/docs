@@ -1,6 +1,8 @@
 ---
 title: Send an office-hours auto-reply
 description: Admins turn on a per-channel auto-reply that tells customers who write outside your business hours when your team is back.
+sidebar:
+  order: 4
 ---
 
 When a customer writes outside your business hours, the office-hours auto-reply tells them when

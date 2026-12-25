@@ -1,6 +1,8 @@
 ---
 title: Set SLA targets and business hours
 description: Admins set first response and resolution targets by priority, channel or tag in Settings, counted in the organization's business hours.
+sidebar:
+  order: 2
 ---
 
 An SLA target is the time your team gives itself to send a first response to a conversation, or

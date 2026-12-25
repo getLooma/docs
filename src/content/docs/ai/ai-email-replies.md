@@ -1,6 +1,8 @@
 ---
 title: Have the AI write email replies for review
 description: Admins let the AI write a suggested reply to each customer email from your FAQ entries; a team member reviews, edits and sends it.
+sidebar:
+  order: 5
 ---
 
 For your support inbox, the AI can write a suggested reply to each customer email, using your

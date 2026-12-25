@@ -1,6 +1,8 @@
 ---
 title: Guide the AI and test its answers
 description: Admins give the AI guidance, choose topics it always hands to your team, and test its answers in Settings → AI settings before customers see them.
+sidebar:
+  order: 7
 ---
 
 Admins shape how Looma's AI answers in **Settings → AI settings**. You write guidance, choose

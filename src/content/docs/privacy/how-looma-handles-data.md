@@ -34,7 +34,8 @@ choices.
 ## What is sent to AI providers
 
 With AI on, Looma sends a conversation to its AI providers to analyse it, write a suggested reply
-and group it into an issue. Looma doesn't sell your data or use it for advertising.
+and group it into an issue. If an admin also switches on AI answers for the chat widget, it sends
+visitors' questions to answer them. Looma doesn't sell your data or use it for advertising.
 
 AI runs for a conversation only when an admin has turned it on for both the organization and the
 conversation's integration. While the organization uses AI, a new integration that brings in
@@ -44,8 +45,9 @@ conversations starts with AI on, and an admin can turn it off.
 - When an admin turns AI off, Looma stops sending that integration's new messages. Analyses made
   earlier stay in your organization and are marked "The analysis below is from before AI was
   turned off."
-- Suggested replies are only suggestions. Nothing reaches a customer until a member clicks
-  **Send**.
+- Suggested replies are only suggestions: they wait for a member to click **Send**. If an admin
+  switches on AI answers, the AI answers chat visitors itself. See
+  [Let the AI answer chat visitors](../../ai/ai-answers-in-chat/).
 
 See [Turn AI on or off](../../ai/turn-ai-on-or-off/).
 
