@@ -1,6 +1,8 @@
 ---
 title: Turn AI on or off
 description: Admins turn AI on or off for the whole organization and for each integration from Settings → AI settings; replies and the inbox keep working.
+sidebar:
+  order: 1
 ---
 
 Admins choose where Looma uses AI in **Settings → AI settings**: one switch for the whole
@@ -11,7 +13,9 @@ from replying.
 ## What AI does in Looma
 
 With AI on, Looma analyses conversations, writes suggested replies and groups conversations
-into issues.
+into issues. Suggested replies wait for a member to click **Send**. The AI answers chat visitors
+itself only if an admin also switches that on. See
+[Let the AI answer chat visitors](../ai-answers-in-chat/).
 
 To do this, Looma sends the conversations of each integration with AI on to its AI providers.
 Conversations of integrations with AI off are not sent.

@@ -1,6 +1,8 @@
 ---
 title: Add the chat widget to your website
 description: Admins enable the chat widget for the sites it may appear on, then paste its snippet into those sites so visitors can start a conversation.
+sidebar:
+  order: 1
 ---
 
 The chat widget puts a **Chat** button on your website. An admin enables it in Looma for the

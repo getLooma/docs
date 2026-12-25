@@ -1,6 +1,8 @@
 ---
 title: Use a suggested reply
 description: Looma suggests a reply above the reply box when a customer is waiting; use it as written, edit it, discard it, and rate whether it helped.
+sidebar:
+  order: 4
 ---
 
 When a customer is waiting for your team, Looma writes a suggested reply and shows it above the

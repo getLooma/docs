@@ -1,6 +1,8 @@
 ---
 title: Build flows for the chat widget
 description: Admins build flows under Self-service → Flows, where buttons lead a chat visitor step by step to an FAQ answer or to a person on your team.
+sidebar:
+  order: 3
 ---
 
 A flow asks a chat visitor a question with buttons and leads them to an FAQ answer or to a

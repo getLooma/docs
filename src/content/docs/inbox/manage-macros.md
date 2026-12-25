@@ -1,6 +1,8 @@
 ---
 title: Create and manage macros
 description: Admins write the organization's macros on the Macros page, with a reply that can use variables, keywords, and actions applied when it is sent.
+sidebar:
+  order: 6
 ---
 
 Admins create, edit and delete the organization's macros on the **Macros** page in the sidebar.

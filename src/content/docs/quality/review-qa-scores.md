@@ -1,6 +1,8 @@
 ---
 title: Review, correct and dispute scores
 description: See Auto QA scores on the Quality page and in a conversation, let admins correct a score, and let members dispute their own.
+sidebar:
+  order: 6
 ---
 
 Members see their own Auto QA scores on the **Quality** page and in the **Quality** section of a

@@ -1,6 +1,8 @@
 ---
 title: How SLA timers and alerts work
 description: An SLA timer runs while a conversation is open, pauses while it waits, and raises one at-risk alert and one missed alert per target.
+sidebar:
+  order: 3
 ---
 
 When a new conversation matches an [SLA policy](../sla-targets/), Looma starts one timer for each

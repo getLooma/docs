@@ -1,6 +1,8 @@
 ---
 title: Auto QA
 description: Auto QA scores the replies in resolved conversations on five criteria so you can coach your team; admins see every score and members see their own.
+sidebar:
+  order: 4
 ---
 
 Auto QA reviews resolved conversations and scores each reply to the customer, from your team

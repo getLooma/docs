@@ -1,6 +1,8 @@
 ---
 title: Tag conversations
 description: Admins create the organization's tags in Settings → Tags, and any member adds up to 10 of them to a conversation from the conversation page.
+sidebar:
+  order: 3
 ---
 
 Tags are labels your team chooses, such as "Refund" or "VIP". Admins create them under

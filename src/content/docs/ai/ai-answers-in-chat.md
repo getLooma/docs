@@ -1,6 +1,8 @@
 ---
 title: Let the AI answer chat visitors
 description: Admins let the AI answer chat widget visitors from your FAQ entries, choose how many answers it gives, and let it tell verified customers their order status.
+sidebar:
+  order: 6
 ---
 
 Looma's AI can answer visitors in your chat widget by itself, using your enabled FAQ entries. It

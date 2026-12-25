@@ -1,6 +1,8 @@
 ---
 title: Write FAQ entries for the chat widget
 description: Admins add FAQ entries under Self-service → FAQs, each a question with a plain-text answer, links and keywords that the chat widget shows to visitors.
+sidebar:
+  order: 2
 ---
 
 Admins write the organization's FAQ entries under **Self-service → FAQs**. Each entry is a

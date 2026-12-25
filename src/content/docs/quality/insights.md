@@ -1,6 +1,8 @@
 ---
 title: See how support is going with Insights
 description: The Insights page shows conversation volume, top issues, the reasons customers write, customer mood and response times for a period you choose.
+sidebar:
+  order: 1
 ---
 
 **Insights** in the sidebar shows what customers write to you about, how that is changing, and how

@@ -1,6 +1,8 @@
 ---
 title: Snooze a conversation
 description: Snooze a conversation until a time or until the customer replies; it leaves your open list, keeps its assignee and comes back open on its own.
+sidebar:
+  order: 8
 ---
 
 Snooze a conversation to set it aside until a time you choose, or until the customer writes

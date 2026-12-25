@@ -1,6 +1,8 @@
 ---
 title: Download the Insights numbers as a CSV file
 description: Any member downloads the numbers the Insights page shows, for the chosen period and filters, as a CSV file with one row per number.
+sidebar:
+  order: 7
 ---
 
 Click **Download CSV** on the **Insights** page to save the numbers the page shows as a CSV

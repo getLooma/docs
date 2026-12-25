@@ -1,6 +1,8 @@
 ---
 title: Correct a conversation analysis
 description: Any member can correct a field of a conversation analysis from the conversation page; the inbox and filters then use the corrected value.
+sidebar:
+  order: 3
 ---
 
 Any member can correct a conversation analysis when a field is wrong. Click **Edit** in the

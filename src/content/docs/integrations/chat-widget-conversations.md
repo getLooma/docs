@@ -1,6 +1,8 @@
 ---
 title: Chat widget conversations
 description: What a visitor sees in the chat widget, how their chat becomes a conversation in your inbox, and how your replies reach them.
+sidebar:
+  order: 3
 ---
 
 When a visitor writes in the chat widget, their chat arrives in your inbox as a conversation on

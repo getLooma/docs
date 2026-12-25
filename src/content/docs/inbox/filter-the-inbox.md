@@ -1,4 +1,6 @@
 ---
+sidebar:
+  order: 1
 title: Filter the inbox
 description: Narrow the inbox by status, assignee, channel, tags, priority, customer risk and issue; the filters stay in the page address so you can share them.
 ---

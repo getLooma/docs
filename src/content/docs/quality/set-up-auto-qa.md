@@ -1,6 +1,8 @@
 ---
 title: Set up Auto QA
 description: Admins turn on Auto QA in Settings, confirm the team was told, choose the notice period, share reviewed and monthly limit, and edit the scorecard.
+sidebar:
+  order: 5
 ---
 
 Admins turn on Auto QA from its settings page. Looma emails every member, waits for the notice
