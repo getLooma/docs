@@ -22,7 +22,7 @@ Conversations of integrations with AI off are not sent.
 
 ## Turn AI on
 
-1. Go to **Settings** and click **AI settings**.
+1. Go to **Settings → AI settings**.
 2. Under **AI for the organization**, turn on **Use AI in this organization**.
 3. Under **Connectors**, turn on each integration that should use AI. Each switch shows the
    integration's name and type, such as "Support (Email)".

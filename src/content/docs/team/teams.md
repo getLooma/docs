@@ -6,7 +6,7 @@ sidebar:
 ---
 
 A team is a named group of your organization's members, such as "Billing" or "Returns". Admins
-create teams in the **Teams** section of **Settings**. You can then send a notification email to
+create teams in **Settings → Teams**. You can then send a notification email to
 chosen teams, and assign an issue to a team so that its members hear about it.
 
 ## Before you start
@@ -16,7 +16,7 @@ chosen teams, and assign an issue to a team so that its members hear about it.
 
 ## Create a team
 
-1. Go to **Settings** and find the **Teams** section.
+1. Go to **Settings → Teams**.
 2. Enter a **Team name**.
 3. Click **Create team**. The team appears in the list, with "No members yet".
 

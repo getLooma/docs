@@ -17,7 +17,7 @@ faq:
   - question: Who can see our conversations?
     answer: Every member of your organization, and nobody outside it. Only admins change the organization's settings.
   - question: How do I get fewer notification emails?
-    answer: In Settings, under Notifications, clear Email me for the events you don't want, or narrow them in My delivery, for example to a daily digest.
+    answer: In Settings → Notifications, clear Email me for the events you don't want, or narrow them in My delivery, for example to a daily digest.
 ---
 
 Short answers to the questions new teams ask first. Each one links to the page with the details.
@@ -64,6 +64,6 @@ settings. See [How Looma handles your data](../privacy/how-looma-handles-data/).
 
 ## How do I get fewer notification emails?
 
-In **Settings**, under **Notifications**, clear **Email me** for the events you don't want, or
+In **Settings → Notifications**, clear **Email me** for the events you don't want, or
 narrow them in **My delivery**, for example to a daily digest. See
 [Choose which emails you receive](../team/your-email-settings/).

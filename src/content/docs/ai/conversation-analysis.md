@@ -50,7 +50,7 @@ support need usually is in your field, and what raises urgency and churn there. 
 missed delivery date raises urgency for an online store, and blocked work raises it for a software
 service.
 
-Admins set the industry in **Settings → Industry**. The choices are E-commerce, SaaS, Marketplace,
+Admins set the industry in **Settings → General**. The choices are E-commerce, SaaS, Marketplace,
 Gaming, Services, Health and wellbeing, and Other. With Other, the analysis assumes nothing and
 reads each conversation on its own.
 
