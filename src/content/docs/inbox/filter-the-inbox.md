@@ -28,6 +28,16 @@ matches, the inbox says so; clear a filter to see more.
 The inbox lists 25 conversations at a time. When more match, click **Load more** below the list to
 add the next 25. Changing a filter starts the list again from the first page.
 
+## Resize the columns
+
+Drag the edge of a column heading to make the column wider or narrower. With the keyboard, focus
+the edge and press <kbd>←</kbd> or <kbd>→</kbd>. Press <kbd>Enter</kbd> or double-click the edge
+to return the column to its default width. Your widths are remembered for each organization on
+the browser you use.
+
+A long subject or issue title is shortened in the list. Hover over it to read it in full, or widen
+the column.
+
 ## Filter by tags
 
 1. Click **Tags** in the filter bar.
