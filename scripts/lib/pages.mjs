@@ -5,6 +5,8 @@ import path from 'node:path';
 import { parse } from 'yaml';
 import { contentDir, sections } from '../../src/sections.mjs';
 
+export { markdownOf } from '../../src/lib/routes.mjs';
+
 /** Every .md/.mdx file under dir, as paths relative to dir, sorted. */
 export function listPageFiles(dir = contentDir) {
   if (!fs.existsSync(dir)) return [];
@@ -33,18 +35,20 @@ export function routeOf(file) {
   return trimmed ? `/${trimmed}/` : '/';
 }
 
-/** The Markdown copy of a route: `/inbox/assign/` → `/inbox/assign.md`, `/` → `/index.md`. */
-export function markdownOf(route) {
-  return route === '/' ? '/index.md' : `${route.replace(/\/$/, '')}.md`;
-}
-
-/** Every page with its route, section, title and description. */
+/** Every page with its route, section, title, description and sidebar order. */
 export function readPages(dir = contentDir) {
   return listPageFiles(dir).map((file) => {
     const data = frontmatter(fs.readFileSync(path.join(dir, file), 'utf8'));
     const route = routeOf(file);
     const section = file.includes('/') ? file.split('/')[0] : null;
-    return { file, route, section, title: data.title, description: data.description };
+    return {
+      file,
+      route,
+      section,
+      title: data.title,
+      description: data.description,
+      order: data.sidebar?.order,
+    };
   });
 }
 

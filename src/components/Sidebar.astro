@@ -1,0 +1,24 @@
+---
+// Starlight's sidebar, plus a script that brings the current page into view (openspec change
+// ux-docs-pass, design.md D2): on load, and each time the phone menu opens. Inline, so it runs
+// before the first paint, and short, because it counts in scripts/budget.json. 80px is two lines.
+// aria-hidden for the same Safari reason as Starlight's own scripts.
+import Default from '@astrojs/starlight/components/Sidebar.astro';
+---
+
+<Default />
+<script is:inline aria-hidden="true">
+  {
+    const nav = document.getElementById('starlight__sidebar');
+    const item = nav.querySelector('[aria-current="page"]');
+    const show = () => {
+      item.closest('details').open = true;
+      const top = item.getBoundingClientRect().top - nav.getBoundingClientRect().top;
+      if (top < 0 || top > nav.clientHeight - 80) nav.scrollTop += top - 160;
+    };
+    if (item) {
+      show();
+      nav.ontoggle = show;
+    }
+  }
+</script>

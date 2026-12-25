@@ -283,6 +283,97 @@ export function changelogSiteErrors(dist, entries, site) {
   return errors;
 }
 
+const contentLinks = (html) =>
+  html
+    .querySelectorAll('.sl-markdown-content a:not(.sl-anchor-link)')
+    .map((a) => a.getAttribute('href') ?? '');
+
+const SETUP = '/getting-started/setup-wizard/';
+const CHAT_WIDGET = '/integrations/add-the-chat-widget/';
+
+/** The home page links the starting guides and a page of every section (docs-site spec). */
+export function homeErrors(html, pages) {
+  const links = contentLinks(html);
+  const errors = [SETUP, CHAT_WIDGET]
+    .filter((href) => !links.includes(href))
+    .map((href) => `/: no link to ${href}`);
+  for (const section of new Set(pages.map((p) => p.section).filter(Boolean))) {
+    if (!pages.some((p) => p.section === section && links.includes(p.route)))
+      errors.push(`/: no link into the section "${section}"`);
+  }
+  return errors;
+}
+
+/** The 404 page leads somewhere, with paths that work from any URL (docs-site spec). */
+export function notFoundErrors(dist, pages) {
+  const file = path.join(dist, '404.html');
+  if (!fs.existsSync(file)) return ['/404.html: not built'];
+  const links = contentLinks(parseHtml(fs.readFileSync(file, 'utf8')));
+  const errors = ['/', SETUP, CHAT_WIDGET, '/faq/']
+    .filter((href) => !links.includes(href))
+    .map((href) => `/404.html: no link to ${href}`);
+  for (const href of links) {
+    if (!href.startsWith('/')) errors.push(`/404.html: ${href} is not an absolute path`);
+    else if (!pages.some((p) => p.route === href)) errors.push(`/404.html: ${href} is not a page`);
+  }
+  return errors;
+}
+
+/** Only the current page's sidebar group is open, none on the home page (docs-site spec). */
+export function sidebarErrors(html, route) {
+  const open = html.querySelectorAll('#starlight__sidebar details[open]');
+  const want = route === '/' ? 0 : 1;
+  if (open.length === want && open.every((d) => d.querySelector('[aria-current="page"]')))
+    return [];
+  return [`${route}: ${open.length} sidebar groups open, expected only the current page's`];
+}
+
+/** No two pages of a section share a sidebar.order (docs-site spec). */
+export function orderErrors(pages) {
+  const seen = new Map();
+  const errors = [];
+  for (const { route, section, order } of pages) {
+    if (order === undefined) continue;
+    const key = `${section} ${order}`;
+    if (seen.has(key)) errors.push(`${route}: same sidebar.order (${order}) as ${seen.get(key)}`);
+    else seen.set(key, route);
+  }
+  return errors;
+}
+
+/** The page actions name the page's Markdown copy and stay out of search (docs-discoverability). */
+export function pageActionErrors(html, route) {
+  const errors = [];
+  const sets = html.querySelectorAll('.page-actions');
+  const md = markdownOf(route);
+  // One under the title, one at the end of the page for phones.
+  if (sets.length !== 2) errors.push(`${route}: ${sets.length} sets of page actions, expected 2`);
+  for (const set of sets) {
+    if (set.getAttribute('data-pagefind-ignore') === undefined)
+      errors.push(`${route}: page actions are in the search index`);
+    const menu = set.querySelector('details');
+    if (!menu) errors.push(`${route}: the Open menu is not a details element`);
+    const copy = set.querySelector('button')?.getAttribute('data-copy-markdown');
+    const view = menu?.querySelectorAll('a').at(-1)?.getAttribute('href');
+    if (copy !== md || (menu && view !== md))
+      errors.push(`${route}: page actions use ${copy} and ${view}, expected ${md}`);
+  }
+  if (html.querySelector('.docs-license')?.getAttribute('data-pagefind-ignore') === undefined)
+    errors.push(`${route}: the licence line is missing or in the search index`);
+  return errors;
+}
+
+/** Every changelog date is in the table of contents, newest first (docs-changelog spec). */
+export function changelogTocErrors(html, entries) {
+  const dates = html
+    .querySelectorAll('starlight-toc a')
+    .map((a) => a.getAttribute('href').slice(1))
+    .filter((id) => /^\d{4}-\d{2}-\d{2}$/.test(id));
+  const want = groupByDate(sortNewestFirst(entries)).map((g) => g.date);
+  if (JSON.stringify(dates) === JSON.stringify(want)) return [];
+  return [`/changelog/: table of contents lists ${dates.length} dates, expected ${want.length}`];
+}
+
 function htmlFiles(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
     const p = path.join(dir, e.name);
@@ -360,6 +451,11 @@ export function checkSite({ dist, root = '.', site = defaultSite, env = process.
     const pageUrl = new URL(route, site).href;
 
     errors.push(...headingErrors(html, route), ...imageErrors(html, route));
+    errors.push(...sidebarErrors(html, route), ...pageActionErrors(html, route));
+    if (route === '/') errors.push(...homeErrors(html, pages));
+    if (route === '/changelog/') {
+      errors.push(...changelogTocErrors(html, readEntries(path.join(root, changelogDir))));
+    }
 
     for (const [map, value, what] of [
       [titles, page.title, 'title'],
@@ -436,6 +532,7 @@ export function checkSite({ dist, root = '.', site = defaultSite, env = process.
     }
   }
   if (!budget) errors.push('scripts/budget.json missing');
+  errors.push(...orderErrors(pages), ...notFoundErrors(dist, pages));
 
   errors.push(...brandFileErrors(root));
   const brandCss = path.join(root, 'src/styles/brand.css');

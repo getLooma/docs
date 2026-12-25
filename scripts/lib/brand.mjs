@@ -149,6 +149,10 @@ export const CONTRAST_PAIRS = [
   ['white', 'accent-low', 4.5, 'text on the accent tint'],
   ['text-accent', 'bg', 3, 'the focus ring'],
   ['gray-5', 'bg-nav', 3, 'the search box border'],
+  // Badges (brand.css): each on its own background, whatever the surface.
+  ['text-invert', 'bg-accent', 4.5, 'the New badge'],
+  ['white', 'accent-low', 4.5, 'the Improved badge'],
+  ['text', 'bg-inline-code', 4.5, 'the Fixed badge'],
 ];
 
 /** `--sl-color-*` values of the dark (`:root`) and light (`[data-theme='light']`) blocks. */

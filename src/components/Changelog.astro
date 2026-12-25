@@ -2,6 +2,7 @@
 // The changelog entries, newest first, one h2 per date and one h3 per entry (openspec change
 // `changelog`, design.md D3). No client JavaScript.
 import { Badge } from '@astrojs/starlight/components';
+import AnchorHeading from '@astrojs/starlight/components/AnchorHeading.astro';
 import { getCollection, render } from 'astro:content';
 import {
   CATEGORIES,
@@ -36,11 +37,15 @@ const groups = groupByDate(entries);
 </p>
 {groups.map((group) => (
   <section>
-    <h2 id={group.date}>{formatDate(group.date)}</h2>
+    <AnchorHeading level="2" id={group.date}>
+      {formatDate(group.date)}
+    </AnchorHeading>
     {group.entries.map((e) => (
       <article>
-        <h3 id={e.slug}>{e.title}</h3>
-        <p>
+        <AnchorHeading level="3" id={e.slug}>
+          {e.title}
+        </AnchorHeading>
+        <p class="category">
           <Badge text={CATEGORIES[e.category]} variant={variants[e.category]} />
         </p>
         <e.Content />
@@ -53,3 +58,27 @@ const groups = groupByDate(entries);
     ))}
   </section>
 ))}
+
+<style>
+  /* Dates stand out from entries: a line and space above each date, smaller entry titles. */
+  section {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--sl-color-hairline-light);
+  }
+  section :global(.sl-heading-wrapper.level-h2) {
+    font-size: var(--sl-text-2xl);
+  }
+  article {
+    margin-top: 2rem;
+  }
+  section :global(.sl-heading-wrapper.level-h3) {
+    font-size: var(--sl-text-lg);
+  }
+  section :global(.sl-heading-wrapper > :is(h2, h3)) {
+    font-size: inherit;
+  }
+  .category {
+    margin-top: 0.5rem;
+  }
+</style>

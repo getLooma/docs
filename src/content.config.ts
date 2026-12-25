@@ -1,7 +1,7 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
-import { docsLoader } from '@astrojs/starlight/loaders';
-import { docsSchema } from '@astrojs/starlight/schema';
+import { docsLoader, i18nLoader } from '@astrojs/starlight/loaders';
+import { docsSchema, i18nSchema } from '@astrojs/starlight/schema';
 
 // Required, bounded metadata on every page (docs-discoverability spec). Uniqueness across pages
 // is checked on the build output by scripts/check-site.mjs.
@@ -18,6 +18,8 @@ export const collections = {
       }),
     }),
   }),
+  // Starlight's own interface text, where ours differs (src/content/i18n/en.json).
+  i18n: defineCollection({ loader: i18nLoader(), schema: i18nSchema() }),
   // Changelog entries (openspec change `changelog`). File names, body length and `docs` routes
   // are checked by scripts/check-repo.mjs.
   changelog: defineCollection({
