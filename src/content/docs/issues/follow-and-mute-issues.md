@@ -48,7 +48,7 @@ Following the issue again subscribes you again. So does a new assignment to you 
 
 ### Hear only about your own issues
 
-In **Settings → My delivery**, choose **Only issues and conversations assigned to me or
+In **Settings → Notifications**, under **My delivery**, choose **Only issues and conversations assigned to me or
 that I follow** for **Email me about**. Issue emails then reach you only for issues you're
 subscribed to: the ones you follow, and the ones assigned to you or your team unless you
 unfollowed them.

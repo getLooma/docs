@@ -136,12 +136,12 @@ This step sets how conversations cluster into issues, when an issue triggers the
 alert, and whether your team hears about new issues. It is optional, and the defaults suit most
 teams.
 
-| Field                                    | What it sets                                                                                                     | Allowed values                    | Default   |
-| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | --------------------------------- | --------- |
-| **Bucketing distance threshold**         | The largest distance at which a conversation still joins its nearest issue. Above it, Looma creates a new issue. | Greater than 0 and at most 2      | 0.25      |
-| **Occurrences before escalation**        | How many conversations an issue needs within the alert window before Looma sends the threshold alert.            | A whole number between 1 and 1000 | 3         |
-| **Alert window (hours)**                 | The period in which an issue's conversations count toward the threshold.                                         | A whole number between 1 and 720  | 24        |
-| **Notify the team about each new issue** | Whether your team hears about each new issue.                                                                    | Checked or unchecked              | Unchecked |
+| Field                                                   | What it sets                                                                                                     | Allowed values                    | Default   |
+| ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | --------------------------------- | --------- |
+| **How similar conversations must be to share an issue** | The largest distance at which a conversation still joins its nearest issue. Above it, Looma creates a new issue. | Greater than 0 and at most 2      | 0.25      |
+| **Conversations before a threshold alert**              | How many conversations an issue needs within the alert window before Looma sends the threshold alert.            | A whole number between 1 and 1000 | 3         |
+| **Alert window (hours)**                                | The period in which an issue's conversations count toward the threshold.                                         | A whole number between 1 and 720  | 24        |
+| **Notify the team about each new issue**                | Whether your team hears about each new issue.                                                                    | Checked or unchecked              | Unchecked |
 
 **Continue** saves the four values. If a value is outside its range, the field shows the allowed
 range and nothing is saved.
@@ -149,7 +149,7 @@ range and nothing is saved.
 These settings apply to the whole team. Each member chooses which emails they get in
 **Settings → Notifications**.
 
-To change the thresholds later, go to **Settings → Thresholds → Edit thresholds**. Only admins can change them.
+To change the thresholds later, go to **Settings → Issue alerts**. Only admins can change them.
 
 ## Step 6: A first look at Looma
 
@@ -204,7 +204,7 @@ The checklist disappears when every required step is done. A skipped step doesn'
 **Turn on AI analysis**, where **Not now** counts toward setup.
 
 To hide the checklist before that, click **Dismiss**. To bring it back, go to
-**Settings → Setup checklist → Show the setup checklist**.
+**Settings → General** and click **Show the setup checklist**.
 
 ## What happens next
 

@@ -15,7 +15,7 @@ period, and then scores resolved conversations.
 
 ## Turn on Auto QA
 
-1. In **Settings**, find the **Auto QA** card and click **Auto QA settings**.
+1. Go to **Settings → Auto QA**.
 2. Read **What your team is told**.
 3. Check **Score replies automatically**.
 4. Check **I have informed my team (and, where required, consulted employee representatives)**.

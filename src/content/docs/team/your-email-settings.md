@@ -5,14 +5,14 @@ sidebar:
   order: 5
 ---
 
-You choose your own notification emails in **Settings**, for each organization you belong to.
-Turn each event on or off under **Email me** in the **Notifications** section, then narrow what
+You choose your own notification emails in **Settings → Notifications**, for each organization you belong to.
+Turn each event on or off under **Email me**, then narrow what
 reaches you in **My delivery**: only your own issues and conversations, only issues above a
 severity, and a daily digest for the rest. Your choices never affect anyone else.
 
 ## Turn an event on or off
 
-1. Go to **Settings** and find the **Notifications** section.
+1. Go to **Settings → Notifications**.
 2. In the event's row, check or clear **Email me**. The page confirms, for example
    "Thresholds crossed: you will not be emailed."
 
@@ -95,7 +95,7 @@ of your email app does the same.
 
 Unsubscribing turns off every notification email from that organization: each **Email me**
 event and the daily digest. Your other organizations are unaffected.
-To get emails again, turn them back on in **Settings**.
+To get emails again, turn them back on in **Settings → Notifications**.
 
 ## Related
 
