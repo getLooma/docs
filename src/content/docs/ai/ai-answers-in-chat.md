@@ -41,7 +41,9 @@ Every answer counts as AI usage.
 ## Tell verified customers their order status
 
 If your Shopify store is connected, the AI can also tell a customer the status of their own
-orders. The customer first proves they own the email they ordered with.
+orders. The customer first proves they own the email they ordered with. A customer who is
+[signed in to your website](../../integrations/identify-signed-in-customers/), with an email your
+site has verified, skips steps 2 and 3.
 
 1. On the chat widget's page, in **Install and settings**, switch on **AI tells verified
    customers their order status**. The switch needs a connected Shopify store.
