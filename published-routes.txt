@@ -48,3 +48,4 @@
 /integrations/office-hours-auto-reply/
 /ai/ai-answers-in-chat/
 /ai/ai-email-replies/
+/integrations/identify-signed-in-customers/
