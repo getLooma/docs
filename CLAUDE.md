@@ -57,6 +57,15 @@ globally. Run from the repo root inside the shell (`direnv allow`, or `nix devel
 - Owner-only (admin `gh` login): `just ruleset-apply`, `just ruleset-check`,
   `just repo-settings apply|check`.
 
+## UI and UX work
+
+Load the `ui-ux-pro-max` skill (`.claude/skills/`, a copy of `nextlevelbuilder/ui-ux-pro-max-skill`, MIT,
+its licence beside it, without its Next.js guidelines) before changing or reviewing how the site looks or behaves, and go through
+`references/quick-reference.md` sections 1 to 3 before opening a pull request. From its folder: `python3 -B scripts/search.py "<2 to 5 words>" --domain ux`,
+or `--stack astro`. It is a checklist, not our design: the brand (`src/styles/brand.css`,
+`docs-brand`) and Starlight's own components win over it. Never take a palette or font from it, and never
+run `--design-system` or `--persist`.
+
 ## Contributions and merging
 
 Anyone may propose; only `@getLooma/dev` merges. `main` is protected by the
