@@ -74,7 +74,8 @@ Further down, cards show how customers rate the help they got and how the conver
 
 - **CSAT by who answered:** two tiles, **Team** and **AI**. Each shows the share of customers who
   rated 4 or 5 and the number of ratings, such as "2 ratings". A tile with no rating reads "No
-  ratings yet".
+  ratings yet". The **AI** tile appears only when AI answers are on or the period has an AI
+  rating, so a team that doesn't use AI answers sees only the **Team** tile.
 - **Auto QA:** the average review scores, once the period has at least 5 reviewed conversations.
   Before that, the card says how many more reviewed conversations it needs, for example "3 more
   reviewed conversations needed", and shows progress such as "2 of 5 reviews". Scores appear as
