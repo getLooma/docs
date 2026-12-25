@@ -6,7 +6,7 @@ sidebar:
 ---
 
 Looma emails your team when something needs attention, such as a new issue or a conversation that
-should be escalated. In the **Notifications** section of **Settings**, admins choose who is emailed
+should be escalated. In **Settings → Notifications**, admins choose who is emailed
 about each event under **Email goes to**. Each member then chooses for themselves under
 **Email me**.
 
@@ -18,31 +18,31 @@ about each event under **Email goes to**. Each member then chooses for themselve
 
 ## The events
 
-| Event                       | Looma emails when                                                                     | Email goes to, by default       |
-| --------------------------- | ------------------------------------------------------------------------------------- | ------------------------------- |
-| **New issues**              | Looma or a member creates an issue                                                    | All members                     |
-| **Escalations recommended** | A conversation analysis recommends escalating a conversation                          | All members                     |
-| **Thresholds crossed**      | An issue reaches the number of conversations set in **Occurrences before escalation** | All members                     |
-| **Regressions**             | A resolved issue receives a new conversation                                          | All members                     |
-| **Escalating issues**       | An issue suddenly gets far more conversations than usual                              | All members                     |
-| **SLA targets at risk**     | A conversation is about to miss one of your response-time targets                     | Assignee (admins if unassigned) |
-| **SLA targets missed**      | A conversation missed one of your response-time targets                               | Assignee (admins if unassigned) |
-| **Issues assigned to me**   | An issue is assigned to you, or to a team you belong to                               | Only the assignee               |
+| Event                                | Looma emails when                                                                              | Email goes to, by default       |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------- | ------------------------------- |
+| **New issues**                       | Looma or a member creates an issue                                                             | All members                     |
+| **Conversations that need a person** | A conversation analysis recommends escalating a conversation                                   | All members                     |
+| **Thresholds crossed**               | An issue reaches the number of conversations set in **Conversations before a threshold alert** | All members                     |
+| **Regressions**                      | A resolved issue receives a new conversation                                                   | All members                     |
+| **Escalating issues**                | An issue suddenly gets far more conversations than usual                                       | All members                     |
+| **SLA targets at risk**              | A conversation is about to miss one of your response-time targets                              | Assignee (admins if unassigned) |
+| **SLA targets missed**               | A conversation missed one of your response-time targets                                        | Assignee (admins if unassigned) |
+| **Issues assigned to me**            | An issue is assigned to you, or to a team you belong to                                        | Only the assignee               |
 
 Some events have extra rules:
 
 - **New issues** are emailed only while **Notify the team about each new issue** is on. Admins
-  find it under **Settings → Thresholds → Edit thresholds**, next to **Occurrences before
-  escalation**. The member who creates an issue by hand isn't emailed about it.
+  find it under **Settings → Issue alerts**, next to **Conversations before
+  a threshold alert**. The member who creates an issue by hand isn't emailed about it.
 - An issue whose status is **Ignored**, or that is muted, sends no email.
 - Looma doesn't email about a conversation or an issue whose latest customer message is more than
   24 hours old, for example when older conversations are imported.
 
 ## Choose who is emailed about an event
 
-1. Go to **Settings** and find the **Notifications** section.
+1. Go to **Settings → Notifications**.
 2. In the event's row, choose a value in **Email goes to**. The page confirms, for example
-   "Escalations recommended: email goes to admins only."
+   "Conversations that need a person: email goes to admins only."
 
 | Email goes to                       | Who is emailed                                                                                    |
 | ----------------------------------- | ------------------------------------------------------------------------------------------------- |

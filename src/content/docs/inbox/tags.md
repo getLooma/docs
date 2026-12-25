@@ -14,8 +14,8 @@ can then filter the inbox by tag and save that filter as a view.
 
 ## Create a tag
 
-1. Go to **Settings** and click **Manage tags** in the **Tags** card.
-2. Under **New tag**, enter a **Name** and choose a **Colour**.
+1. Go to **Settings → Tags** and click **New tag**.
+2. Enter a **Name** and choose a **Colour**.
 3. Click **Create tag**. The tag appears in the list, with the number of conversations that
    carry it.
 

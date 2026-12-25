@@ -54,7 +54,7 @@ An organization holds your team's conversations, issues and integrations.
    for example `/o/acme/inbox`.
 3. Choose your **Industry**: **E-commerce**, **SaaS**, **Marketplace**, **Gaming**,
    **Services**, **Health and wellbeing** or **Other**. Looma suggests where to start from it. An
-   admin can change it later in **Settings**.
+   admin can change it later in **Settings → General**.
 4. Click **Create organization**.
 
 If Looma can't create the organization, the form says why:
