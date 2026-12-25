@@ -9,7 +9,9 @@ created in the period you choose, and most of them link to the list behind the n
 
 ## Choose the period and the filters
 
-The controls are at the top of the page.
+**Period** and **Download CSV** are at the top of the page. **Channel** and **Integration** are behind
+the **Filters** button, which shows how many you use. Each filter in use shows as a chip with a
+remove button, and **Clear all** removes them.
 
 | Control          | What it does                                                                                 |
 | ---------------- | -------------------------------------------------------------------------------------------- |
