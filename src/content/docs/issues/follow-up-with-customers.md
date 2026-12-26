@@ -34,7 +34,7 @@ If a conversation can't take a reply, for example because it is read only, a mes
 
 The **Customer follow-up** card shows how many customers were followed up, how many are still sending, how many were not delivered, and how many were skipped. For a failed message, see [Check reply delivery](../../inbox/check-reply-delivery/).
 
-If a resolved issue regresses and you resolve it again, the follow-up is offered only to customers whose conversations were linked since the last one.
+If a resolved issue regresses and you resolve it again, the follow-up is offered to every customer who hasn't been sent one for this issue yet. That includes customers who were skipped, or whose box you cleared, the last time.
 
 ## Related
 
