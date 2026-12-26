@@ -20,6 +20,9 @@ chat window titled "Chat with us".
 2. They write a message and click **Send**, or press <kbd>Enter</kbd>. A message can be up to 4,000
    characters. They can also [attach files](../files-in-chat/).
 3. Your replies appear in the same window, under the first name of the member who wrote them.
+4. If your organization turned on the [office-hours auto-reply](../office-hours-auto-reply/), a
+   visitor who writes outside your business hours sees it in the chat window as a notice from your
+   team, without a name.
 
 **New conversation** at the top of the window starts a separate conversation. The window's ×
 button closes it.
