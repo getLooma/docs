@@ -72,7 +72,7 @@ The reasons and the mood come from each conversation's latest conversation analy
 member corrected a value of the analysis, Insights counts the corrected value. The reasons section
 says how many conversations of the period were analysed.
 
-## Tidy the contact reasons
+## Hide, merge or rename the reasons
 
 Admins can hide, merge or rename the entries of **Intent**, **Top topics** and **Requested remedies**, so the section shows what you care about. The change shows on Insights for every member, in past periods too. Conversations stay as they are and still count in your totals.
 
