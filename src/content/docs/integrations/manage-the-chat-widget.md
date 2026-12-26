@@ -100,3 +100,4 @@ until you re-enable it. It keeps its key, so the snippet already on your sites w
 
 - [Add the chat widget to your website](../add-the-chat-widget/)
 - [Chat widget conversations](../chat-widget-conversations/)
+- [Files in the chat widget](../files-in-chat/), and how to turn them off

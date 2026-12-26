@@ -51,3 +51,4 @@
 /integrations/identify-signed-in-customers/
 /inbox/attach-files-to-a-reply/
 /getting-started/get-help-from-looma/
+/integrations/files-in-chat/
