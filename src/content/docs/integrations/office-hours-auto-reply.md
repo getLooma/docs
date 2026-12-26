@@ -27,6 +27,12 @@ The starting text is "Thanks for your message. Our team is away right now and wi
 `{next_open}`. We will answer you then." Customers see `{next_open}` as the day and time in your
 organization's time zone, for example "Monday 14 Dec at 09:00 (America/Toronto)".
 
+## What a chat visitor sees
+
+On the chat widget, the visitor sees the auto-reply in the chat window, as a notice from your
+team without a name. It appears while the window is open, with no reload. Auto-replies sent
+before this change stay hidden from the visitor.
+
 ## When it is sent
 
 - The first customer message in a conversation that is written outside your business hours gets
