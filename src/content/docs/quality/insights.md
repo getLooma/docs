@@ -72,6 +72,21 @@ The reasons and the mood come from each conversation's latest conversation analy
 member corrected a value of the analysis, Insights counts the corrected value. The reasons section
 says how many conversations of the period were analysed.
 
+## Tidy the contact reasons
+
+Admins can hide, merge or rename the entries of **Intent**, **Top topics** and **Requested remedies**, so the section shows what you care about. The change shows on Insights for every member, in past periods too. Conversations stay as they are and still count in your totals.
+
+1. Click the sliders button next to the breakdown's heading, then choose the **Manage** item, such as **Manage topics**.
+2. Under **In this period**, tick the entries you want to change. The list holds the entries the breakdown shows, so at most the ten most frequent.
+3. Choose what to do:
+   - To hide them, click **Hide chosen topics**.
+   - To rename one topic, type the new name in **Name to show** and click **Rename**.
+   - To merge several topics, tick them, type one name in **Name to show** and click **Merge**. A conversation that has several of the merged topics counts once.
+
+Hidden entries leave the breakdown, and the next most frequent entries move up. Only topics can be merged or renamed. Intents and remedies can only be hidden. Looma refuses a change that would chain rules, such as a name that is itself hidden or shown under another name, and says why.
+
+Under **In effect**, each rule shows as hidden or "shown as" its new name. Click **Undo** to restore the entry. Every number goes back to what it was. The breakdown shows a line such as "2 hidden, 1 merged". Members who are not admins can open it to read the rules, but not change them. The CSV download follows the page.
+
 ## Satisfaction, quality and experience cards
 
 Further down, cards show how customers rate the help they got and how the conversations score.
