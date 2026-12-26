@@ -1,17 +1,17 @@
 ---
-title: Attach files to an email reply
-description: Attach up to 10 files, 25 MB in all, to a reply on an email conversation; Looma checks each file for malware before the reply goes out.
+title: Attach files to a reply
+description: Attach up to 10 files, 25 MB in all, to a reply by email or in the chat widget; Looma checks each file for malware before the customer gets it.
 sidebar:
   order: 11
 ---
 
-On an email conversation, you can attach files to your reply with the paperclip button, by
-pasting, or by dragging them onto the composer. Looma checks each file for malware, and the reply goes out once
-every file has passed.
+On an email or chat widget conversation, you can attach files to your reply with the paperclip
+button, by pasting, or by dragging them onto the composer. Looma checks each file for malware before
+the customer gets it.
 
 ## Before you start
 
-- The conversation is an email conversation. Other channels offer no attaching.
+- The conversation came by email or through the chat widget. Other channels offer no attaching.
 - Photos, PDFs, text files, spreadsheets and Office documents are accepted. Looma decides a file's
   type from its contents, not from its name.
 - A reply carries up to 10 files and 25 MB in all.
@@ -29,22 +29,29 @@ again.
 
 ## While files are checked
 
-You can send the reply before every check has finished. The message reads **Waiting for the file
-check**, and Looma sends the reply to the customer as soon as each file has its result.
+You can send the reply before every check has finished.
+
+- **By email:** the message reads **Waiting for the file check**, and Looma sends the reply to the
+  customer as soon as each file has its result.
+- **In the chat widget:** the visitor sees your text right away, and each file once it has passed.
 
 ## If a file is blocked
 
-A blocked file stops the reply, and the row says why and names the file. A file is blocked when:
+The row says why and names the file. A file is blocked when:
 
 - Looma finds malware in it;
 - Looma doesn't accept its kind of file;
 - it is larger than the limit;
 - it has a password, so Looma can't check it.
 
-Click **Remove** on the file, then send the reply again.
+Click **Remove** on the file, then send the reply.
+
+If you sent the reply before the check finished, an email reply stops: remove the file and send it
+again. In the chat widget, the visitor already has your text and never sees the blocked file.
 
 ## Good to know
 
 - **Send later** doesn't work while a file is attached. See [Send a reply later](../send-a-reply-later/).
 - A file you attached but didn't send is visible only to you, and Looma deletes it after 24 hours.
+- Visitors can send you files too. See [Files in the chat widget](../../integrations/files-in-chat/).
 - Files on replies are part of the customer data export and of a privacy erasure.

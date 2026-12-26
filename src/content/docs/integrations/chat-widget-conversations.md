@@ -18,7 +18,7 @@ chat window titled "Chat with us".
    clicks **Start chatting**. The form tells them that this website's team handles the
    conversation through Looma, and that their email is used only to reach them about it.
 2. They write a message and click **Send**, or press <kbd>Enter</kbd>. A message can be up to 4,000
-   characters.
+   characters. They can also [attach files](../files-in-chat/).
 3. Your replies appear in the same window, under the first name of the member who wrote them.
 
 **New conversation** at the top of the window starts a separate conversation. The window's ×

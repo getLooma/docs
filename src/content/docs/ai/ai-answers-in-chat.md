@@ -34,6 +34,7 @@ The AI hands the conversation to your team when:
 
 - it can't answer from your FAQ entries, or it is unsure;
 - the visitor asks for a person;
+- the visitor sends a file. See [Files in the chat widget](../../integrations/files-in-chat/);
 - the conversation reaches its number of answers;
 - the conversation is about a topic you chose to always hand off. See
   [Guide the AI and test its answers](../guide-the-ai/).
