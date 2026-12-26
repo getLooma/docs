@@ -2,25 +2,35 @@
 sidebar:
   order: 1
 title: Filter the inbox
-description: Narrow the inbox by status, assignee, channel, tags, priority, customer risk and issue; the filters stay in the page address so you can share them.
+description: Narrow the inbox with Status and the Filters panel; chips show what is on, and the filters stay in the page address so you can share them.
 ---
 
-The filters above the inbox list narrow it to the conversations you want to work on. The inbox
-opens on **Open** conversations. Your filters are kept in the page address, so a reload, the
-back button and a link you share all show the same list.
+**Status** stays above the inbox list. Every other filter is behind the **Filters** button, which
+shows how many filters you are using. The inbox opens on **Open** conversations. Your filters are
+kept in the page address, so a reload, the back button and a link you share all show the same list.
 
-## The filters
+## Use the filters
 
-| Filter             | Shows                                                                                 |
-| ------------------ | ------------------------------------------------------------------------------------- |
-| **Status**         | Open, Pending, Resolved or Closed conversations, or **Any status**                    |
-| **Customer risk**  | Conversations whose customer is at least at the risk level you choose                 |
-| **Assignee**       | **Anyone**, conversations assigned to **Me**, or **Unassigned** ones                  |
-| **Channel**        | Conversations that arrived through one channel, such as **Chat widget**               |
-| **Tags**           | Conversations that carry any of the tags you check, up to 10                          |
-| **Priority**       | Conversations with a priority from 1 up to the value you choose; 1 is the most urgent |
-| **Issue**          | Conversations in one issue, set from the issue's page                                 |
-| **Breaching soon** | Conversations with an SLA target that is at risk and not missed yet                   |
+1. Click **Filters** above the list. On a phone, the panel fills the screen.
+2. Choose a value in any filter. The list updates as soon as you choose.
+3. Close the panel. Each filter in use shows as a chip under the bar.
+
+To remove one filter, click the remove button on its chip. Click **Clear all** to remove every
+filter; **Status** keeps the value you chose.
+
+| Filter                   | Shows                                                                                 |
+| ------------------------ | ------------------------------------------------------------------------------------- |
+| **Status** (above list)  | Open, Pending, Resolved or Closed conversations, or **Any status**                    |
+| **Channel**              | Conversations that arrived through one channel, such as **Chat widget**               |
+| **Assignee**             | **Anyone**, conversations assigned to **Me**, or **Unassigned** ones                  |
+| **Priority**             | Conversations with a priority from 1 up to the value you choose; 1 is the most urgent |
+| **Tags**                 | Conversations that carry any of the tags you check, up to 10                          |
+| **Customer risk**        | Conversations whose customer is at least at the risk level you choose                 |
+| **Rating**               | Conversations with the satisfaction rating you choose                                 |
+| **AI answers**           | Conversations by whether the AI answered them                                         |
+| **Breaching soon**       | Conversations with an SLA target that is at risk and not missed yet                   |
+| **Safety concerns only** | Conversations flagged with a safety concern                                           |
+| **Issue** (chip only)    | Conversations in one issue, set from the issue's page                                 |
 
 Filters combine: a conversation shows only when it matches every filter you set. When nothing
 matches, the inbox says so; clear a filter to see more.
@@ -30,12 +40,22 @@ matches, the inbox says so; clear a filter to see more.
 The inbox lists 25 conversations at a time. When more match, click **Load more** below the list to
 add the next 25. Changing a filter starts the list again from the first page.
 
+## Resize the columns
+
+Drag the edge of a column heading to make the column wider or narrower. With the keyboard, focus
+the edge and press <kbd>←</kbd> or <kbd>→</kbd>. Press <kbd>Enter</kbd> or double-click the edge
+to return the column to its default width. Your widths are remembered for each organization on
+the browser you use.
+
+A long subject or issue title is shortened in the list. Hover over it to read it in full, or widen
+the column.
+
 ## Filter by tags
 
-1. Click **Tags** in the filter bar.
+1. Click **Filters**, then open **Tags**.
 2. Check one or more tags. The inbox shows conversations that carry any of them.
 
-Each chosen tag appears as a chip in the filter bar. Click the **×** next to a chip to remove it
+Each chosen tag appears in the chips under the bar. Click the remove button on a chip to remove it
 from the filter. See [Tag conversations](../tags/) to create tags and add them.
 
 ## Filter by priority
@@ -53,8 +73,8 @@ can set it when a reply is sent. Its status and assignee are set the same ways.
 1. Open the issue.
 2. Click **Open in inbox**.
 
-The inbox shows every conversation in that issue, whatever its status, with the issue's title in
-the filter bar. Click the **×** next to the title to clear the issue filter.
+The inbox shows every conversation in that issue, whatever its status, with a chip
+naming the issue. Click the remove button on the chip to clear the issue filter.
 
 ## What happens next
 

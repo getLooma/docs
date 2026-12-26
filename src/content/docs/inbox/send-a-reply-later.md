@@ -16,7 +16,7 @@ its time comes, so the customer sees nothing before then.
    time zone. A time must be at least a minute ahead and at most 365 days ahead.
 4. Click **Schedule**. The composer empties.
 
-A scheduled reply is text only: it can't carry attachments. A conversation can have up to 10
+A scheduled reply is text only: it can't carry attachments. To send files, use [Attach files to an email reply](../attach-files-to-a-reply/). A conversation can have up to 10
 scheduled replies waiting. Like a reply you send by hand, a scheduled reply doesn't reopen a
 resolved conversation.
 
