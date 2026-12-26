@@ -15,7 +15,7 @@ Admins add Looma's chat to a connected Shopify store from the Shopify setup page
 
 ## Set up the chat
 
-1. Click **Integrations** in the sidebar and open your Shopify integration.
+1. Click **Integrations** in the sidebar, then **Add connector**, and choose **Shopify**. The setup page opens, also when your store is already connected.
 2. In the step **Add the chat to your store**, find your store and click **Set up the chat**.
 3. Wait while Looma adds the chat to the app in Shopify. The page says this takes about a minute. If it stops, click **Try again**.
 
