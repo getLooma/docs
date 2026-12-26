@@ -30,5 +30,6 @@ To see how often the issue occurs, read the **Occurrences over time** card. See
 
 ## Related
 
+- [Tell customers a resolved issue is fixed](../follow-up-with-customers/)
 - [See the conversations of an issue](../../inbox/filter-the-inbox/#see-the-conversations-of-an-issue)
 - [Tag an issue's conversations automatically](../../inbox/tags/#tag-an-issues-conversations-automatically)
