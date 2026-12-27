@@ -53,3 +53,4 @@
 /getting-started/get-help-from-looma/
 /integrations/files-in-chat/
 /issues/follow-up-with-customers/
+/integrations/add-the-chat-to-shopify/
