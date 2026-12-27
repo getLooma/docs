@@ -38,9 +38,11 @@ Looma adds an internal line to the conversation when the transcript goes out.
 
 ## What the transcript contains
 
-- The last 500 messages the visitor could see, with times in UTC.
+- The last 500 messages the visitor could see, with times in the visitor's own time zone.
 - The names of attached files, not the files.
 - No internal notes and no drafts.
+
+A note at the top of the email names the time zone by city and offset, for example "Times are in Toronto time (UTC−5)." When the chat doesn't know the visitor's time zone, the times are in UTC and the note says so. Looma stops keeping the time zone if you redact the conversation.
 
 The email comes from your team's verified support address when you have one. Otherwise it comes from Looma, shown as your organization's name "via Looma".
 
