@@ -125,5 +125,5 @@ the address, then turn it on again on the integration's page.
 
 ## Replace the signing secret
 
-Click **Rotate secret** in the webhook's menu. For 24 hours, each request carries a signature from the old
+Open the webhook's **⋯** menu and click **Rotate secret**. For 24 hours, each request carries a signature from the old
 secret and one from the new one, so nothing is refused while you switch.

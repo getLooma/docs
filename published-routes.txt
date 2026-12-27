@@ -83,3 +83,4 @@
 /api/mutations/customers-upsert/
 /api/queries/job/
 /api/send-data/
+/integrations/check-connection-status/

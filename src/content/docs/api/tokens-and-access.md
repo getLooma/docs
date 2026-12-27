@@ -41,11 +41,14 @@ Looma keeps no copy of a token that anyone can read. If you lose one, create ano
 
 1. Create a new token with the same access.
 2. Give it to your system and check that its requests work.
-3. Click **Revoke** next to the old one. **Last used** tells you whether something still uses it.
+3. Check **Last used** under the old one. When nothing uses it anymore, open its **⋯** menu and click
+   **Revoke**.
 
 A revoked token stops working at once. If a token leaks, revoke it first and replace it after.
 
 ## Pause or stop everything
+
+Both are under **Connection** on the integration's page.
 
 **Pause** on the integration's page refuses every request and stops its webhooks until you resume it.
 **Revoke integration** does it for good.
