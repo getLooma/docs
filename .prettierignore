@@ -5,6 +5,14 @@ pnpm-lock.yaml
 flake.lock
 published-routes.txt
 
+# Written by `just api`, and the schemas it reads
+src/content/docs/api/queries/
+src/content/docs/api/mutations/
+src/content/docs/api/objects.md
+src/content/docs/api/inputs.md
+src/content/docs/api/enums.md
+api/schemas/
+
 # Verbatim third-party texts
 LICENSE-docs
 CODE_OF_CONDUCT.md

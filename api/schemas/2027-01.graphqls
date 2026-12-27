@@ -1,0 +1,582 @@
+"""
+The access a token needs to read a type or run a mutation. `write_` access
+includes `read_` access to the same data.
+"""
+directive @access(scope: String!) on OBJECT | FIELD_DEFINITION
+
+"A value that comes with its object and costs nothing."
+directive @embedded on FIELD_DEFINITION
+
+"A date and time in UTC, in RFC 3339 format, such as `2027-01-15T12:00:00Z`."
+scalar DateTime
+
+"The data you can read. Every list needs `first`, from 1 to 100."
+type Query {
+  "One conversation, or null when there is none with this id."
+  conversation("The conversation's id." id: ID!): Conversation
+
+  "Your organization's conversations, the least recently updated first, so a sync reads each one once."
+  conversations(
+    "How many to return, from 1 to 100."
+    first: Int!
+    "The `endCursor` of the page before."
+    after: String
+    "Return only the conversations that match all of these."
+    filter: ConversationFilter
+  ): ConversationConnection!
+
+  "One issue, or null when there is none with this id."
+  issue("The issue's id." id: ID!): Issue
+
+  "Your organization's issues, the least recently updated first."
+  issues(
+    "How many to return, from 1 to 100."
+    first: Int!
+    "The `endCursor` of the page before."
+    after: String
+    "Return only the issues that match all of these."
+    filter: IssueFilter
+  ): IssueConnection!
+
+  "One customer, or null when there is none with this id."
+  customer("The customer's id, which starts with `cus_`." id: ID!): Customer
+
+  "Your organization's tags, by name."
+  tags(
+    "How many to return, from 1 to 100."
+    first: Int!
+    "The `endCursor` of the page before."
+    after: String
+  ): TagConnection!
+
+  "The members of your organization."
+  members(
+    "How many to return, from 1 to 100."
+    first: Int!
+    "The `endCursor` of the page before."
+    after: String
+  ): MemberConnection!
+}
+
+"""
+The changes you can make. An operation runs one mutation. Send an
+`Idempotency-Key` header to retry safely: for 24 hours, the same request with
+the same key returns the first answer and changes nothing.
+"""
+type Mutation {
+  """
+  Sends a reply to the customer, or adds a note that only your team sees.
+  Needs an `Idempotency-Key` header.
+  """
+  messageCreate(input: MessageCreateInput!): MessageCreatePayload!
+    @access(scope: "write_conversations")
+
+  "Changes a conversation's status, priority, assignee or fields."
+  conversationUpdate(input: ConversationUpdateInput!): ConversationUpdatePayload!
+    @access(scope: "write_conversations")
+
+  "Replaces a conversation's tags."
+  conversationTagsSet(input: ConversationTagsSetInput!): ConversationTagsSetPayload!
+    @access(scope: "write_conversations")
+
+  "Changes an issue's status or assignee."
+  issueUpdate(input: IssueUpdateInput!): IssueUpdatePayload! @access(scope: "write_issues")
+
+  "Sets a customer's properties. Properties you don't name keep their value."
+  customerPropertiesSet(input: CustomerPropertiesSetInput!): CustomerPropertiesSetPayload!
+    @access(scope: "write_customers")
+}
+
+"Where a page of a list ends."
+type PageInfo {
+  "Whether there are more items after this page."
+  hasNextPage: Boolean!
+  "Send it as `after` to get the next page. Null on the last page."
+  endCursor: String
+}
+
+"A reason a mutation changed nothing."
+type UserError {
+  "The input field to correct, or null when the problem is not with one field."
+  field: String
+  "What to correct."
+  message: String!
+}
+
+# --- Conversations -------------------------------------------------------------
+
+"A page of conversations."
+type ConversationConnection @access(scope: "read_conversations") {
+  nodes: [Conversation!]!
+  pageInfo: PageInfo!
+}
+
+"A conversation with a customer, on any channel."
+type Conversation @access(scope: "read_conversations") {
+  id: ID!
+  subject: String
+  status: ConversationStatus!
+  "From 1 to 25; a higher number is more urgent. Null when nobody set one."
+  priority: Int
+  "Where the conversation takes place."
+  channel: Channel!
+  "The integration the conversation came through."
+  integrationId: ID!
+  "The member it is assigned to."
+  assigneeId: ID
+  "The member it is assigned to, or null when they left the organization."
+  assignee: Member
+  "The customer, or null when Looma does not know who it is."
+  customer: Customer
+  "At most 10."
+  tags: [Tag!]! @embedded
+  "The values of your organization's conversation fields."
+  fields: [FieldValue!]! @embedded
+  "The conversation's messages, the oldest first."
+  messages(
+    "How many to return, from 1 to 100."
+    first: Int!
+    "The `endCursor` of the page before."
+    after: String
+  ): MessageConnection!
+  "The issues the conversation is about."
+  issues(
+    "How many to return, from 1 to 100."
+    first: Int!
+    "The `endCursor` of the page before."
+    after: String
+  ): IssueConnection!
+  "The latest AI analysis, with your team's corrections. Null when there is none."
+  analysis: Analysis
+  "Why AI is off for this conversation, or null while it is on."
+  aiOffReason: AiOffReason
+  "Whether it was imported from another help desk."
+  imported: Boolean!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  resolvedAt: DateTime
+  "When its content was erased. An erased conversation has no text."
+  redactedAt: DateTime
+}
+
+"Which conversations to return."
+input ConversationFilter {
+  status: ConversationStatus
+  channel: Channel
+  "The integration they came through."
+  integrationId: ID
+  "The member they are assigned to."
+  assigneeId: ID
+  "The issue they are about."
+  issueId: ID
+  "Changed after this time."
+  updatedAfter: DateTime
+}
+
+enum ConversationStatus {
+  OPEN
+  "Waiting for the customer."
+  PENDING
+  RESOLVED
+  CLOSED
+}
+
+"Where a conversation takes place."
+enum Channel {
+  "The chat on your website or store."
+  CHAT_WIDGET
+  EMAIL
+  SHOPIFY
+  GMAIL
+  "A Microsoft 365 mailbox."
+  MICROSOFT365
+  SLACK
+  DISCORD
+  MESSENGER
+  INSTAGRAM
+  "Text messages."
+  PHONE
+  "A custom integration."
+  API
+  GORGIAS
+  DIXA
+  ZENDESK
+  "A channel this version does not name."
+  OTHER
+}
+
+"Why AI is off for a conversation."
+enum AiOffReason {
+  "Your plan does not include AI."
+  NOT_ENTITLED
+  "An admin turned AI off for the organization."
+  ORGANIZATION_OFF
+  "AI is off for the conversation's integration."
+  INTEGRATION_OFF
+  "This month's AI limit is reached."
+  LIMIT_REACHED
+  "The conversation was imported, and imported conversations are not analysed."
+  IMPORTED_HISTORY
+  "A reason this version does not name."
+  OTHER
+}
+
+"A page of messages."
+type MessageConnection @access(scope: "read_conversations") {
+  nodes: [Message!]!
+  pageInfo: PageInfo!
+}
+
+"A message or a note in a conversation."
+type Message @access(scope: "read_conversations") {
+  id: ID!
+  kind: MessageKind!
+  "The text. Null when it was erased."
+  body: String
+  "Who wrote it."
+  sender: MessageSender! @embedded
+  "How far a reply has come. Null for any other message."
+  deliveryStatus: DeliveryStatus
+  "The files sent with it."
+  attachments: [Attachment!]! @embedded
+  createdAt: DateTime!
+}
+
+enum MessageKind {
+  "The customer and your team see it."
+  REPLY
+  "Only your team sees it."
+  NOTE
+}
+
+"Who wrote a message."
+type MessageSender @access(scope: "read_conversations") {
+  type: SenderType!
+  name: String
+  "The member's id, when a member wrote it."
+  memberId: ID
+  "The customer's id, when the customer wrote it."
+  customerId: ID
+}
+
+enum SenderType {
+  CUSTOMER
+  "A member of your organization."
+  MEMBER
+  "Looma's AI."
+  AI
+  "Looma itself, such as an automatic notice."
+  SYSTEM
+}
+
+enum DeliveryStatus {
+  QUEUED
+  SENT
+  DELIVERED
+  BOUNCED
+  COMPLAINED
+  FAILED
+}
+
+"A file's details. The file itself is opened in Looma."
+type Attachment @access(scope: "read_conversations") {
+  id: ID!
+  filename: String
+  mimeType: String
+  "In bytes."
+  size: Float
+}
+
+"A tag of your organization."
+type Tag @access(scope: "read_conversations") {
+  id: ID!
+  name: String!
+  color: String!
+}
+
+"A page of tags."
+type TagConnection @access(scope: "read_conversations") {
+  nodes: [Tag!]!
+  pageInfo: PageInfo!
+}
+
+"What Looma's AI read in a conversation, with your team's corrections."
+type Analysis @access(scope: "read_conversations") {
+  id: ID!
+  "One or two sentences on what the conversation is about."
+  summary: String
+  "Such as `positive`, `neutral` or `negative`."
+  sentiment: String
+  "From 0, very negative, to 1, very positive."
+  sentimentScore: Float
+  "From 0 to 1."
+  urgencyScore: Float
+  "From 0 to 1."
+  frustrationScore: Float
+  "How likely the customer is to leave, from 0 to 1."
+  churnRiskScore: Float
+  "What the customer wants."
+  customerIntent: String
+  intentKind: IssueKind
+  "At most five."
+  topics: [String!]!
+  "What the AI suggests your team does next. At most five."
+  actionItems: [String!]!
+  "Whether a person should take over."
+  escalationRecommended: Boolean
+  "The language the customer writes in."
+  language: String
+  requestedRemedy: RequestedRemedy
+  "Whether someone's safety may be at risk."
+  safetyConcern: SafetyConcern
+  createdAt: DateTime!
+}
+
+"What the customer asks for to put things right."
+enum RequestedRemedy {
+  NONE
+  REFUND
+  RETURN
+  REPLACEMENT
+  CREDIT
+  CANCELLATION
+}
+
+enum SafetyConcern {
+  NONE
+  "The customer may intend to harm themselves."
+  SELF_HARM
+  "Someone may intend to harm another person."
+  HARM_TO_OTHERS
+  "Someone is in danger now for another reason."
+  DANGER_TO_LIFE
+}
+
+"The value of a conversation field or a customer property, by the key set in Looma."
+type FieldValue {
+  key: String!
+  "A number or a date is written as text, such as `42` or `2027-01-15`."
+  value: String!
+}
+
+# --- Issues --------------------------------------------------------------------
+
+"A page of issues."
+type IssueConnection @access(scope: "read_issues") {
+  nodes: [Issue!]!
+  pageInfo: PageInfo!
+}
+
+"""
+A problem, question or request that Looma found in one or more conversations.
+To read its conversations, filter `conversations` by `issueId`.
+"""
+type Issue @access(scope: "read_issues") {
+  id: ID!
+  title: String!
+  description: String
+  kind: IssueKind!
+  severity: IssueSeverity!
+  status: IssueStatus!
+  "The member who owns it."
+  assigneeId: ID
+  "The member who owns it, or null when they left the organization."
+  assignee: Member
+  "How many times it was seen."
+  occurrenceCount: Int!
+  firstSeenAt: DateTime!
+  lastSeenAt: DateTime!
+  resolvedAt: DateTime
+  "Since when it has been growing unusually fast. Null while it is not."
+  escalatingSince: DateTime
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+"Which issues to return."
+input IssueFilter {
+  status: IssueStatus
+  "Changed after this time."
+  updatedAfter: DateTime
+}
+
+enum IssueKind {
+  QUESTION
+  PROBLEM
+  REQUEST
+}
+
+enum IssueSeverity {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+enum IssueStatus {
+  OPEN
+  ACKNOWLEDGED
+  RESOLVED
+  "It came back after it was resolved. Looma sets this one."
+  REGRESSED
+  IGNORED
+}
+
+# --- Customers -----------------------------------------------------------------
+
+"A customer of your organization."
+type Customer @access(scope: "read_customers") {
+  "Starts with `cus_`. It is the same in every answer and webhook, and only your organization has it."
+  id: ID!
+  "How the customer is known on each integration."
+  identities: [CustomerIdentity!]! @embedded
+  "The values of your organization's customer properties."
+  properties: [FieldValue!]! @embedded
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  "When the customer's data was erased."
+  redactedAt: DateTime
+}
+
+"How a customer is known on one integration."
+type CustomerIdentity @access(scope: "read_customers") {
+  id: ID!
+  integrationId: ID!
+  channel: Channel!
+  "The customer's id on that integration, such as the id your own system sent. Null when there is none."
+  externalId: String
+  createdAt: DateTime!
+}
+
+# --- Members -------------------------------------------------------------------
+
+"A page of members."
+type MemberConnection @access(scope: "read_members") {
+  nodes: [Member!]!
+  pageInfo: PageInfo!
+}
+
+"A person in your organization."
+type Member @access(scope: "read_members") {
+  id: ID!
+  name: String
+  email: String!
+  "The name of their role, such as `admin`."
+  role: String!
+  "Whether they own the organization."
+  isOwner: Boolean!
+}
+
+# --- Mutations -----------------------------------------------------------------
+
+input MessageCreateInput {
+  conversationId: ID!
+  kind: MessageKind!
+  body: String!
+  "The member who writes it. The customer sees their name on a reply."
+  authorId: ID!
+}
+
+type MessageCreatePayload {
+  "The new message, or null when `userErrors` says why there is none."
+  message: MessageCreated
+  "Empty when the message was created."
+  userErrors: [UserError!]!
+}
+
+"The message that was created. Read its text with `conversation`."
+type MessageCreated {
+  id: ID!
+  conversationId: ID!
+  kind: MessageKind!
+  authorId: ID!
+  "How far a reply has come. Null for a note."
+  deliveryStatus: DeliveryStatus
+  createdAt: DateTime!
+}
+
+input ConversationUpdateInput {
+  id: ID!
+  status: ConversationStatus
+  "From 1 to 25. Null clears it."
+  priority: Int
+  "A member's id. Null unassigns the conversation."
+  assigneeId: ID
+  "Fields you don't name keep their value."
+  fields: [FieldValueInput!]
+}
+
+"A value to set."
+input FieldValueInput {
+  "The key set in Looma."
+  key: String!
+  "Null clears it."
+  value: String
+}
+
+type ConversationUpdatePayload {
+  "The conversation after the change, or null when `userErrors` says why nothing changed."
+  conversation: ConversationUpdated
+  "Empty when the conversation was changed."
+  userErrors: [UserError!]!
+}
+
+"What a conversation update can change, after the change."
+type ConversationUpdated {
+  id: ID!
+  status: ConversationStatus!
+  priority: Int
+  assigneeId: ID
+  "The keys of the fields that were set."
+  fieldsSet: [String!]!
+  updatedAt: DateTime!
+}
+
+input ConversationTagsSetInput {
+  conversationId: ID!
+  "Every tag the conversation has afterwards, at most 10. An empty list removes them all."
+  tagIds: [ID!]!
+}
+
+type ConversationTagsSetPayload {
+  "The conversation's tags after the change, or null when `userErrors` says why nothing changed."
+  tagIds: [ID!]
+  "Empty when the tags were set."
+  userErrors: [UserError!]!
+}
+
+input IssueUpdateInput {
+  id: ID!
+  "Any status except `REGRESSED`, which Looma sets."
+  status: IssueStatus
+  "A member's id. Null unassigns the issue."
+  assigneeId: ID
+}
+
+type IssueUpdatePayload {
+  "The issue after the change, or null when `userErrors` says why nothing changed."
+  issue: IssueUpdated
+  "Empty when the issue was changed."
+  userErrors: [UserError!]!
+}
+
+"What an issue update can change, after the change."
+type IssueUpdated {
+  id: ID!
+  status: IssueStatus!
+  assigneeId: ID
+  updatedAt: DateTime!
+}
+
+input CustomerPropertiesSetInput {
+  "Starts with `cus_`."
+  customerId: ID!
+  properties: [FieldValueInput!]!
+}
+
+type CustomerPropertiesSetPayload {
+  "The keys that were set, or null when `userErrors` says why nothing changed."
+  keysSet: [String!]
+  "Empty when the properties were set."
+  userErrors: [UserError!]!
+}

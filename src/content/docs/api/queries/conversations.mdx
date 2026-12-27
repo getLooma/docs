@@ -1,0 +1,255 @@
+---
+title: "conversations"
+description: "List your organization's conversations page by page, filtered by status, channel, integration, assignee, issue or time."
+sidebar:
+  order: 101
+tableOfContents: false
+---
+
+import { TabItem, Tabs } from '@astrojs/starlight/components';
+
+<div class="api-columns">
+
+<div class="api-text">
+
+Your organization's conversations, the least recently updated first, so a sync reads each one once.
+
+<div class="api-facts">
+
+- **Access:** Read conversations
+- **Cost:** 1 point for each item you ask for
+
+</div>
+
+To copy conversations into another system, keep the last `endCursor` and ask for the page after it. A conversation that changes moves to the end of the list, so you read it again.
+
+## Arguments
+
+<div class="api-fields">
+
+- **`first`** `Int!` _Required_
+
+  How many to return, from 1 to 100.
+- **`after`** `String`
+
+  The `endCursor` of the page before.
+- **`filter`** [`ConversationFilter`](/api/inputs/#conversationfilter)
+
+  Return only the conversations that match all of these.
+
+</div>
+
+## Returns
+
+A page of conversations.
+
+<div class="api-fields">
+
+- **`nodes`** [`[Conversation!]!`](/api/objects/#conversation)
+- **`pageInfo`** [`PageInfo!`](/api/objects/#pageinfo)
+
+</div>
+
+</div>
+
+<div class="api-example">
+
+## Example
+
+<Tabs syncKey="api-language">
+
+<TabItem label="GraphQL">
+
+```graphql
+query OpenConversations($after: String) {
+  conversations(
+    first: 2
+    after: $after
+    filter: { status: OPEN }
+  ) {
+    nodes {
+      id
+      subject
+      customer {
+        id
+      }
+    }
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+  }
+}
+```
+
+```json title="Variables"
+{
+  "after": null
+}
+```
+
+</TabItem>
+
+<TabItem label="curl">
+
+```sh
+curl https://api.getlooma.io/graphql \
+  -H "Authorization: Bearer $LOOMA_TOKEN" \
+  -H "Content-Type: application/json" \
+  --data @- <<'JSON'
+{
+  "query": "query OpenConversations($after: String) { conversations( first: 2 after: $after filter: { status: OPEN } ) { nodes { id subject customer { id } } pageInfo { hasNextPage endCursor } } }",
+  "variables": {
+    "after": null
+  }
+}
+JSON
+```
+
+</TabItem>
+
+<TabItem label="JavaScript">
+
+```js
+const response = await fetch('https://api.getlooma.io/graphql', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.LOOMA_TOKEN}`,
+    'Content-Type': 'application/json',
+  },
+  body: JSON.stringify({
+    query: `query OpenConversations($after: String) {
+      conversations(
+        first: 2
+        after: $after
+        filter: { status: OPEN }
+      ) {
+        nodes {
+          id
+          subject
+          customer {
+            id
+          }
+        }
+        pageInfo {
+          hasNextPage
+          endCursor
+        }
+      }
+    }`,
+    variables: {
+      "after": null
+    },
+  }),
+});
+const { data, errors } = await response.json();
+```
+
+</TabItem>
+
+<TabItem label="Python">
+
+```python
+import os
+import requests
+
+query = """
+query OpenConversations($after: String) {
+  conversations(
+    first: 2
+    after: $after
+    filter: { status: OPEN }
+  ) {
+    nodes {
+      id
+      subject
+      customer {
+        id
+      }
+    }
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+  }
+}
+"""
+variables = {
+  "after": None
+}
+
+response = requests.post(
+    "https://api.getlooma.io/graphql",
+    headers={
+        "Authorization": f"Bearer {os.environ['LOOMA_TOKEN']}",
+    },
+    json={"query": query, "variables": variables},
+    timeout=30,
+)
+answer = response.json()
+```
+
+</TabItem>
+
+<TabItem label="Go">
+
+```go
+body := strings.NewReader(`{
+  "query": "query OpenConversations($after: String) { conversations( first: 2 after: $after filter: { status: OPEN } ) { nodes { id subject customer { id } } pageInfo { hasNextPage endCursor } } }",
+  "variables": {
+    "after": null
+  }
+}`)
+req, err := http.NewRequest("POST", "https://api.getlooma.io/graphql", body)
+if err != nil {
+	return err
+}
+req.Header.Set("Authorization", "Bearer "+os.Getenv("LOOMA_TOKEN"))
+req.Header.Set("Content-Type", "application/json")
+
+res, err := http.DefaultClient.Do(req)
+if err != nil {
+	return err
+}
+defer res.Body.Close()
+answer, err := io.ReadAll(res.Body)
+```
+
+</TabItem>
+
+</Tabs>
+
+The answer. This request costs up to 4 points.
+
+```json
+{
+  "data": {
+    "conversations": {
+      "nodes": [
+        {
+          "id": "0197a1c2-5d1e-7b3a-9c40-2f6b8e1d7a05",
+          "subject": "Order arrived damaged",
+          "customer": {
+            "id": "cus_8KqT2mVx4RbNzL7wYcJ5hE"
+          }
+        },
+        {
+          "id": "0197a1d0-3c44-7e08-b5f2-8d19e6a07b31",
+          "subject": "Can I change my address?",
+          "customer": {
+            "id": "cus_2PfW9sDx6HtMkQ3vBnGa7R"
+          }
+        }
+      ],
+      "pageInfo": {
+        "hasNextPage": true,
+        "endCursor": "eyJ1IjoiMjAyNy0wMS0xNVQxMjowNDowMFoifQ"
+      }
+    }
+  }
+}
+```
+
+</div>
+
+</div>

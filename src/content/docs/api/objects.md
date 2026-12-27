@@ -1,0 +1,571 @@
+---
+title: "Objects"
+description: "Every object the Looma API returns, with its fields, their types and the access a token needs to read them."
+sidebar:
+  order: 300
+---
+
+What queries and mutations return. A type ending in `!` is never null, and one in brackets, such as `[Tag!]!`, is a list.
+
+## Analysis
+
+What Looma's AI read in a conversation, with your team's corrections.
+
+<div class="api-facts">
+
+- **Access:** Read conversations
+
+</div>
+
+<div class="api-fields">
+
+- **`id`** `ID!`
+- **`summary`** `String`
+
+  One or two sentences on what the conversation is about.
+- **`sentiment`** `String`
+
+  Such as `positive`, `neutral` or `negative`.
+- **`sentimentScore`** `Float`
+
+  From 0, very negative, to 1, very positive.
+- **`urgencyScore`** `Float`
+
+  From 0 to 1.
+- **`frustrationScore`** `Float`
+
+  From 0 to 1.
+- **`churnRiskScore`** `Float`
+
+  How likely the customer is to leave, from 0 to 1.
+- **`customerIntent`** `String`
+
+  What the customer wants.
+- **`intentKind`** [`IssueKind`](/api/enums/#issuekind)
+- **`topics`** `[String!]!`
+
+  At most five.
+- **`actionItems`** `[String!]!`
+
+  What the AI suggests your team does next. At most five.
+- **`escalationRecommended`** `Boolean`
+
+  Whether a person should take over.
+- **`language`** `String`
+
+  The language the customer writes in.
+- **`requestedRemedy`** [`RequestedRemedy`](/api/enums/#requestedremedy)
+- **`safetyConcern`** [`SafetyConcern`](/api/enums/#safetyconcern)
+
+  Whether someone's safety may be at risk.
+- **`createdAt`** [`DateTime!`](/api/enums/#datetime)
+
+</div>
+
+## Attachment
+
+A file's details. The file itself is opened in Looma.
+
+<div class="api-facts">
+
+- **Access:** Read conversations
+
+</div>
+
+<div class="api-fields">
+
+- **`id`** `ID!`
+- **`filename`** `String`
+- **`mimeType`** `String`
+- **`size`** `Float`
+
+  In bytes.
+
+</div>
+
+## Conversation
+
+A conversation with a customer, on any channel.
+
+<div class="api-facts">
+
+- **Access:** Read conversations
+
+</div>
+
+<div class="api-fields">
+
+- **`id`** `ID!`
+- **`subject`** `String`
+- **`status`** [`ConversationStatus!`](/api/enums/#conversationstatus)
+- **`priority`** `Int`
+
+  From 1 to 25; a higher number is more urgent. Null when nobody set one.
+- **`channel`** [`Channel!`](/api/enums/#channel)
+
+  Where the conversation takes place.
+- **`integrationId`** `ID!`
+
+  The integration the conversation came through.
+- **`assigneeId`** `ID`
+
+  The member it is assigned to.
+- **`assignee`** [`Member`](/api/objects/#member)
+
+  The member it is assigned to, or null when they left the organization.
+- **`customer`** [`Customer`](/api/objects/#customer)
+
+  The customer, or null when Looma does not know who it is.
+- **`tags`** [`[Tag!]!`](/api/objects/#tag)
+
+  At most 10.
+- **`fields`** [`[FieldValue!]!`](/api/objects/#fieldvalue)
+
+  The values of your organization's conversation fields.
+- **`messages`** [`MessageConnection!`](/api/objects/#messageconnection)
+
+  The conversation's messages, the oldest first. Takes `first: Int!`, `after: String`.
+- **`issues`** [`IssueConnection!`](/api/objects/#issueconnection)
+
+  The issues the conversation is about. Takes `first: Int!`, `after: String`.
+- **`analysis`** [`Analysis`](/api/objects/#analysis)
+
+  The latest AI analysis, with your team's corrections. Null when there is none.
+- **`aiOffReason`** [`AiOffReason`](/api/enums/#aioffreason)
+
+  Why AI is off for this conversation, or null while it is on.
+- **`imported`** `Boolean!`
+
+  Whether it was imported from another help desk.
+- **`createdAt`** [`DateTime!`](/api/enums/#datetime)
+- **`updatedAt`** [`DateTime!`](/api/enums/#datetime)
+- **`resolvedAt`** [`DateTime`](/api/enums/#datetime)
+- **`redactedAt`** [`DateTime`](/api/enums/#datetime)
+
+  When its content was erased. An erased conversation has no text.
+
+</div>
+
+## ConversationConnection
+
+A page of conversations.
+
+<div class="api-facts">
+
+- **Access:** Read conversations
+
+</div>
+
+<div class="api-fields">
+
+- **`nodes`** [`[Conversation!]!`](/api/objects/#conversation)
+- **`pageInfo`** [`PageInfo!`](/api/objects/#pageinfo)
+
+</div>
+
+## ConversationTagsSetPayload
+
+<div class="api-fields">
+
+- **`tagIds`** `[ID!]`
+
+  The conversation's tags after the change, or null when `userErrors` says why nothing changed.
+- **`userErrors`** [`[UserError!]!`](/api/objects/#usererror)
+
+  Empty when the tags were set.
+
+</div>
+
+## ConversationUpdated
+
+What a conversation update can change, after the change.
+
+<div class="api-fields">
+
+- **`id`** `ID!`
+- **`status`** [`ConversationStatus!`](/api/enums/#conversationstatus)
+- **`priority`** `Int`
+- **`assigneeId`** `ID`
+- **`fieldsSet`** `[String!]!`
+
+  The keys of the fields that were set.
+- **`updatedAt`** [`DateTime!`](/api/enums/#datetime)
+
+</div>
+
+## ConversationUpdatePayload
+
+<div class="api-fields">
+
+- **`conversation`** [`ConversationUpdated`](/api/objects/#conversationupdated)
+
+  The conversation after the change, or null when `userErrors` says why nothing changed.
+- **`userErrors`** [`[UserError!]!`](/api/objects/#usererror)
+
+  Empty when the conversation was changed.
+
+</div>
+
+## Customer
+
+A customer of your organization.
+
+<div class="api-facts">
+
+- **Access:** Read customers
+
+</div>
+
+<div class="api-fields">
+
+- **`id`** `ID!`
+
+  Starts with `cus_`. It is the same in every answer and webhook, and only your organization has it.
+- **`identities`** [`[CustomerIdentity!]!`](/api/objects/#customeridentity)
+
+  How the customer is known on each integration.
+- **`properties`** [`[FieldValue!]!`](/api/objects/#fieldvalue)
+
+  The values of your organization's customer properties.
+- **`createdAt`** [`DateTime!`](/api/enums/#datetime)
+- **`updatedAt`** [`DateTime!`](/api/enums/#datetime)
+- **`redactedAt`** [`DateTime`](/api/enums/#datetime)
+
+  When the customer's data was erased.
+
+</div>
+
+## CustomerIdentity
+
+How a customer is known on one integration.
+
+<div class="api-facts">
+
+- **Access:** Read customers
+
+</div>
+
+<div class="api-fields">
+
+- **`id`** `ID!`
+- **`integrationId`** `ID!`
+- **`channel`** [`Channel!`](/api/enums/#channel)
+- **`externalId`** `String`
+
+  The customer's id on that integration, such as the id your own system sent. Null when there is none.
+- **`createdAt`** [`DateTime!`](/api/enums/#datetime)
+
+</div>
+
+## CustomerPropertiesSetPayload
+
+<div class="api-fields">
+
+- **`keysSet`** `[String!]`
+
+  The keys that were set, or null when `userErrors` says why nothing changed.
+- **`userErrors`** [`[UserError!]!`](/api/objects/#usererror)
+
+  Empty when the properties were set.
+
+</div>
+
+## FieldValue
+
+The value of a conversation field or a customer property, by the key set in Looma.
+
+<div class="api-fields">
+
+- **`key`** `String!`
+- **`value`** `String!`
+
+  A number or a date is written as text, such as `42` or `2027-01-15`.
+
+</div>
+
+## Issue
+
+A problem, question or request that Looma found in one or more conversations. To read its conversations, filter `conversations` by `issueId`.
+
+<div class="api-facts">
+
+- **Access:** Read issues
+
+</div>
+
+<div class="api-fields">
+
+- **`id`** `ID!`
+- **`title`** `String!`
+- **`description`** `String`
+- **`kind`** [`IssueKind!`](/api/enums/#issuekind)
+- **`severity`** [`IssueSeverity!`](/api/enums/#issueseverity)
+- **`status`** [`IssueStatus!`](/api/enums/#issuestatus)
+- **`assigneeId`** `ID`
+
+  The member who owns it.
+- **`assignee`** [`Member`](/api/objects/#member)
+
+  The member who owns it, or null when they left the organization.
+- **`occurrenceCount`** `Int!`
+
+  How many times it was seen.
+- **`firstSeenAt`** [`DateTime!`](/api/enums/#datetime)
+- **`lastSeenAt`** [`DateTime!`](/api/enums/#datetime)
+- **`resolvedAt`** [`DateTime`](/api/enums/#datetime)
+- **`escalatingSince`** [`DateTime`](/api/enums/#datetime)
+
+  Since when it has been growing unusually fast. Null while it is not.
+- **`createdAt`** [`DateTime!`](/api/enums/#datetime)
+- **`updatedAt`** [`DateTime!`](/api/enums/#datetime)
+
+</div>
+
+## IssueConnection
+
+A page of issues.
+
+<div class="api-facts">
+
+- **Access:** Read issues
+
+</div>
+
+<div class="api-fields">
+
+- **`nodes`** [`[Issue!]!`](/api/objects/#issue)
+- **`pageInfo`** [`PageInfo!`](/api/objects/#pageinfo)
+
+</div>
+
+## IssueUpdated
+
+What an issue update can change, after the change.
+
+<div class="api-fields">
+
+- **`id`** `ID!`
+- **`status`** [`IssueStatus!`](/api/enums/#issuestatus)
+- **`assigneeId`** `ID`
+- **`updatedAt`** [`DateTime!`](/api/enums/#datetime)
+
+</div>
+
+## IssueUpdatePayload
+
+<div class="api-fields">
+
+- **`issue`** [`IssueUpdated`](/api/objects/#issueupdated)
+
+  The issue after the change, or null when `userErrors` says why nothing changed.
+- **`userErrors`** [`[UserError!]!`](/api/objects/#usererror)
+
+  Empty when the issue was changed.
+
+</div>
+
+## Member
+
+A person in your organization.
+
+<div class="api-facts">
+
+- **Access:** Read members
+
+</div>
+
+<div class="api-fields">
+
+- **`id`** `ID!`
+- **`name`** `String`
+- **`email`** `String!`
+- **`role`** `String!`
+
+  The name of their role, such as `admin`.
+- **`isOwner`** `Boolean!`
+
+  Whether they own the organization.
+
+</div>
+
+## MemberConnection
+
+A page of members.
+
+<div class="api-facts">
+
+- **Access:** Read members
+
+</div>
+
+<div class="api-fields">
+
+- **`nodes`** [`[Member!]!`](/api/objects/#member)
+- **`pageInfo`** [`PageInfo!`](/api/objects/#pageinfo)
+
+</div>
+
+## Message
+
+A message or a note in a conversation.
+
+<div class="api-facts">
+
+- **Access:** Read conversations
+
+</div>
+
+<div class="api-fields">
+
+- **`id`** `ID!`
+- **`kind`** [`MessageKind!`](/api/enums/#messagekind)
+- **`body`** `String`
+
+  The text. Null when it was erased.
+- **`sender`** [`MessageSender!`](/api/objects/#messagesender)
+
+  Who wrote it.
+- **`deliveryStatus`** [`DeliveryStatus`](/api/enums/#deliverystatus)
+
+  How far a reply has come. Null for any other message.
+- **`attachments`** [`[Attachment!]!`](/api/objects/#attachment)
+
+  The files sent with it.
+- **`createdAt`** [`DateTime!`](/api/enums/#datetime)
+
+</div>
+
+## MessageConnection
+
+A page of messages.
+
+<div class="api-facts">
+
+- **Access:** Read conversations
+
+</div>
+
+<div class="api-fields">
+
+- **`nodes`** [`[Message!]!`](/api/objects/#message)
+- **`pageInfo`** [`PageInfo!`](/api/objects/#pageinfo)
+
+</div>
+
+## MessageCreated
+
+The message that was created. Read its text with `conversation`.
+
+<div class="api-fields">
+
+- **`id`** `ID!`
+- **`conversationId`** `ID!`
+- **`kind`** [`MessageKind!`](/api/enums/#messagekind)
+- **`authorId`** `ID!`
+- **`deliveryStatus`** [`DeliveryStatus`](/api/enums/#deliverystatus)
+
+  How far a reply has come. Null for a note.
+- **`createdAt`** [`DateTime!`](/api/enums/#datetime)
+
+</div>
+
+## MessageCreatePayload
+
+<div class="api-fields">
+
+- **`message`** [`MessageCreated`](/api/objects/#messagecreated)
+
+  The new message, or null when `userErrors` says why there is none.
+- **`userErrors`** [`[UserError!]!`](/api/objects/#usererror)
+
+  Empty when the message was created.
+
+</div>
+
+## MessageSender
+
+Who wrote a message.
+
+<div class="api-facts">
+
+- **Access:** Read conversations
+
+</div>
+
+<div class="api-fields">
+
+- **`type`** [`SenderType!`](/api/enums/#sendertype)
+- **`name`** `String`
+- **`memberId`** `ID`
+
+  The member's id, when a member wrote it.
+- **`customerId`** `ID`
+
+  The customer's id, when the customer wrote it.
+
+</div>
+
+## PageInfo
+
+Where a page of a list ends.
+
+<div class="api-fields">
+
+- **`hasNextPage`** `Boolean!`
+
+  Whether there are more items after this page.
+- **`endCursor`** `String`
+
+  Send it as `after` to get the next page. Null on the last page.
+
+</div>
+
+## Tag
+
+A tag of your organization.
+
+<div class="api-facts">
+
+- **Access:** Read conversations
+
+</div>
+
+<div class="api-fields">
+
+- **`id`** `ID!`
+- **`name`** `String!`
+- **`color`** `String!`
+
+</div>
+
+## TagConnection
+
+A page of tags.
+
+<div class="api-facts">
+
+- **Access:** Read conversations
+
+</div>
+
+<div class="api-fields">
+
+- **`nodes`** [`[Tag!]!`](/api/objects/#tag)
+- **`pageInfo`** [`PageInfo!`](/api/objects/#pageinfo)
+
+</div>
+
+## UserError
+
+A reason a mutation changed nothing.
+
+<div class="api-fields">
+
+- **`field`** `String`
+
+  The input field to correct, or null when the problem is not with one field.
+- **`message`** `String!`
+
+  What to correct.
+
+</div>

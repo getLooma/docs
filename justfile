@@ -20,6 +20,14 @@ serve:
 routes:
     node scripts/routes.mjs
 
+# Write the API reference from api/schemas/ and api/examples.mjs (openspec change looma-api)
+api:
+    node scripts/api-reference.mjs
+
+# Copy the released API schemas from a folder, or fail with --check when they differ from it
+api-schema dir *args:
+    node scripts/api-schema.mjs {{dir}} {{args}}
+
 # The production image, smoke-tested (needs Docker)
 image:
     just build
@@ -54,6 +62,7 @@ check: fmt-check
     actionlint .github/workflows/*.yml
     node scripts/check-workflows.mjs
     node scripts/check-repo.mjs
+    node scripts/api-reference.mjs --check
     pnpm vitest run
     just build
     node scripts/check-site.mjs dist

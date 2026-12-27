@@ -9,6 +9,7 @@ export const sections = [
   { dir: 'self-service', label: 'Self-service' },
   { dir: 'quality', label: 'Quality and reporting' },
   { dir: 'integrations', label: 'Integrations' },
+  { dir: 'api', label: 'Looma API' },
   { dir: 'team', label: 'Team and roles' },
   { dir: 'privacy', label: 'Privacy and data requests' },
   { dir: 'faq', label: 'FAQ' },

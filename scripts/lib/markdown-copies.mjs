@@ -12,6 +12,12 @@ import {
   readEntries,
   sortNewestFirst,
 } from '../../src/lib/changelog.mjs';
+import {
+  API_FEED_PATH,
+  apiChangelogMarkdown,
+  apiVersions,
+  readApiEntries,
+} from '../../src/lib/api-changelog.mjs';
 import { site } from '../../src/sections.mjs';
 
 const COMPONENT = /^<Changelog \/>\s*$/m;
@@ -21,6 +27,16 @@ export function withChangelog(markdown, entries) {
   const feed = `[Atom feed](${new URL(FEED_PATH, site).href})`;
   return markdown.replace(COMPONENT, () => `${feed}\n\n${entries.trim()}\n`);
 }
+
+/** The API changelog's copy, in the same way (openspec change looma-api). */
+export function withApiChangelog(markdown, entries) {
+  const feed = `[Atom feed](${new URL(API_FEED_PATH, site).href})`;
+  return markdown.replace(/^<ApiChangelog \/>\s*$/m, () => `${feed}\n\n${entries.trim()}\n`);
+}
+
+/** Without the API pages' layout elements (openspec change looma-api, design.md D4). */
+export const withoutLayout = (markdown) =>
+  markdown.replace(/^<(?:div class="api-[a-z]+"|\/div)>\n+/gm, '');
 
 /** Insert `> description` after the leading h1 of a Markdown copy, once. */
 export function withDescription(markdown, title, description) {
@@ -46,6 +62,10 @@ export default function markdownCopies(pages) {
           if (page.route === '/changelog/') {
             next = withChangelog(next, changelogMarkdown(sortNewestFirst(readEntries()), site));
           }
+          if (page.route === '/api/changelog/') {
+            next = withApiChangelog(next, apiChangelogMarkdown(readApiEntries(), apiVersions()));
+          }
+          next = withoutLayout(next);
           fs.writeFileSync(file, next);
         }
       },

@@ -322,9 +322,9 @@ export function notFoundErrors(dist, pages) {
 /** Only the current page's sidebar group is open, none on the home page (docs-site spec). */
 export function sidebarErrors(html, route) {
   const open = html.querySelectorAll('#starlight__sidebar details[open]');
-  const want = route === '/' ? 0 : 1;
-  if (open.length === want && open.every((d) => d.querySelector('[aria-current="page"]')))
-    return [];
+  // A group inside the section, such as Queries, is open with it (openspec change looma-api).
+  const want = route === '/' ? open.length === 0 : open.length > 0;
+  if (want && open.every((d) => d.querySelector('[aria-current="page"]'))) return [];
   return [`${route}: ${open.length} sidebar groups open, expected only the current page's`];
 }
 
@@ -516,7 +516,7 @@ export function checkSite({ dist, root = '.', site = defaultSite, env = process.
       if (!text.startsWith(`# ${page.title}\n\n> ${page.description}\n`)) {
         errors.push(`${route}: ${md} must start with the title as h1 and the description`);
       }
-      if (text.startsWith('---') || /^import\s/m.test(text)) {
+      if (text.startsWith('---') || /^import\s/m.test(text.replace(/^```[\s\S]*?^```$/gm, ''))) {
         errors.push(`${route}: ${md} contains frontmatter or import lines`);
       }
     }
@@ -526,8 +526,11 @@ export function checkSite({ dist, root = '.', site = defaultSite, env = process.
 
     if (budget) {
       const bytes = scriptBytes(html, dist);
-      if (bytes > budget.maxScriptBytes) {
-        errors.push(`${route}: ${bytes} bytes of client script, budget ${budget.maxScriptBytes}`);
+      const max = html.querySelector('starlight-tabs')
+        ? budget.maxScriptBytesWithTabs
+        : budget.maxScriptBytes;
+      if (bytes > max) {
+        errors.push(`${route}: ${bytes} bytes of client script, budget ${max}`);
       }
     }
   }
