@@ -5,4 +5,4 @@ category: new
 docs: /integrations/add-the-chat-to-shopify/
 ---
 
-A customer who is signed in to your Shopify store no longer types a name and email into the chat. Their conversations appear under their Shopify customer, and the AI can answer about their orders without a code. Approve **Recognize signed-in shoppers in the chat** on the store's setup page.
+A customer who is signed in to your Shopify store no longer types a name and email into the chat. Their conversations appear under their Shopify customer, and the AI can answer about their orders without a code. If your store is already connected, open **Looma** from the store's apps in Shopify once and approve the update.

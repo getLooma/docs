@@ -37,15 +37,20 @@ Looma can't see your theme, so the step counts as done once Looma's side is read
 
 A customer who is signed in to your Shopify store skips the name and email form in the chat. Their conversations appear in Looma under their Shopify customer, with their orders. You set up no sign-in key and write no code.
 
-- A customer who isn't signed in sees the form, as before.
-- If Looma can't recognize a signed-in customer, they see the form too.
+- A customer who isn't signed in starts the chat as your widget's **Name and email before the chat** setting says.
+- If Looma can't recognize a signed-in customer, they start the same way.
+- When a customer signs out of your store, their chat closes on that device too.
 - If **Order status** is on, the AI [answers questions about their orders](../../ai/ai-answers-in-chat/) without asking them for a code.
 
 ### Approve the permission
 
-Shopify asks the store to approve one permission for this: **Recognize signed-in shoppers in the chat**. If the store hasn't approved it yet, the Shopify setup page lists it with the other permissions waiting for approval. Approve it there.
+A store you connect now approves this when you install the app. A store you connected earlier approves it once:
 
-The store stays connected and the chat keeps working without it. Customers just see the form until you approve.
+1. Click **Integrations** in the sidebar, then choose your store. Under **What Looma may do**, the page says if the store hasn't approved **Recognize signed-in customers in the chat**.
+2. Click **Open the store's apps**.
+3. In Shopify, open **Looma** and approve the update.
+
+Until then the store stays connected and the chat works as before, but it doesn't recognize signed-in customers.
 
 ## Turn the chat off
 
