@@ -5,4 +5,4 @@ category: improved
 docs: /integrations/connect-shopify/
 ---
 
-Shopify setup has a new step, **Give the app access to customer data**. Shopify requires it for apps created since 2026-12-10. The step links to the app in Shopify and says what to select. Click **I requested access** to continue. **Set it up by hand** has the same instructions.
+Shopify setup has a new step, **Give the app access to customer data**. Shopify requires this access for custom apps created since 2026-12-10. The step opens the right page in Shopify, says what to select, and finishes the app's setup once you click **I requested access**.

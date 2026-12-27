@@ -59,6 +59,22 @@ The notice that an AI assistant may answer, the notice about handing a chat to a
 
 To undo every change, click **Reset to Looma's default**. Resetting doesn't change the "Powered by Looma" setting.
 
+## Choose what the chat asks first
+
+By default, the chat asks visitors for a name and an email before the first message, and they can
+leave either empty. Admins can change this while the widget is enabled.
+
+1. Click **Integrations** in the sidebar, then **Chat widget** under **Connections**.
+2. Under **Name and email before the chat**, choose one:
+   - **Optional**: visitors can leave either one empty. This is the default.
+   - **Required**: visitors give both before they can write.
+   - **Don't ask**: the chat opens on the message box.
+
+Looma saves your choice as soon as you pick it. Visitors see the change within about a minute.
+
+Visitors you already know are never asked: customers signed in to your site, and anyone back in the
+same browser within 30 days. Without an email, you can only answer a visitor in the chat.
+
 ## Rotate the key
 
 Rotating replaces the widget's key with a new one, and the snippet with it.

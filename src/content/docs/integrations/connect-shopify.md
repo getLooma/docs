@@ -1,44 +1,74 @@
 ---
 title: Connect your Shopify store
-description: Admins connect a Shopify store in five steps, including giving Looma's app access to customer data, so orders and customers appear in Looma.
+description: Admins connect a Shopify store from the setup page, including the app's distribution, its access to customer data and its IP allowlist.
 sidebar:
-  order: 10
+  order: 7
 ---
 
-Admins connect a store from the Shopify setup page in **Integrations**. Looma creates its app in your Shopify account, and you do the steps only the store owner can do in Shopify. The result is a connected store whose customers and orders show in Looma.
+Admins connect a store from the Shopify setup page. Looma creates its own app in your Shopify account, and you do the steps that Shopify leaves to you. Once the store is connected, your team sees a customer's orders next to their conversation.
 
 ## Before you start
 
 - You need the admin role in Looma.
-- You need access to the Shopify organization and store you want to connect.
+- You need a Shopify account that can develop apps and install them on the store.
+- Shopify may ask for your passkey, so use a device where you can sign in with it.
 
-## Connect the store
+To open the setup page, click **Integrations** in the sidebar, then **Add connector**, and choose **Shopify**. Looma marks each step done as you go. You can leave and come back, and you continue where you stopped.
 
-The setup page shows each step in order and marks it done by itself. If you leave, you resume where you stopped.
+## 1. Let Looma create its app
 
-1. **Let Looma create its app.** Choose what Looma may do besides reading orders and customers: **Change orders** and **Read products**. Both are checked at first. Start the app, then open the link the page shows and enter the code in Shopify.
-2. **Choose the app's distribution.** In Shopify, choose custom distribution for the store, generate the install link and paste it into Looma. If the app has an **Installs** card instead of a Distribution page, say so instead.
-3. **Give the app access to customer data.** See the steps below.
-4. **Restrict the app to Looma's addresses.** Copy Looma's addresses with **Copy the addresses**, add them to the app's IP allowlist in Shopify, then confirm in Looma.
-5. **Install the app on your store.** Open the install link and approve the app. The page shows the store as connected without a reload.
+1. Choose what Looma may do. Looma always reads your orders and customers. **Change orders** and **Read products** are optional, and you can change them later.
+2. Click **Create the app**, then **Sign in to Shopify**.
+3. Check that Shopify shows the same code as Looma, and approve.
+4. If your account has several Shopify organizations, choose the one to create the app in.
 
-## Give the app access to customer data
+Keep the app in Shopify. Deleting it disconnects your stores.
 
-Shopify asks this of every custom app created since 2026-12-10. Without it, Shopify refuses to set up Looma's app, and the page can't move on.
+## 2. Choose the app's distribution
 
-1. Click the link to the app's customer data page in Shopify. Or, in the Dev Dashboard, open the app, then **Settings**, and under **Protected customer data access** click **Manage**.
-2. Select **Customer data** (level 1). Then select all four fields under level 2: **First and last name**, **Email**, **Phone number** and **Address**.
-3. Click **Request access**. Shopify gives the access right away, and may ask for your passkey.
-4. Back in Looma, click **I requested access**. Looma sets the app up again without a new sign-in.
+1. Open the Looma app in your Dev Dashboard with the link in the step, and find **Distribution**.
+2. Choose **Custom distribution**. Shopify doesn't let you change this later.
+3. Enter your store's `myshopify.com` domain. To install on several stores of a Shopify Plus organization, also check **Allow multi-store install for one Plus organization**.
+4. Click **Generate link**, copy the link, paste it in Looma, and click **Save the link**.
 
-The step completes by itself once Shopify accepts the app. If Shopify still refuses, Looma says "Shopify still refuses the access. Check that it is requested for this app, then try again." Check that the access is requested for this app, then click **I requested access** again. An app that already has the access passes this step by itself.
+If you see an **Installs** card and no **Distribution**, the app belongs to your store's own organization and needs no link. Click **I see Installs instead**.
 
-If setting up the app fails for another reason, the step shows Shopify's reason and a link to the app. Click **Try again**.
+## 3. Give the app access to customer data
+
+Shopify requires this for custom apps created since 2026-12-10. Without it, Shopify refuses Looma's settings for the app.
+
+1. Click the link to the app's customer data page in Shopify.
+2. Select **Customer data** (level 1), then all four fields under level 2: **First and last name**, **Email**, **Phone number** and **Address**.
+3. Click **Request access**. Shopify gives it right away.
+4. Back in Looma, click **I requested access**.
+
+Looma checks with Shopify and finishes setting up the app, which can take a few minutes. The step is then done. If Looma says "Shopify still refuses the access", check that you requested it for this app and for all four fields, then click **I requested access** again.
+
+## 4. Restrict the app to Looma's addresses
+
+This step is required. The app's access then works only from Looma.
+
+1. Click **Copy the addresses**.
+2. Open the Looma app in your Dev Dashboard, then **Settings**.
+3. In the **IP allowlist** section, click **Create policy**. If the app already has a policy, open that one.
+4. Click **Add rule**, paste the addresses, then click **Add rule** again.
+5. At the top, change **Not enforced** to **Enforced**.
+6. Click **Save**, then **Create policy**.
+7. Back in Looma, click **I added the addresses**.
+
+## 5. Install it on your store
+
+1. Click **Install on your store**.
+2. Choose the store and approve the install.
+
+Looma shows "Your store is connected." If Looma doesn't open after the install, open **Looma** from **Apps** in your Shopify admin to finish.
+
+An install link works for one store, or for the stores of one Plus organization. For any other store, click **Create another app**.
 
 ## Set it up by hand
 
-Click **Set it up by hand** on the setup page to create the app yourself in Shopify. The same customer data access applies: request it in the app's **Settings**, under **Protected customer data access**, with the same selections as above.
+To make the app yourself, click **Set it up by hand** on the setup page and follow its steps. The app needs the same access to customer data: in the Dev Dashboard, open the app, then **Settings**, and under **Protected customer data access** click **Manage**.
 
 ## What happens next
 
-Once the store is connected, the page lists it. It also offers the install link for another store and **Create another app**.
+You can now [add Looma's chat to your store](../add-the-chat-to-shopify/).
