@@ -2,7 +2,7 @@
 title: Add Looma's chat to your Shopify store
 description: Admins set up the chat for a connected Shopify store, then switch on Looma chat under App embeds in the theme editor. No code to paste.
 sidebar:
-  order: 7
+  order: 8
 ---
 
 Admins add Looma's chat to a connected Shopify store from the Shopify setup page: click **Set up the chat**, open the theme editor, and save. You paste no code. Nothing shows on the store until you save in the theme editor.
@@ -10,7 +10,7 @@ Admins add Looma's chat to a connected Shopify store from the Shopify setup page
 ## Before you start
 
 - You need the admin role. Other members see "An admin can set up the chat."
-- Your Shopify store is connected to Looma through the Looma app. If the step says "Install the app on your store first.", finish the earlier steps on the page.
+- Your Shopify store is [connected to Looma](../connect-shopify/) through the Looma app. If the step says "Install the app on your store first.", finish the earlier steps on the page.
 - Your theme supports **App embeds**. If it doesn't, use the [snippet](../add-the-chat-widget/) instead.
 
 ## Set up the chat
