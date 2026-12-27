@@ -16,8 +16,8 @@ chat window titled "Chat with us".
 
 1. Before the first message, the visitor enters a **Name** and an **Email** and clicks **Start
    chatting**. Admins choose whether both are optional, required or not asked at all; see
-   [Choose what the chat asks first](../manage-the-chat-widget/#choose-what-the-chat-asks-first). The form tells them that this website's team handles the
-   conversation through Looma, and that their email is used only to reach them about it.
+   [Choose what the chat asks first](../manage-the-chat-widget/#choose-what-the-chat-asks-first).
+   The form tells them that this website's team handles the conversation through Looma, and that their email is used only to reach them about it.
 2. They write a message and click **Send**, or press <kbd>Enter</kbd>. A message can be up to 4,000
    characters. They can also [attach files](../files-in-chat/).
 3. Your replies appear in the same window, under the first name of the member who wrote them.
@@ -37,9 +37,8 @@ Each chat is a conversation in your inbox. To see only chats, filter the inbox b
 choose **Chat widget**.
 
 The visitor becomes a customer named with the name they typed. A visitor who gave no name shows as
-"Unknown visitor". Looma doesn't verify the email
-address a visitor types, so it never links a chat to an existing customer who has that address,
-even when it's the same person. Each visitor is a customer of their own.
+"Unknown visitor". Looma doesn't verify the email address a visitor types, so it never links a chat
+to an existing customer who has that address, even when it's the same person. Each visitor is a customer of their own.
 
 If the visitor typed an email, the conversation's **Details** show it under **Email the visitor
 gave**, marked "Not verified".
