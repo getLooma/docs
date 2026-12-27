@@ -1,0 +1,229 @@
+---
+title: "conversationTagsSet"
+description: "Replace the tags of a conversation with the ones you send. An empty list removes every tag."
+sidebar:
+  order: 201
+tableOfContents: false
+---
+
+import { TabItem, Tabs } from '@astrojs/starlight/components';
+
+<div class="api-columns">
+
+<div class="api-text">
+
+Replaces a conversation's tags.
+
+<div class="api-facts">
+
+- **Access:** Read and write conversations
+- **Cost:** 10 points
+
+</div>
+
+## Input
+
+<div class="api-fields">
+
+- **`conversationId`** `ID!` _Required_
+- **`tagIds`** `[ID!]!` _Required_
+
+  Every tag the conversation has afterwards, at most 10. An empty list removes them all.
+
+</div>
+
+## Returns
+
+<div class="api-fields">
+
+- **`tagIds`** `[ID!]`
+
+  The conversation's tags after the change, or null when `userErrors` says why nothing changed.
+- **`userErrors`** [`[UserError!]!`](/api/objects/#usererror)
+
+  Empty when the tags were set.
+
+</div>
+
+</div>
+
+<div class="api-example">
+
+## Example
+
+<Tabs syncKey="api-language">
+
+<TabItem label="GraphQL">
+
+```graphql
+mutation SetTags($input: ConversationTagsSetInput!) {
+  conversationTagsSet(input: $input) {
+    tagIds
+    userErrors {
+      field
+      message
+    }
+  }
+}
+```
+
+```json title="Variables"
+{
+  "input": {
+    "conversationId": "0197a1c2-5d1e-7b3a-9c40-2f6b8e1d7a05",
+    "tagIds": [
+      "01979c35-7bb1-7f48-8a19-6e02d4c9f583"
+    ]
+  }
+}
+```
+
+</TabItem>
+
+<TabItem label="curl">
+
+```sh
+curl https://api.getlooma.io/graphql \
+  -H "Authorization: Bearer $LOOMA_TOKEN" \
+  -H "Content-Type: application/json" \
+  --data @- <<'JSON'
+{
+  "query": "mutation SetTags($input: ConversationTagsSetInput!) { conversationTagsSet(input: $input) { tagIds userErrors { field message } } }",
+  "variables": {
+    "input": {
+      "conversationId": "0197a1c2-5d1e-7b3a-9c40-2f6b8e1d7a05",
+      "tagIds": [
+        "01979c35-7bb1-7f48-8a19-6e02d4c9f583"
+      ]
+    }
+  }
+}
+JSON
+```
+
+</TabItem>
+
+<TabItem label="JavaScript">
+
+```js
+const response = await fetch('https://api.getlooma.io/graphql', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.LOOMA_TOKEN}`,
+    'Content-Type': 'application/json',
+  },
+  body: JSON.stringify({
+    query: `mutation SetTags($input: ConversationTagsSetInput!) {
+      conversationTagsSet(input: $input) {
+        tagIds
+        userErrors {
+          field
+          message
+        }
+      }
+    }`,
+    variables: {
+      "input": {
+        "conversationId": "0197a1c2-5d1e-7b3a-9c40-2f6b8e1d7a05",
+        "tagIds": [
+          "01979c35-7bb1-7f48-8a19-6e02d4c9f583"
+        ]
+      }
+    },
+  }),
+});
+const { data, errors } = await response.json();
+```
+
+</TabItem>
+
+<TabItem label="Python">
+
+```python
+import os
+import requests
+
+query = """
+mutation SetTags($input: ConversationTagsSetInput!) {
+  conversationTagsSet(input: $input) {
+    tagIds
+    userErrors {
+      field
+      message
+    }
+  }
+}
+"""
+variables = {
+  "input": {
+    "conversationId": "0197a1c2-5d1e-7b3a-9c40-2f6b8e1d7a05",
+    "tagIds": [
+      "01979c35-7bb1-7f48-8a19-6e02d4c9f583"
+    ]
+  }
+}
+
+response = requests.post(
+    "https://api.getlooma.io/graphql",
+    headers={
+        "Authorization": f"Bearer {os.environ['LOOMA_TOKEN']}",
+    },
+    json={"query": query, "variables": variables},
+    timeout=30,
+)
+answer = response.json()
+```
+
+</TabItem>
+
+<TabItem label="Go">
+
+```go
+body := strings.NewReader(`{
+  "query": "mutation SetTags($input: ConversationTagsSetInput!) { conversationTagsSet(input: $input) { tagIds userErrors { field message } } }",
+  "variables": {
+    "input": {
+      "conversationId": "0197a1c2-5d1e-7b3a-9c40-2f6b8e1d7a05",
+      "tagIds": [
+        "01979c35-7bb1-7f48-8a19-6e02d4c9f583"
+      ]
+    }
+  }
+}`)
+req, err := http.NewRequest("POST", "https://api.getlooma.io/graphql", body)
+if err != nil {
+	return err
+}
+req.Header.Set("Authorization", "Bearer "+os.Getenv("LOOMA_TOKEN"))
+req.Header.Set("Content-Type", "application/json")
+
+res, err := http.DefaultClient.Do(req)
+if err != nil {
+	return err
+}
+defer res.Body.Close()
+answer, err := io.ReadAll(res.Body)
+```
+
+</TabItem>
+
+</Tabs>
+
+The answer. This request costs 10 points.
+
+```json
+{
+  "data": {
+    "conversationTagsSet": {
+      "tagIds": [
+        "01979c35-7bb1-7f48-8a19-6e02d4c9f583"
+      ],
+      "userErrors": []
+    }
+  }
+}
+```
+
+</div>
+
+</div>

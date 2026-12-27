@@ -1,0 +1,247 @@
+---
+title: "messageCreate"
+description: "Send a reply to the customer of a conversation, or add a note that only your team can see."
+sidebar:
+  order: 206
+tableOfContents: false
+---
+
+import { TabItem, Tabs } from '@astrojs/starlight/components';
+
+<div class="api-columns">
+
+<div class="api-text">
+
+Sends a reply to the customer, or adds a note that only your team sees. Needs an `Idempotency-Key` header.
+
+<div class="api-facts">
+
+- **Access:** Read and write conversations
+- **Cost:** 10 points
+
+</div>
+
+A reply goes out on the channel of the conversation, as if the member had written it in Looma. Send the same `Idempotency-Key` again if you get no answer: the customer never gets the reply twice.
+
+## Input
+
+<div class="api-fields">
+
+- **`conversationId`** `ID!` _Required_
+- **`kind`** [`MessageKind!`](/api/enums/#messagekind) _Required_
+- **`body`** `String!` _Required_
+- **`authorId`** `ID!` _Required_
+
+  The member who writes it. The customer sees their name on a reply.
+
+</div>
+
+## Returns
+
+<div class="api-fields">
+
+- **`message`** [`MessageCreated`](/api/objects/#messagecreated)
+
+  The new message, or null when `userErrors` says why there is none.
+- **`userErrors`** [`[UserError!]!`](/api/objects/#usererror)
+
+  Empty when the message was created.
+
+</div>
+
+</div>
+
+<div class="api-example">
+
+## Example
+
+<Tabs syncKey="api-language">
+
+<TabItem label="GraphQL">
+
+```graphql
+mutation Reply($input: MessageCreateInput!) {
+  messageCreate(input: $input) {
+    message {
+      id
+      deliveryStatus
+    }
+    userErrors {
+      field
+      message
+    }
+  }
+}
+```
+
+```json title="Variables"
+{
+  "input": {
+    "conversationId": "0197a1c2-5d1e-7b3a-9c40-2f6b8e1d7a05",
+    "kind": "REPLY",
+    "body": "Sorry about that. A new mug is on its way.",
+    "authorId": "01979c30-8e44-7a25-b1f8-90d3a7c65e42"
+  }
+}
+```
+
+</TabItem>
+
+<TabItem label="curl">
+
+```sh
+curl https://api.getlooma.io/graphql \
+  -H "Authorization: Bearer $LOOMA_TOKEN" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: order-1001-replacement" \
+  --data @- <<'JSON'
+{
+  "query": "mutation Reply($input: MessageCreateInput!) { messageCreate(input: $input) { message { id deliveryStatus } userErrors { field message } } }",
+  "variables": {
+    "input": {
+      "conversationId": "0197a1c2-5d1e-7b3a-9c40-2f6b8e1d7a05",
+      "kind": "REPLY",
+      "body": "Sorry about that. A new mug is on its way.",
+      "authorId": "01979c30-8e44-7a25-b1f8-90d3a7c65e42"
+    }
+  }
+}
+JSON
+```
+
+</TabItem>
+
+<TabItem label="JavaScript">
+
+```js
+const response = await fetch('https://api.getlooma.io/graphql', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.LOOMA_TOKEN}`,
+    'Content-Type': 'application/json',
+    'Idempotency-Key': 'order-1001-replacement',
+  },
+  body: JSON.stringify({
+    query: `mutation Reply($input: MessageCreateInput!) {
+      messageCreate(input: $input) {
+        message {
+          id
+          deliveryStatus
+        }
+        userErrors {
+          field
+          message
+        }
+      }
+    }`,
+    variables: {
+      "input": {
+        "conversationId": "0197a1c2-5d1e-7b3a-9c40-2f6b8e1d7a05",
+        "kind": "REPLY",
+        "body": "Sorry about that. A new mug is on its way.",
+        "authorId": "01979c30-8e44-7a25-b1f8-90d3a7c65e42"
+      }
+    },
+  }),
+});
+const { data, errors } = await response.json();
+```
+
+</TabItem>
+
+<TabItem label="Python">
+
+```python
+import os
+import requests
+
+query = """
+mutation Reply($input: MessageCreateInput!) {
+  messageCreate(input: $input) {
+    message {
+      id
+      deliveryStatus
+    }
+    userErrors {
+      field
+      message
+    }
+  }
+}
+"""
+variables = {
+  "input": {
+    "conversationId": "0197a1c2-5d1e-7b3a-9c40-2f6b8e1d7a05",
+    "kind": "REPLY",
+    "body": "Sorry about that. A new mug is on its way.",
+    "authorId": "01979c30-8e44-7a25-b1f8-90d3a7c65e42"
+  }
+}
+
+response = requests.post(
+    "https://api.getlooma.io/graphql",
+    headers={
+        "Authorization": f"Bearer {os.environ['LOOMA_TOKEN']}",
+        "Idempotency-Key": "order-1001-replacement",
+    },
+    json={"query": query, "variables": variables},
+    timeout=30,
+)
+answer = response.json()
+```
+
+</TabItem>
+
+<TabItem label="Go">
+
+```go
+body := strings.NewReader(`{
+  "query": "mutation Reply($input: MessageCreateInput!) { messageCreate(input: $input) { message { id deliveryStatus } userErrors { field message } } }",
+  "variables": {
+    "input": {
+      "conversationId": "0197a1c2-5d1e-7b3a-9c40-2f6b8e1d7a05",
+      "kind": "REPLY",
+      "body": "Sorry about that. A new mug is on its way.",
+      "authorId": "01979c30-8e44-7a25-b1f8-90d3a7c65e42"
+    }
+  }
+}`)
+req, err := http.NewRequest("POST", "https://api.getlooma.io/graphql", body)
+if err != nil {
+	return err
+}
+req.Header.Set("Authorization", "Bearer "+os.Getenv("LOOMA_TOKEN"))
+req.Header.Set("Content-Type", "application/json")
+req.Header.Set("Idempotency-Key", "order-1001-replacement")
+
+res, err := http.DefaultClient.Do(req)
+if err != nil {
+	return err
+}
+defer res.Body.Close()
+answer, err := io.ReadAll(res.Body)
+```
+
+</TabItem>
+
+</Tabs>
+
+The answer. This request costs 10 points.
+
+```json
+{
+  "data": {
+    "messageCreate": {
+      "message": {
+        "id": "0197a1c2-6f20-7c11-8d52-41a9c3e7b210",
+        "deliveryStatus": "QUEUED"
+      },
+      "userErrors": []
+    }
+  }
+}
+```
+
+</div>
+
+</div>

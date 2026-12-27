@@ -33,6 +33,8 @@ rely on it.
   `src/content.config.ts`. Optional `faq` frontmatter feeds `FAQPage` JSON-LD.
 - `STYLE_GUIDE.md` is binding for all user-facing text: answer first, the product vocabulary,
   invented sample data only.
+- The Looma API section (OpenSpec change `looma-api`): `just api` writes its reference pages from
+  `api/schemas/` and `api/examples.mjs`; never edit them. Its changelog is `src/content/api-changelog/`.
 - The home page has a card for every section: a new section needs one (`just check` says so). The
   page buttons, the sidebar script and the 404 page are ours (`src/components/`,
   `src/pages/404.astro`, OpenSpec change `ux-docs-pass`), not a plugin's.

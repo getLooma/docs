@@ -65,11 +65,19 @@ export const escapeXml = (s) =>
 /**
  * Atom 1.0 for the newest FEED_LIMIT entries. Each entry: { id, date, title, category, html }.
  * @param {string} site the site origin, e.g. https://docs.getlooma.io
+ * @param {object} [about] the page, feed path, title, subtitle and categories of another changelog
  */
-export function atomFeed(entries, site) {
+export function atomFeed(entries, site, about = {}) {
+  const {
+    page: path = '/changelog/',
+    feed = FEED_PATH,
+    title = 'Looma changelog',
+    subtitle = 'What is new, improved and fixed in Looma.',
+    categories = CATEGORIES,
+  } = about;
   const sorted = sortNewestFirst(entries).slice(0, FEED_LIMIT);
   const host = new URL(site).host;
-  const page = new URL('/changelog/', site).href;
+  const page = new URL(path, site).href;
   const updated = sorted.length ? `${isoDate(sorted[0].date)}T00:00:00Z` : '2026-11-03T00:00:00Z';
   const items = sorted.map((e) => {
     const date = isoDate(e.date);
@@ -80,7 +88,7 @@ export function atomFeed(entries, site) {
       `    <title>${escapeXml(e.title)}</title>`,
       `    <link rel="alternate" type="text/html" href="${escapeXml(`${page}#${slug}`)}"/>`,
       `    <updated>${date}T00:00:00Z</updated>`,
-      `    <category term="${escapeXml(e.category)}" label="${escapeXml(CATEGORIES[e.category] ?? e.category)}"/>`,
+      `    <category term="${escapeXml(e.category)}" label="${escapeXml(categories[e.category] ?? e.category)}"/>`,
       `    <content type="html">${escapeXml(e.html ?? '')}</content>`,
       '  </entry>',
     ].join('\n');
@@ -89,10 +97,10 @@ export function atomFeed(entries, site) {
     '<?xml version="1.0" encoding="utf-8"?>',
     '<feed xmlns="http://www.w3.org/2005/Atom">',
     `  <id>${escapeXml(page)}</id>`,
-    '  <title>Looma changelog</title>',
-    '  <subtitle>What is new, improved and fixed in Looma.</subtitle>',
+    `  <title>${escapeXml(title)}</title>`,
+    `  <subtitle>${escapeXml(subtitle)}</subtitle>`,
     `  <link rel="alternate" type="text/html" href="${escapeXml(page)}"/>`,
-    `  <link rel="self" type="application/atom+xml" href="${escapeXml(new URL(FEED_PATH, site).href)}"/>`,
+    `  <link rel="self" type="application/atom+xml" href="${escapeXml(new URL(feed, site).href)}"/>`,
     `  <updated>${updated}</updated>`,
     '  <author><name>Looma</name></author>',
     ...items,

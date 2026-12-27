@@ -1,0 +1,184 @@
+---
+// The API changelog, one block per version (openspec change looma-api, design.md D5). The filters are
+// radio buttons that CSS reads, so there is no client JavaScript; they appear once there is something
+// to filter.
+import AnchorHeading from '@astrojs/starlight/components/AnchorHeading.astro';
+import { getCollection, render } from 'astro:content';
+import versions from '../../api/versions.json';
+import { API_FEED_PATH, TYPES, apiSlug, byVersion, monthOf } from '../lib/api-changelog.mjs';
+
+const entries = await Promise.all(
+  (await getCollection('apiChangelog')).map(async (e) => ({
+    id: e.id,
+    ...e.data,
+    Content: (await render(e)).Content,
+  }))
+);
+const groups = byVersion(entries, versions);
+const filters = [
+  { id: 'all', label: 'All changes' },
+  ...(entries.some((e) => e.type === 'breaking')
+    ? [{ id: 'breaking', label: 'Breaking only' }]
+    : []),
+  ...groups.map((g) => ({ id: g.version, label: g.version })),
+];
+const root = '.api-changelog';
+const css = [
+  `${root}:has(#show-breaking:checked) :is(article:not(.breaking), section:not(:has(.breaking))){display:none}`,
+  ...groups.map(
+    (g) =>
+      `${root}:has([id="show-${g.version}"]:checked) section:not([data-version="${g.version}"]){display:none}`
+  ),
+].join('');
+// `code` in the one-line "what to do" text.
+const parts = (text: string) => text.split(/`([^`]+)`/).map((t, i) => ({ t, code: i % 2 === 1 }));
+---
+
+<div class="api-changelog">
+  {groups.length > 1 && <style is:inline set:html={css} />}
+  <div class="bar">
+    {groups.length > 1 && (
+      <fieldset data-pagefind-ignore>
+        <legend class="sr-only">Show</legend>
+        {filters.map((f, i) => (
+          <label>
+            <input type="radio" name="show" id={`show-${f.id}`} checked={i === 0} />
+            {f.label}
+          </label>
+        ))}
+      </fieldset>
+    )}
+    <a class="feed" href={API_FEED_PATH}>
+      Follow by feed
+    </a>
+  </div>
+  {groups.map((g) => (
+    <section data-version={g.version}>
+      <div class="version">
+        <AnchorHeading level="2" id={`v${g.version}`}>
+          {g.version}
+        </AnchorHeading>
+        {g.latest && <span class="api-chip latest">Latest</span>}
+        <p>Works until at least {monthOf(g.supportedUntil)}</p>
+      </div>
+      <div class="changes">
+        {g.entries.map((e) => (
+          <article class={e.type}>
+            <span class={`api-chip ${e.type}`}>{TYPES[e.type]}</span>
+            <AnchorHeading level="3" id={apiSlug(e.id)}>
+              {e.title}
+            </AnchorHeading>
+            <e.Content />
+            {e.action && (
+              <p class="action">
+                <strong>What to do:</strong>{' '}
+                {parts(e.action).map(({ t, code }) => (code ? <code>{t}</code> : t))}
+              </p>
+            )}
+          </article>
+        ))}
+      </div>
+    </section>
+  ))}
+</div>
+
+<style>
+  .bar,
+  fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .bar {
+    justify-content: space-between;
+  }
+  fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  label,
+  .feed {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    margin: 0;
+    padding: 0 1rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 999px;
+    color: var(--sl-color-white);
+    font-size: var(--sl-text-sm);
+    text-decoration: none;
+    cursor: pointer;
+  }
+  label:hover,
+  .feed:hover {
+    background: var(--sl-color-gray-6);
+  }
+  label:has(:checked) {
+    border-color: var(--sl-color-white);
+    background: var(--sl-color-white);
+    color: var(--sl-color-black);
+  }
+  label:has(:focus-visible) {
+    outline: 2px solid var(--sl-color-text-accent);
+    outline-offset: 2px;
+  }
+  input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  section {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--sl-color-hairline-light);
+  }
+  .version p {
+    margin-top: 0.5rem;
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-sm);
+  }
+  section :global(.sl-heading-wrapper.level-h2) {
+    font-size: var(--sl-text-2xl);
+    white-space: nowrap;
+  }
+  section :global(.sl-heading-wrapper.level-h3) {
+    margin-top: 0.75rem;
+    font-size: var(--sl-text-lg);
+  }
+  section :global(.sl-heading-wrapper > :is(h2, h3)) {
+    font-size: inherit;
+  }
+  .version > :global(:first-child) {
+    margin-top: 0;
+  }
+  .version .api-chip {
+    margin-top: 0.5rem;
+  }
+  .changes {
+    margin-top: 1.5rem;
+  }
+  article + article {
+    margin-top: 2.5rem;
+  }
+  .action {
+    padding: 0.75rem 1rem;
+    border-inline-start: 3px solid var(--api-warn-text);
+    border-radius: 0.25rem;
+    background: var(--api-warn-bg);
+    color: var(--sl-color-white);
+  }
+  @media (min-width: 50rem) {
+    section {
+      display: grid;
+      grid-template-columns: 11rem minmax(0, 1fr);
+      gap: 2rem;
+    }
+    .changes {
+      margin-top: 0;
+    }
+  }
+</style>

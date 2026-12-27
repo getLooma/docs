@@ -1,0 +1,72 @@
+---
+title: Looma API
+description: Read, update and send your conversations, issues and customers from your own systems with one GraphQL address and a token you create in Looma.
+sidebar:
+  label: Overview
+  order: 1
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+With the Looma API, your own systems read conversations, issues, customers and members, reply to
+customers, update what they find, and send customers and conversations of their own. It is a [GraphQL](https://graphql.org/learn/) API: you ask for
+the fields you need and get exactly those, in one request.
+
+Every request goes to one address, which never changes:
+
+```text
+https://api.getlooma.io/graphql
+```
+
+An admin adds a **Custom integration** in Looma. On its page you create the tokens your code signs in
+with, choose the [version](/api/versions/) of the API it uses, and add
+[webhooks](/api/webhooks/) that tell your code when something happens.
+
+<CardGrid>
+
+<LinkCard
+  title="Make your first request"
+  href="/api/first-request/"
+  description="Create a token and read your latest conversations."
+/>
+
+<LinkCard
+  title="Send data"
+  href="/api/send-data/"
+  description="Bring customers and conversations from your own systems."
+/>
+
+<LinkCard
+  title="Tokens and access"
+  href="/api/tokens-and-access/"
+  description="Give each system only the access it needs."
+/>
+
+<LinkCard
+  title="Webhooks"
+  href="/api/webhooks/"
+  description="Hear about new conversations, messages and issues when they happen."
+/>
+
+<LinkCard
+  title="API changelog"
+  href="/api/changelog/"
+  description="What each version changed, and what to do about it."
+/>
+
+</CardGrid>
+
+## What you can do
+
+| To                                           | Use                                                                |
+| -------------------------------------------- | ------------------------------------------------------------------ |
+| Copy conversations into another system       | [`conversations`](/api/queries/conversations/)                     |
+| Send conversations from another system       | [`conversationsUpsert`](/api/mutations/conversations-upsert/)      |
+| Show a conversation with its messages        | [`conversation`](/api/queries/conversation/)                       |
+| Follow what customers write about most       | [`issues`](/api/queries/issues/)                                   |
+| Reply to a customer, or leave a note         | [`messageCreate`](/api/mutations/message-create/)                  |
+| Assign, prioritize or resolve a conversation | [`conversationUpdate`](/api/mutations/conversation-update/)        |
+| Store what you know about a customer         | [`customerPropertiesSet`](/api/mutations/customer-properties-set/) |
+
+The API is for code that runs on your server. A token gives access to your organization's data, so
+never use one in a web page or an app that people install.

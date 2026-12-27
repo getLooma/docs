@@ -5,6 +5,7 @@ import Default from '@astrojs/starlight/components/Head.astro';
 import { markdownOf } from '../lib/routes.mjs';
 import { sections } from '../sections.mjs';
 import { FEED_PATH } from '../lib/changelog.mjs';
+import { API_CHANGELOG, API_FEED_PATH } from '../lib/api-changelog.mjs';
 import { supportChatConfig } from '../lib/support-chat.mjs';
 
 // The optional support chat (openspec change support-chat-embed): no tag unless configured.
@@ -85,6 +86,14 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 {!isNotFound && <link rel="alternate" type="text/markdown" href={markdownPath} />}
 <link rel="alternate" type="application/atom+xml" title="Looma changelog" href={FEED_PATH} />
+{pagePath === API_CHANGELOG && (
+  <link
+    rel="alternate"
+    type="application/atom+xml"
+    title="Looma API changelog"
+    href={API_FEED_PATH}
+  />
+)}
 <meta property="og:image" content={ogImage.href} />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />

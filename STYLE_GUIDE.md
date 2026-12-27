@@ -9,6 +9,9 @@ Support agents and the admins who set Looma up for their team. They are good at 
 busy, but they are not developers. They open a page to get something done. Write for that
 moment.
 
+The **Looma API** section is the exception: its readers are developers. It can use the words of GraphQL and
+HTTP, and still follows everything else here.
+
 ## Answer first
 
 The first paragraph answers the question the title asks, in one or two sentences. The details,
@@ -148,6 +151,15 @@ You can rate a suggested reply before you use it or discard it.
   page's first paragraph: what users can do now. Use the words in the table above.
 - **The slug** becomes the entry's link (`/changelog/#<slug>`). Never reuse one, and never edit a
   published entry except to fix a mistake.
+
+## Looma API
+
+- **Never edit** the pages of queries, mutations, objects, inputs and enums: `just api` writes them from
+  `api/schemas/` and `api/examples.mjs`. Correct a description in the schema itself.
+- **A new version** needs its schema (`just api-schema <dir>`), a line in `api/versions.json` and entries in
+  `src/content/api-changelog/`, named `<version>-<slug>.md`. An entry has a `type` (`breaking`, `deprecated`,
+  `changed`, `new` or `fixed`), and lists the schema elements it changes under `schema`. A breaking or
+  deprecated change also says what to do, in `action`.
 
 ## Images
 

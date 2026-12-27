@@ -14,3 +14,7 @@ paths = [
   '''(^|/)\.git/''',
   '''pnpm-lock\.yaml$''',
 ]
+
+[[allowlists]]
+description = "The invented Idempotency-Key in the API section's examples; it is not a secret"
+regexes = ['''order-1001-replacement''']

@@ -36,4 +36,19 @@ export const collections = {
       })
       .strict(),
   }),
+  // API changelog entries (openspec change looma-api). Versions, action and the coverage of schema
+  // differences are checked by scripts/check-repo.mjs.
+  apiChangelog: defineCollection({
+    loader: glob({ pattern: '*.md', base: './src/content/api-changelog' }),
+    schema: z
+      .object({
+        version: z.string().regex(/^\d{4}-\d{2}$/),
+        date: z.coerce.date(),
+        type: z.enum(['breaking', 'deprecated', 'changed', 'new', 'fixed']),
+        title: z.string().min(1).max(70),
+        action: z.string().min(1).max(300).optional(),
+        schema: z.array(z.string()).optional(),
+      })
+      .strict(),
+  }),
 };

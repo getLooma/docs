@@ -1,0 +1,154 @@
+/*
+ * The API section (openspec change looma-api, design.md D4): a reference page has its text and its
+ * example side by side where there is room, one above the other where there is not. Colour pairs are
+ * held to WCAG AA by scripts/test/brand.test.mjs.
+ */
+:root {
+  --api-danger-bg: #4a1f24;
+  --api-danger-text: #ffb4ab;
+  --api-good-bg: #173a2b;
+  --api-good-text: #8fdcb4;
+  --api-warn-bg: #43331a;
+  --api-warn-text: #f0c879;
+}
+:root[data-theme='light'] {
+  --api-danger-bg: #fbe0dc;
+  --api-danger-text: #9b1c1c;
+  --api-good-bg: #dcefe3;
+  --api-good-text: #14603b;
+  --api-warn-bg: #faebc8;
+  --api-warn-text: #7a4b00;
+}
+
+/* A reference page has no table of contents: its example takes that room. */
+:root:has(.api-columns) {
+  --sl-content-width: 76rem;
+}
+.api-text > :first-child {
+  margin-top: 0;
+}
+.api-text,
+.api-example {
+  min-width: 0;
+}
+.api-example {
+  margin-top: 2rem;
+}
+@media (min-width: 72rem) {
+  .api-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 3rem;
+    align-items: start;
+  }
+  .api-example {
+    position: sticky;
+    top: calc(var(--sl-nav-height) + 1.5rem);
+    max-height: calc(100vh - var(--sl-nav-height) - 3rem);
+    margin-top: 0;
+    overflow-y: auto;
+    /* Room for the focus ring of what is inside. */
+    padding: 4px;
+  }
+  .api-example > .sl-heading-wrapper:first-child {
+    margin-top: 0;
+  }
+}
+
+/* Headings and list spacing sized for looking things up. */
+.api-columns .sl-heading-wrapper.level-h2 {
+  font-size: var(--sl-text-xl);
+}
+.api-columns .sl-heading-wrapper.level-h2 > h2 {
+  font-size: inherit;
+}
+.api-text > .sl-heading-wrapper.level-h2 {
+  margin-top: 2rem;
+}
+.sl-markdown-content .api-fields li > :last-child {
+  margin-bottom: 0;
+}
+.api-fields li > p:first-child > strong {
+  margin-inline-end: 0.5rem;
+}
+
+/* The version a page describes, under its title. */
+.api-version {
+  margin: 0.5rem 0 0;
+  font-size: var(--sl-text-sm);
+}
+.api-version a {
+  color: var(--sl-color-text-accent);
+}
+
+/* What an operation needs and costs, as chips. */
+.api-facts ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+.sl-markdown-content .api-facts li,
+.sl-markdown-content .api-facts li + li {
+  margin: 0;
+}
+.api-chip,
+.api-facts li {
+  display: inline-block;
+  padding: 0.125rem 0.75rem;
+  border-radius: 999px;
+  background: var(--sl-color-accent-low);
+  color: var(--sl-color-white);
+  font-size: var(--sl-text-sm);
+}
+.api-chip {
+  font-weight: 600;
+}
+.api-chip.breaking {
+  background: var(--api-danger-bg);
+  color: var(--api-danger-text);
+}
+.api-chip.deprecated {
+  background: var(--api-warn-bg);
+  color: var(--api-warn-text);
+}
+.api-chip.new {
+  background: var(--api-good-bg);
+  color: var(--api-good-text);
+}
+
+/* Fields and arguments: one per line, name and type first. */
+.sl-markdown-content .api-fields ul {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--sl-color-hairline-light);
+  list-style: none;
+}
+.sl-markdown-content .api-fields li,
+.sl-markdown-content .api-fields li + li {
+  margin: 0;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--sl-color-hairline-light);
+  overflow-wrap: anywhere;
+}
+.sl-markdown-content .api-fields li > p + p {
+  margin-top: 0.25rem;
+  color: var(--sl-color-gray-3);
+}
+.api-fields li > p:first-child code,
+.api-fields li > code,
+.api-fields li > a code,
+.api-fields li > strong code {
+  padding: 0;
+  background: none;
+}
+.api-fields em {
+  padding: 0.0625rem 0.5rem;
+  border-radius: 999px;
+  background: var(--api-danger-bg);
+  color: var(--api-danger-text);
+  font-size: var(--sl-text-xs);
+  font-style: normal;
+  font-weight: 600;
+}

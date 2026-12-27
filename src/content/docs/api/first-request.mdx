@@ -1,0 +1,134 @@
+---
+title: Make your first request
+description: Create an access token on your custom integration's page, then read your latest conversations with one request to the Looma API.
+sidebar:
+  order: 2
+---
+
+import { TabItem, Tabs } from '@astrojs/starlight/components';
+
+Create an access token on a custom integration's page, then send a query to
+`https://api.getlooma.io/graphql`. It takes a few minutes.
+
+## Before you start
+
+- You need the admin role to add an integration and create its tokens.
+- You need a place to run code or a terminal with `curl`.
+
+## Create a token
+
+1. Click **Integrations** in the sidebar. Open your custom integration, or click **Add connector** and
+   then **Custom integration** to add one.
+2. Under **Access tokens**, click **Create token**.
+3. Type a name that says where the token is used, such as "Order system".
+4. Choose the access it needs. For this guide, set conversations to **Read**.
+5. Create the token and copy it. Looma shows it only once.
+
+Keep the token with your server's other secrets. The examples read it from an environment variable:
+
+```sh
+export LOOMA_TOKEN="looma_sk_..."
+```
+
+## Send a query
+
+This asks for five conversations and only their id, subject and status:
+
+<Tabs syncKey="api-language">
+
+<TabItem label="curl">
+
+```sh
+curl https://api.getlooma.io/graphql \
+  -H "Authorization: Bearer $LOOMA_TOKEN" \
+  -H "Content-Type: application/json" \
+  --data '{ "query": "{ conversations(first: 5) { nodes { id subject status } } }" }'
+```
+
+</TabItem>
+
+<TabItem label="JavaScript">
+
+```js
+const response = await fetch('https://api.getlooma.io/graphql', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.LOOMA_TOKEN}`,
+    'Content-Type': 'application/json',
+  },
+  body: JSON.stringify({
+    query: '{ conversations(first: 5) { nodes { id subject status } } }',
+  }),
+});
+console.log(await response.json());
+```
+
+</TabItem>
+
+<TabItem label="Python">
+
+```python
+import os
+import requests
+
+response = requests.post(
+    "https://api.getlooma.io/graphql",
+    headers={"Authorization": f"Bearer {os.environ['LOOMA_TOKEN']}"},
+    json={"query": "{ conversations(first: 5) { nodes { id subject status } } }"},
+    timeout=30,
+)
+print(response.json())
+```
+
+</TabItem>
+
+</Tabs>
+
+The answer has the same shape as the query:
+
+```json
+{
+  "data": {
+    "conversations": {
+      "nodes": [
+        {
+          "id": "0197a1c2-5d1e-7b3a-9c40-2f6b8e1d7a05",
+          "subject": "Order arrived damaged",
+          "status": "OPEN"
+        }
+      ]
+    }
+  }
+}
+```
+
+It also has `extensions.cost`, which says how many [points](/api/limits/) the request used.
+
+## Read the next page
+
+Every list needs `first`, from 1 to 100. Ask for `pageInfo` to go further: while `hasNextPage` is true,
+send `endCursor` as `after` to get the next page.
+
+```graphql
+query NextPage($after: String) {
+  conversations(first: 100, after: $after) {
+    nodes {
+      id
+    }
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+  }
+}
+```
+
+## Try it in a GraphQL tool
+
+The API describes itself, so a tool such as [GraphiQL](https://github.com/graphql/graphiql) or
+[Bruno](https://www.usebruno.com/) completes fields as you type. Give it the address and your token in the
+`Authorization` header.
+
+## If it does not work
+
+The answer says what is wrong. [Errors](/api/errors/) lists every code and how to fix it.

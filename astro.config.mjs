@@ -34,6 +34,26 @@ const pageIndex = [
   ]),
 ].join('\n');
 
+// The Looma API section has groups of its own (openspec change looma-api, design.md D4).
+const apiSidebar = [
+  'api',
+  'api/first-request',
+  'api/send-data',
+  'api/tokens-and-access',
+  'api/versions',
+  'api/limits',
+  'api/errors',
+  'api/webhooks',
+  { label: 'Queries', collapsed: true, items: [{ autogenerate: { directory: 'api/queries' } }] },
+  {
+    label: 'Mutations',
+    collapsed: true,
+    items: [{ autogenerate: { directory: 'api/mutations' } }],
+  },
+  { label: 'Types', collapsed: true, items: ['api/objects', 'api/inputs', 'api/enums'] },
+  'api/changelog',
+];
+
 export default defineConfig({
   site,
   trailingSlash: 'always',
@@ -51,7 +71,7 @@ export default defineConfig({
         alt: 'Looma',
         replacesTitle: true,
       },
-      customCss: ['./src/styles/brand.css'],
+      customCss: ['./src/styles/brand.css', './src/styles/api.css'],
       favicon: '/favicon.svg',
       defaultLocale: 'root',
       locales: { root: { label: 'English', lang: 'en' } },
@@ -62,7 +82,7 @@ export default defineConfig({
         label: s.label,
         // Starlight opens the group of the current page (openspec change ux-docs-pass).
         collapsed: true,
-        items: [{ autogenerate: { directory: s.dir } }],
+        items: s.dir === 'api' ? apiSidebar : [{ autogenerate: { directory: s.dir } }],
       })),
       components: {
         Head: './src/components/Head.astro',

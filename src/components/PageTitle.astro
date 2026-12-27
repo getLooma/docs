@@ -3,7 +3,17 @@
 // instead (Footer.astro).
 import Default from '@astrojs/starlight/components/PageTitle.astro';
 import PageActions from './PageActions.astro';
+import versions from '../../api/versions.json';
+
+// A page of the API says which version it describes (openspec change looma-api, design.md D4).
+const { pathname } = Astro.url;
+const isApi = pathname.startsWith('/api/') && pathname !== '/api/changelog/';
 ---
 
 <Default />
+{isApi && (
+  <p class="api-version" data-pagefind-ignore>
+    <a href="/api/versions/">Version {versions.at(-1)?.version}</a>
+  </p>
+)}
 <PageActions placement="title" />
