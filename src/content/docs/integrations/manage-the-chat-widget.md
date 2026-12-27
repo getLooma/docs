@@ -75,6 +75,10 @@ Looma saves your choice as soon as you pick it. Visitors see the change within a
 Visitors you already know are never asked: customers signed in to your site, and anyone back in the
 same browser within 30 days. Without an email, you can only answer a visitor in the chat.
 
+A visitor who left a field empty can fill it in later: the chat shows **Add your name and email**
+under the welcome message, then under their first message. It asks only for what is missing. With
+**Don't ask**, the chat never shows it.
+
 ## Rotate the key
 
 Rotating replaces the widget's key with a new one, and the snippet with it.
