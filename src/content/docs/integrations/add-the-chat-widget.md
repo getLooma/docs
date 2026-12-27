@@ -78,7 +78,8 @@ and `frame-src` directives. Otherwise the browser blocks the widget.
 ## Check that it works
 
 1. Open one of your pages and click **Chat** in the bottom-right corner.
-2. Enter a name and an email address, click **Start chatting**, and send a test message.
+2. Click **Start chatting**, and send a test message. The name and email are optional unless an
+   admin [changed what the chat asks first](../manage-the-chat-widget/#choose-what-the-chat-asks-first).
 
 Looma can't see your pages, so the setup page waits for this first message: it says "Waiting for
 the first conversation…" until it arrives, then "The first conversation arrived." Click **Open

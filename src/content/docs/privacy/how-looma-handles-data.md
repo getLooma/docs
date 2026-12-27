@@ -15,7 +15,7 @@ full details.
 
 | What                               | Where it comes from                                                                |
 | ---------------------------------- | ---------------------------------------------------------------------------------- |
-| The customer's name and email      | What a visitor types in the chat widget before their first message                 |
+| The customer's name and email      | What a visitor types in the chat widget before their first message, if you ask     |
 | Conversations                      | The messages between the customer and your team, including internal notes          |
 | Conversation analyses              | Looma's reading of each conversation, while AI is on: a summary, intent and scores |
 | Suggested replies and issues       | Written and grouped by Looma while AI is on                                        |

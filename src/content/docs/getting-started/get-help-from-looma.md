@@ -20,7 +20,8 @@ Don't paste your customers' personal data into the chat. Share a link to the con
 ## Chat from a public page
 
 On Looma's public pages, such as the home page, click **Chat with us**, or **Support** in the footer.
-If you are signed out, the chat asks for your name and email address first.
+If you are signed out, the chat asks for your name and email address first. Both are
+optional, but without an email we can only answer you in the chat.
 
 ## Related
 

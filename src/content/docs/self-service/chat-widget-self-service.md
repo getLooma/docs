@@ -25,7 +25,8 @@ organization admin can manage self-service."
 
 When your organization has at least one enabled FAQ entry or one enabled, published flow, the
 chat widget opens on a home view. Without any, it opens on the form that asks for a name and an
-email, as before.
+email, or on the message box if an admin
+[turned the form off](../../integrations/manage-the-chat-widget/#choose-what-the-chat-asks-first).
 
 The home view shows:
 
