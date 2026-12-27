@@ -13,7 +13,7 @@ kept in the page address, so a reload, the back button and a link you share all 
 
 1. Click **Filters** above the list. On a phone, the panel fills the screen.
 2. Choose a value in any filter. The list updates as soon as you choose.
-3. Close the panel. Each filter in use shows as a chip under the bar.
+3. Close the panel. Focus returns to the **Filters** button. Each filter in use shows as a chip under the bar.
 
 To remove one filter, click the remove button on its chip. Click **Clear all** to remove every
 filter; **Status** keeps the value you chose.
@@ -48,7 +48,13 @@ to return the column to its default width. Your widths are remembered for each o
 the browser you use.
 
 A long subject or issue title is shortened in the list. Hover over it to read it in full, or widen
-the column.
+the column. Text that already fits shows no tooltip.
+
+## See where a conversation came from
+
+The **Channel** column shows the icon and name of the channel each conversation arrived through,
+such as **Chat widget** or **Email**. On a phone, the channel appears beside the time. The names
+match the ones in the **Channel** filter.
 
 ## Filter by tags
 

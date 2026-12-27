@@ -17,6 +17,11 @@ To reach Looma's support team, click **Help** in the sidebar of the app and star
 
 Don't paste your customers' personal data into the chat. Share a link to the conversation instead.
 
+## Read the docs
+
+Click **Docs** beside **Help** in the sidebar, or in the phone menu. Every role sees it, and the docs
+open in a new tab.
+
 ## Chat from a public page
 
 On Looma's public pages, such as the home page, click **Chat with us**, or **Support** in the footer.
