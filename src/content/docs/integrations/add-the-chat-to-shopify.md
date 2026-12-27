@@ -35,7 +35,7 @@ Looma can't see your theme, so the step counts as done once Looma's side is read
 
 ## Customers who are signed in to your store
 
-A customer who is signed in to your Shopify store skips the name and email form in the chat. Their conversations appear in Looma under their Shopify customer, with their orders. You set up no sign-in key and write no code.
+A customer who is signed in to your Shopify store skips the name and email form in the chat. Their conversations appear in Looma under their Shopify customer, with their orders. A customer without a name shows as their email address. You set up no sign-in key and write no code.
 
 - A customer who isn't signed in starts the chat as your widget's **Name and email before the chat** setting says.
 - If Looma can't recognize a signed-in customer, they start the same way.
