@@ -1,6 +1,6 @@
 ---
 title: Let the AI answer chat visitors
-description: Admins let the AI answer chat widget visitors from your FAQ entries, choose how many answers it gives, and let it tell verified customers their order status.
+description: Admins let the AI answer chat widget visitors from your FAQ entries, optionally limit its answers, and let it tell verified customers their order status.
 sidebar:
   order: 6
 ---
@@ -20,8 +20,12 @@ turn it on for the chat widget. It is off until you do.
 
 1. Click **Integrations** in the sidebar, then **Chat widget** under **Connections**.
 2. In **Install and settings**, switch on **AI answers visitors**.
-3. Under **Answers per conversation**, choose how many answers the AI may give in one
-   conversation, from 1 to 10. The default is 3.
+3. Under **Answers per conversation**, optionally limit how many answers the AI may give in
+   one conversation: 1, 2, 3, 5, 10, 20, 50 or 100. The default is **No limit**.
+
+With no limit, the AI keeps answering until it is unsure, the topic is one you always hand off,
+or the visitor asks for a person. A limit you saved earlier stays as it is. Chat widgets that
+used the old default of 3 answers now have no limit.
 
 The AI settings page shows whether AI answers are on, for every member.
 
@@ -35,7 +39,7 @@ The AI hands the conversation to your team when:
 - it can't answer from your FAQ entries, or it is unsure;
 - the visitor asks for a person;
 - the visitor sends a file. See [Files in the chat widget](../../integrations/files-in-chat/);
-- the conversation reaches its number of answers;
+- the conversation reaches the limit you set, if you set one;
 - the conversation is about a topic you chose to always hand off. See
   [Guide the AI and test its answers](../guide-the-ai/).
 
