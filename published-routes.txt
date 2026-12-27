@@ -56,3 +56,4 @@
 /integrations/add-the-chat-to-shopify/
 /integrations/connect-shopify/
 /integrations/email-a-chat-transcript/
+/integrations/check-connection-status/
