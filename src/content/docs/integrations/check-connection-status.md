@@ -12,7 +12,7 @@ The **Integrations** page lists your connections, each with one status: **Workin
 Each connection shows:
 
 - the connector's name, such as Shopify, Slack or Support inbox;
-- the account under it: the store's domain, the Slack workspace, the name of an API source, or the address your team uses for the Support inbox;
+- the account under it: the store's domain, the name of your Slack, the name of an API source, or the address your team uses for the Support inbox;
 - its status, and when something last arrived;
 - a sentence and a link, when something needs your team.
 
@@ -33,7 +33,7 @@ A connection that has an open customer data request shows **Data request**.
 
 ## When Looma couldn't read a store's updates
 
-If Shopify sent updates that Looma couldn't read, the store's page shows a notice. It says how many updates, since when, and what may be missing or out of date in Looma, such as orders or refunds. The store's page no longer lists every event it sent.
+If Shopify sent updates that Looma couldn't read, the store's page shows a notice. It says how many updates, since when, and what may be missing or out of date in Looma, such as orders or refunds.
 
 1. Click **Integrations** in the sidebar, then choose your store.
 2. In the notice, click **Try again**. You need the admin role. Other members see that an admin can do it.
@@ -41,7 +41,7 @@ If Shopify sent updates that Looma couldn't read, the store's page shows a notic
 
 You don't need to change anything in Shopify. When Looma has read the updates, the notice goes away.
 
-If trying again doesn't help, the notice offers **Contact support**, because the problem is then on Looma's side. If an update is a privacy request about a customer's data, the notice says so, because such requests have a legal deadline.
+If trying again doesn't help, the problem is on Looma's side. The notice then has a button to reach [Looma's support](../../getting-started/get-help-from-looma/). If an update is a privacy request about a customer's data, the notice says so, because such requests have a legal deadline.
 
 ## What happens next
 
