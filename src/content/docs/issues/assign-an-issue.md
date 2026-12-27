@@ -52,7 +52,7 @@ To stop these emails for yourself, go to **Settings → Notifications**, find th
 The issues list shows each issue's owner in the **Assignee** column. A team has a people icon
 before its name, and an issue with no owner says **Unassigned**.
 
-Use **Assigned to** above the list to narrow it:
+Click **Filters** above the list and use **Assigned to** to narrow it:
 
 | Choice                 | Shows                                                           |
 | ---------------------- | --------------------------------------------------------------- |

@@ -63,8 +63,8 @@ recurring issue has 2 or more conversations. Issues you create by hand always sh
 
 - **Show** switches between **Recurring issues** (the default) and **All issues**. The choice is
   kept in the page's address, so you can share the link.
-- When the list hides issues, the page says how many, for example "3 issues with fewer than 2
-  conversations are hidden", with a **Show all issues** link. Before any issue recurs, the page
+- When the list hides issues, the page says how many, for example "3 smaller issues are hidden.",
+  with a **Show all** link. A smaller issue has fewer than 2 conversations. Before any issue recurs, the page
   reads "No recurring issues yet."
 - **Search** finds issues by their title or description.
 - Click a column heading to sort by it.
@@ -73,6 +73,8 @@ recurring issue has 2 or more conversations. Issues you create by hand always sh
 - **Columns** chooses the columns to show. The list starts with **Issue**, **Kind**, **Severity**,
   **Status**, **Occurrences**, **Assignee** and **Last seen**. Your choice is remembered in your
   browser for each organization, and **Reset to defaults** restores the starting columns.
+- On a phone or in a narrow window, the page shows a list without columns. Tap **Filters** to find
+  **Show**, **Assigned to** and **Sort by**.
 - The list shows 20 issues at a time. Click **Load more** for the next 20.
 
 ## The trend over time
