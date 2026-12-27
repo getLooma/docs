@@ -2,7 +2,7 @@
 title: Tokens and access
 description: Create an access token for each system that uses the Looma API, give it only the access it needs, and revoke it when it leaks.
 sidebar:
-  order: 3
+  order: 4
 ---
 
 Your code signs in with an access token, which an admin creates on the custom integration's page. A

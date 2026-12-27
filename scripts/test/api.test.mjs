@@ -33,7 +33,7 @@ describe('the reference', () => {
   it('has a page for every query and mutation, and one for each kind of type', () => {
     expect(Object.keys(pages)).toContain('api/queries/conversations.mdx');
     expect(Object.keys(pages)).toContain('api/mutations/conversation-tags-set.mdx');
-    expect(Object.keys(pages)).toHaveLength(12 + 3);
+    expect(Object.keys(pages)).toHaveLength(15 + 3);
   });
 
   it('says what an operation needs, takes and costs', () => {
@@ -68,6 +68,14 @@ describe('the reference', () => {
 });
 
 describe('costOf', () => {
+  it('counts each record an upsert sends, and nothing for a job', () => {
+    const send =
+      'mutation($input: CustomersUpsertInput!) { customersUpsert(input: $input) { job { id } } }';
+    const input = { customers: [{ email: 'a@example.com' }, { email: 'b@example.com' }] };
+    expect(costOf(schema, parse(send), { input })).toBe(12);
+    expect(costOf(schema, parse('{ job(id: "x") { problems { index } } }'))).toBe(1);
+  });
+
   it.each([
     ['{ conversation(id: "1") { id } }', 1],
     ['{ conversation(id: "1") { tags { id } customer { id } } }', 2],

@@ -3,7 +3,7 @@ title: API versions
 description: Choose the version of the Looma API your integration uses on its page in Looma. The address stays the same, and each version works for a year or more.
 sidebar:
   label: Versions
-  order: 4
+  order: 5
 ---
 
 You choose the version of the API on your custom integration's page. The address and your code's

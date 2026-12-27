@@ -2,7 +2,7 @@
 title: Webhooks
 description: Looma sends a signed request to your address when a conversation, message, issue or survey changes. Check the signature and answer quickly.
 sidebar:
-  order: 7
+  order: 8
 ---
 
 A webhook tells your code when something happens in Looma, so you don't have to keep asking. Looma sends
@@ -15,8 +15,14 @@ a signed `POST` request to an address you choose. It holds ids and statuses, and
 2. Under **Webhooks**, click **Add webhook**.
 3. Type your address. It starts with `https://` and is open to the internet.
 4. Choose the events to receive, and save.
-5. Copy the signing secret and store it with your server's secrets. Looma shows it only once.
-6. Open the webhook's menu and click **Send test** to check that it arrives.
+5. Copy the `LOOMA_WEBHOOK_SECRET` line into your server's environment variables. Looma shows it only once.
+6. Add the code that [checks the signature](#check-the-signature), then click **Send test**.
+
+## Send a test
+
+Click **Send test** on the webhook and choose an event. You see the sample before Looma sends it, and how your
+address answered after. The data is made up, and `"test": true` tells your code that it can ignore the event.
+Looma sends a test once and doesn't try again.
 
 ## Events
 
@@ -102,7 +108,17 @@ plan for:
 ## When your address fails
 
 Looma tries again after 1 minute, 5 minutes, 30 minutes, 2 hours, 6 hours, 12 hours and 24 hours. Click
-**Show deliveries** in the webhook's menu to see the last 30 days, and **Retry** to send a failed one again.
+**Show deliveries** on the webhook to see what arrived, and **Retry** to send a failed one again.
+
+| Looma says                          | What to do                                                                                     |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Answered with an error, such as 500 | Read your server's logs for the time shown. The error comes from your code.                    |
+| Refused the request (401 or 403)    | Let Looma's requests in without a sign-in, and [check the signature](#check-the-signature).    |
+| Nothing at your address (404)       | Compare the address with your route, then edit the webhook.                                    |
+| Took too long to answer             | Answer within 10 seconds and [do the work after](#answer-quickly).                             |
+| Could not reach your address        | Check that your server runs, and that its firewall lets in the addresses shown under Webhooks. |
+| No valid certificate                | Renew the certificate, and check that it covers the host name.                                 |
+| Sent Looma to another address       | Use the final address. Looma doesn't follow redirects.                                         |
 
 If your address fails for 72 hours, or answers `410`, Looma turns the webhook off and emails your admins. Fix
 the address, then turn it on again on the integration's page.

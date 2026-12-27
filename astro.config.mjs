@@ -38,6 +38,7 @@ const pageIndex = [
 const apiSidebar = [
   'api',
   'api/first-request',
+  'api/send-data',
   'api/tokens-and-access',
   'api/versions',
   'api/limits',

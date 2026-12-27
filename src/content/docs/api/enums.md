@@ -129,6 +129,56 @@ Where a conversation takes place.
 
 </div>
 
+## JobProblemReason
+
+<div class="api-fields">
+
+- **`UNKNOWN_CUSTOMER`**
+
+  The conversation names a customer by an id Looma does not know.
+- **`INVALID_EMAIL`**
+- **`TOO_LONG`**
+
+  An id or an email is over 1,000 characters.
+- **`INVALID_CHARACTER`**
+
+  It has a null character (U+0000).
+- **`OTHER`**
+
+  A reason this version does not name.
+
+</div>
+
+## JobStatus
+
+<div class="api-fields">
+
+- **`PENDING`**
+
+  Looma has it and is working through it.
+- **`DONE`**
+- **`FAILED`**
+
+  Looma could not process it and kept nothing. Send the request again.
+
+</div>
+
+## MessageAuthor
+
+Who wrote a message you send.
+
+<div class="api-fields">
+
+- **`CUSTOMER`**
+- **`TEAM`**
+
+  A person on your team.
+- **`SYSTEM`**
+
+  Your system, such as an automatic notice.
+
+</div>
+
 ## MessageKind
 
 <div class="api-fields">

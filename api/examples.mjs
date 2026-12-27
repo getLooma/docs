@@ -9,6 +9,7 @@ const ids = {
   integration: '01979c31-2a90-7d06-94be-c7e15f8a3b60',
   tag: '01979c35-7bb1-7f48-8a19-6e02d4c9f583',
   customer: 'cus_8KqT2mVx4RbNzL7wYcJ5hE',
+  job: '0197a1e4-7d02-7a6c-9e35-b1f40c8d2a97',
 };
 const cursor = 'eyJ1IjoiMjAyNy0wMS0xNVQxMjowNDowMFoifQ';
 const pageInfo = { hasNextPage: true, endCursor: cursor };
@@ -65,6 +66,24 @@ const second = {
   customer: { ...customer, id: 'cus_2PfW9sDx6HtMkQ3vBnGa7R' },
 };
 
+const job = {
+  id: ids.job,
+  status: 'DONE',
+  received: 3,
+  kept: 2,
+  leftOut: 1,
+  problems: [
+    {
+      index: 2,
+      externalId: 'ticket-4498',
+      reason: 'UNKNOWN_CUSTOMER',
+      message:
+        "Looma doesn't know its customer. Send it again with the customer's email inside the conversation.",
+    },
+  ],
+};
+const pending = { id: ids.job, status: 'PENDING' };
+
 /** The data every example reads. A mutation answers its own `result`. */
 export const data = {
   conversation,
@@ -72,6 +91,7 @@ export const data = {
   issue,
   issues: { nodes: [issue], pageInfo: lastPage },
   customer,
+  job,
   tags: { nodes: [tag], pageInfo: lastPage },
   members: { nodes: [member], pageInfo: lastPage },
 };
@@ -153,6 +173,25 @@ export const examples = {
   }
 }`,
     variables: { id: ids.customer },
+  },
+  job: {
+    description:
+      'Check what became of the customers or conversations you sent: how many were kept, and which were left out.',
+    notes: 'Ask again every few seconds until `status` is `DONE` or `FAILED`.',
+    query: `query Job($id: ID!) {
+  job(id: $id) {
+    status
+    received
+    kept
+    leftOut
+    problems {
+      externalId
+      reason
+      message
+    }
+  }
+}`,
+    variables: { id: ids.job },
   },
   issue: {
     description:
@@ -319,5 +358,62 @@ export const examples = {
       input: { customerId: ids.customer, properties: [{ key: 'plan', value: 'gold' }] },
     },
     result: { keysSet: ['plan'], userErrors: [] },
+  },
+  customersUpsert: {
+    description:
+      'Add up to 250 customers from your own system, or update the ones you already sent. Looma answers with a job.',
+    query: `mutation SendCustomers($input: CustomersUpsertInput!) {
+  customersUpsert(input: $input) {
+    job {
+      id
+      status
+    }
+    userErrors {
+      field
+      message
+    }
+  }
+}`,
+    variables: {
+      input: {
+        customers: [{ externalId: 'customer-123', email: 'jane@example.com', name: 'Jane Doe' }],
+      },
+    },
+    result: { job: pending, userErrors: [] },
+  },
+  conversationsUpsert: {
+    description:
+      'Add up to 250 conversations from your own system, or add new messages to the ones you already sent.',
+    query: `mutation SendConversations($input: ConversationsUpsertInput!) {
+  conversationsUpsert(input: $input) {
+    job {
+      id
+      status
+    }
+    userErrors {
+      field
+      message
+    }
+  }
+}`,
+    variables: {
+      input: {
+        conversations: [
+          {
+            externalId: 'ticket-4521',
+            subject: 'Order arrived damaged',
+            customer: { email: 'jane@example.com', name: 'Jane Doe' },
+            messages: [
+              {
+                externalId: 'msg-1',
+                sender: 'CUSTOMER',
+                body: 'The mug inside the box is broken.',
+              },
+            ],
+          },
+        ],
+      },
+    },
+    result: { job: pending, userErrors: [] },
   },
 };

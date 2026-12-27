@@ -107,6 +107,9 @@ A conversation with a customer, on any channel.
 - **`integrationId`** `ID!`
 
   The integration the conversation came through.
+- **`externalId`** `String`
+
+  The id a custom integration sent it with. Null for any other conversation.
 - **`assigneeId`** `ID`
 
   The member it is assigned to.
@@ -160,6 +163,19 @@ A page of conversations.
 
 - **`nodes`** [`[Conversation!]!`](/api/objects/#conversation)
 - **`pageInfo`** [`PageInfo!`](/api/objects/#pageinfo)
+
+</div>
+
+## ConversationsUpsertPayload
+
+<div class="api-fields">
+
+- **`job`** [`Job`](/api/objects/#job)
+
+  The work Looma does next, or null when `userErrors` says why nothing was accepted.
+- **`userErrors`** [`[UserError!]!`](/api/objects/#usererror)
+
+  Empty when the conversations were accepted.
 
 </div>
 
@@ -270,6 +286,19 @@ How a customer is known on one integration.
 
 </div>
 
+## CustomersUpsertPayload
+
+<div class="api-fields">
+
+- **`job`** [`Job`](/api/objects/#job)
+
+  The work Looma does next, or null when `userErrors` says why nothing was accepted.
+- **`userErrors`** [`[UserError!]!`](/api/objects/#usererror)
+
+  Empty when the customers were accepted.
+
+</div>
+
 ## FieldValue
 
 The value of a conversation field or a customer property, by the key set in Looma.
@@ -361,6 +390,54 @@ What an issue update can change, after the change.
 - **`userErrors`** [`[UserError!]!`](/api/objects/#usererror)
 
   Empty when the issue was changed.
+
+</div>
+
+## Job
+
+The customers or conversations of one request, and what became of them.
+
+<div class="api-fields">
+
+- **`id`** `ID!`
+- **`status`** [`JobStatus!`](/api/enums/#jobstatus)
+- **`received`** `Int!`
+
+  How many you sent.
+- **`kept`** `Int`
+
+  How many Looma kept. Null until the job is done.
+- **`leftOut`** `Int`
+
+  How many Looma left out. Null until the job is done.
+- **`problems`** [`[JobProblem!]!`](/api/objects/#jobproblem)
+
+  One for each customer or conversation left out.
+- **`createdAt`** [`DateTime!`](/api/enums/#datetime)
+- **`finishedAt`** [`DateTime`](/api/enums/#datetime)
+
+  When it was done or failed.
+
+</div>
+
+## JobProblem
+
+A customer or conversation that was left out.
+
+<div class="api-fields">
+
+- **`index`** `Int!`
+
+  Its position in the list you sent, from 0.
+- **`externalId`** `String`
+
+  The id you sent it with. Null when it had none, and 30 days after you sent it.
+- **`reason`** [`JobProblemReason!`](/api/enums/#jobproblemreason)
+
+  Why it was left out.
+- **`message`** `String!`
+
+  What to do about it.
 
 </div>
 

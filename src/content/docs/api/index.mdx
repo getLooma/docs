@@ -1,6 +1,6 @@
 ---
 title: Looma API
-description: Read and update your conversations, issues and customers from your own systems with one GraphQL address and a token you create in Looma.
+description: Read, update and send your conversations, issues and customers from your own systems with one GraphQL address and a token you create in Looma.
 sidebar:
   label: Overview
   order: 1
@@ -9,7 +9,7 @@ sidebar:
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 
 With the Looma API, your own systems read conversations, issues, customers and members, reply to
-customers, and update what they find. It is a [GraphQL](https://graphql.org/learn/) API: you ask for
+customers, update what they find, and send customers and conversations of their own. It is a [GraphQL](https://graphql.org/learn/) API: you ask for
 the fields you need and get exactly those, in one request.
 
 Every request goes to one address, which never changes:
@@ -28,6 +28,12 @@ with, choose the [version](/api/versions/) of the API it uses, and add
   title="Make your first request"
   href="/api/first-request/"
   description="Create a token and read your latest conversations."
+/>
+
+<LinkCard
+  title="Send data"
+  href="/api/send-data/"
+  description="Bring customers and conversations from your own systems."
 />
 
 <LinkCard
@@ -55,6 +61,7 @@ with, choose the [version](/api/versions/) of the API it uses, and add
 | To                                           | Use                                                                |
 | -------------------------------------------- | ------------------------------------------------------------------ |
 | Copy conversations into another system       | [`conversations`](/api/queries/conversations/)                     |
+| Send conversations from another system       | [`conversationsUpsert`](/api/mutations/conversations-upsert/)      |
 | Show a conversation with its messages        | [`conversation`](/api/queries/conversation/)                       |
 | Follow what customers write about most       | [`issues`](/api/queries/issues/)                                   |
 | Reply to a customer, or leave a note         | [`messageCreate`](/api/mutations/message-create/)                  |

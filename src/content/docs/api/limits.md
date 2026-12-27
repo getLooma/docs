@@ -3,7 +3,7 @@ title: API limits
 description: Each request to the Looma API costs points for what it reads. Points come back every second, and the answer says how many you have left.
 sidebar:
   label: Limits
-  order: 5
+  order: 6
 ---
 
 Each request costs points for what it asks for, not for how often you ask. A token has a budget of
@@ -16,12 +16,13 @@ points that fills up again every second.
 
 ## What a request costs
 
-| You ask for                                        | Points                   |
-| -------------------------------------------------- | ------------------------ |
-| One object, such as a conversation or its customer | 1                        |
-| A list                                             | `first`, times each item |
-| A [mutation](/api/mutations/message-create/)       | 10                       |
-| Fields of an object you already asked for          | 0                        |
+| You ask for                                               | Points                   |
+| --------------------------------------------------------- | ------------------------ |
+| One object, such as a conversation or its customer        | 1                        |
+| A list                                                    | `first`, times each item |
+| A [mutation](/api/mutations/message-create/)              | 10                       |
+| Each customer or conversation you [send](/api/send-data/) | 1                        |
+| Fields of an object you already asked for                 | 0                        |
 
 This query costs up to 100 points: 50 conversations, and a customer for each.
 
@@ -71,10 +72,11 @@ the next request when you have the answer to the last one.
 
 ## Size limits
 
-| Limit                     | Value   |
-| ------------------------- | ------- |
-| Body of a request         | 256 KiB |
-| Items in a page of a list | 100     |
-| Items in a list you send  | 250     |
-| Levels of nesting         | 10      |
-| Mutations in a request    | 1       |
+| Limit                     | Value |
+| ------------------------- | ----- |
+| Body of a request         | 1 MiB |
+| Items in a page of a list | 100   |
+| Items in a list you send  | 250   |
+| Messages you send at once | 1,000 |
+| Levels of nesting         | 10    |
+| Mutations in a request    | 1     |

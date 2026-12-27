@@ -79,3 +79,7 @@
 /api/tokens-and-access/
 /api/versions/
 /api/webhooks/
+/api/mutations/conversations-upsert/
+/api/mutations/customers-upsert/
+/api/queries/job/
+/api/send-data/

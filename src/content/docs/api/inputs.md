@@ -18,6 +18,9 @@ Which conversations to return.
 - **`integrationId`** `ID`
 
   The integration they came through.
+- **`externalId`** `String`
+
+  The id this token's integration sent it with.
 - **`assigneeId`** `ID`
 
   The member they are assigned to.
@@ -27,6 +30,35 @@ Which conversations to return.
 - **`updatedAfter`** [`DateTime`](/api/enums/#datetime)
 
   Changed after this time.
+
+</div>
+
+## ConversationInput
+
+A conversation to add, or to add messages to.
+
+<div class="api-fields">
+
+- **`externalId`** `String!` _Required_
+
+  The conversation's id in your system. Sending it again adds only the messages Looma does not have.
+- **`subject`** `String`
+- **`customer`** [`CustomerInput`](/api/inputs/#customerinput)
+
+  Who the conversation is with. With an email, a customer Looma does not know is added.
+- **`messages`** [`[MessageInput!]!`](/api/inputs/#messageinput) _Required_
+
+  At least one, the oldest first.
+
+</div>
+
+## ConversationsUpsertInput
+
+<div class="api-fields">
+
+- **`conversations`** [`[ConversationInput!]!`](/api/inputs/#conversationinput) _Required_
+
+  From 1 to 250.
 
 </div>
 
@@ -59,6 +91,22 @@ Which conversations to return.
 
 </div>
 
+## CustomerInput
+
+A customer to add or update. Give `externalId`, `email` or both.
+
+<div class="api-fields">
+
+- **`externalId`** `String`
+
+  The customer's id in your system. Sending it again updates the same customer.
+- **`email`** `String`
+
+  The address alone, such as `jane@example.com`.
+- **`name`** `String`
+
+</div>
+
 ## CustomerPropertiesSetInput
 
 <div class="api-fields">
@@ -67,6 +115,16 @@ Which conversations to return.
 
   Starts with `cus_`.
 - **`properties`** [`[FieldValueInput!]!`](/api/inputs/#fieldvalueinput) _Required_
+
+</div>
+
+## CustomersUpsertInput
+
+<div class="api-fields">
+
+- **`customers`** [`[CustomerInput!]!`](/api/inputs/#customerinput) _Required_
+
+  From 1 to 250.
 
 </div>
 
@@ -122,5 +180,24 @@ Which issues to return.
 - **`authorId`** `ID!` _Required_
 
   The member who writes it. The customer sees their name on a reply.
+
+</div>
+
+## MessageInput
+
+A message of a conversation.
+
+<div class="api-fields">
+
+- **`externalId`** `String!` _Required_
+
+  The message's id in your system.
+- **`sender`** [`MessageAuthor!`](/api/enums/#messageauthor) _Required_
+
+  Who wrote it.
+- **`body`** `String!` _Required_
+- **`sentAt`** [`DateTime`](/api/enums/#datetime)
+
+  When it was written. Leave it out for a message written now.
 
 </div>

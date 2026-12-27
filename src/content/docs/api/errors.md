@@ -3,7 +3,7 @@ title: API errors
 description: Every error code of the Looma API with its HTTP status, what causes it and how to fix it, and how to send a request again safely.
 sidebar:
   label: Errors
-  order: 6
+  order: 7
 ---
 
 When a request fails, the answer has an `errors` list. `extensions.code` says what kind of problem it is,

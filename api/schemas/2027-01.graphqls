@@ -41,6 +41,12 @@ type Query {
   "One customer, or null when there is none with this id."
   customer("The customer's id, which starts with `cus_`." id: ID!): Customer
 
+  """
+  What became of the customers or conversations you sent. Null when this
+  token's integration has no job with this id.
+  """
+  job("The job's id." id: ID!): Job
+
   "Your organization's tags, by name."
   tags(
     "How many to return, from 1 to 100."
@@ -85,6 +91,21 @@ type Mutation {
   "Sets a customer's properties. Properties you don't name keep their value."
   customerPropertiesSet(input: CustomerPropertiesSetInput!): CustomerPropertiesSetPayload!
     @access(scope: "write_customers")
+
+  """
+  Adds customers, or updates the ones this integration already sent. Send up to
+  250. Looma works through them after it answers: read the job for the result.
+  """
+  customersUpsert(input: CustomersUpsertInput!): CustomersUpsertPayload!
+    @access(scope: "write_customers")
+
+  """
+  Adds conversations with their messages, or adds new messages to the ones this
+  integration already sent. Send up to 250, with at most 1,000 messages in all.
+  Looma works through them after it answers: read the job for the result.
+  """
+  conversationsUpsert(input: ConversationsUpsertInput!): ConversationsUpsertPayload!
+    @access(scope: "write_conversations")
 }
 
 "Where a page of a list ends."
@@ -122,6 +143,8 @@ type Conversation @access(scope: "read_conversations") {
   channel: Channel!
   "The integration the conversation came through."
   integrationId: ID!
+  "The id a custom integration sent it with. Null for any other conversation."
+  externalId: String
   "The member it is assigned to."
   assigneeId: ID
   "The member it is assigned to, or null when they left the organization."
@@ -165,6 +188,8 @@ input ConversationFilter {
   channel: Channel
   "The integration they came through."
   integrationId: ID
+  "The id this token's integration sent it with."
+  externalId: String
   "The member they are assigned to."
   assigneeId: ID
   "The issue they are about."
@@ -579,4 +604,119 @@ type CustomerPropertiesSetPayload {
   keysSet: [String!]
   "Empty when the properties were set."
   userErrors: [UserError!]!
+}
+
+# --- Sending data --------------------------------------------------------------
+
+input CustomersUpsertInput {
+  "From 1 to 250."
+  customers: [CustomerInput!]!
+}
+
+"A customer to add or update. Give `externalId`, `email` or both."
+input CustomerInput {
+  "The customer's id in your system. Sending it again updates the same customer."
+  externalId: String
+  "The address alone, such as `jane@example.com`."
+  email: String
+  name: String
+}
+
+type CustomersUpsertPayload {
+  "The work Looma does next, or null when `userErrors` says why nothing was accepted."
+  job: Job
+  "Empty when the customers were accepted."
+  userErrors: [UserError!]!
+}
+
+input ConversationsUpsertInput {
+  "From 1 to 250."
+  conversations: [ConversationInput!]!
+}
+
+"A conversation to add, or to add messages to."
+input ConversationInput {
+  "The conversation's id in your system. Sending it again adds only the messages Looma does not have."
+  externalId: String!
+  subject: String
+  "Who the conversation is with. With an email, a customer Looma does not know is added."
+  customer: CustomerInput
+  "At least one, the oldest first."
+  messages: [MessageInput!]!
+}
+
+"A message of a conversation."
+input MessageInput {
+  "The message's id in your system."
+  externalId: String!
+  "Who wrote it."
+  sender: MessageAuthor!
+  body: String!
+  "When it was written. Leave it out for a message written now."
+  sentAt: DateTime
+}
+
+"Who wrote a message you send."
+enum MessageAuthor {
+  CUSTOMER
+  "A person on your team."
+  TEAM
+  "Your system, such as an automatic notice."
+  SYSTEM
+}
+
+type ConversationsUpsertPayload {
+  "The work Looma does next, or null when `userErrors` says why nothing was accepted."
+  job: Job
+  "Empty when the conversations were accepted."
+  userErrors: [UserError!]!
+}
+
+"The customers or conversations of one request, and what became of them."
+type Job {
+  id: ID!
+  status: JobStatus!
+  "How many you sent."
+  received: Int!
+  "How many Looma kept. Null until the job is done."
+  kept: Int
+  "How many Looma left out. Null until the job is done."
+  leftOut: Int
+  "One for each customer or conversation left out."
+  problems: [JobProblem!]!
+  createdAt: DateTime!
+  "When it was done or failed."
+  finishedAt: DateTime
+}
+
+enum JobStatus {
+  "Looma has it and is working through it."
+  PENDING
+  DONE
+  "Looma could not process it and kept nothing. Send the request again."
+  FAILED
+}
+
+"A customer or conversation that was left out."
+type JobProblem {
+  "Its position in the list you sent, from 0."
+  index: Int!
+  "The id you sent it with. Null when it had none, and 30 days after you sent it."
+  externalId: String
+  "Why it was left out."
+  reason: JobProblemReason!
+  "What to do about it."
+  message: String!
+}
+
+enum JobProblemReason {
+  "The conversation names a customer by an id Looma does not know."
+  UNKNOWN_CUSTOMER
+  INVALID_EMAIL
+  "An id or an email is over 1,000 characters."
+  TOO_LONG
+  "It has a null character (U+0000)."
+  INVALID_CHARACTER
+  "A reason this version does not name."
+  OTHER
 }

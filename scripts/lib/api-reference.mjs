@@ -75,9 +75,13 @@ function entries(items, { input = false } = {}) {
 const block = (cls, body) => `<div class="${cls}">\n\n${body}\n\n</div>`;
 const fields = (map, options) => block('api-fields', entries(Object.values(map), options));
 
+/** A mutation that sends records, each of which costs a point. */
+const isUpsert = (name) => name.endsWith('Upsert');
+
 /**
  * What a query costs, as the server counts it: an object 1, a list `first` times its item, a
- * mutation 10. A field marked @embedded comes with its object for nothing.
+ * mutation 10, and 1 for each record an upsert sends. A field marked @embedded, or of a type that
+ * needs no access, comes with its object for nothing; a request costs at least 1.
  */
 export function costOf(schema, document, variables = {}) {
   const number = (node) =>
@@ -88,14 +92,19 @@ export function costOf(schema, document, variables = {}) {
       const type = getNamedType(field.type);
       if (!isObjectType(type) || type.name === 'PageInfo' || directive(field.astNode, 'embedded'))
         return sum;
-      if (!type.name.endsWith('Connection')) return sum + 1 + walk(sel.selectionSet, type);
+      if (!type.name.endsWith('Connection'))
+        return sum + (accessOf(field) ? 1 : 0) + walk(sel.selectionSet, type);
       const first = number(sel.arguments.find((a) => a.name.value === 'first').value);
       const nodes = sel.selectionSet.selections.find((s) => s.name.value === 'nodes');
       const item = getNamedType(type.getFields().nodes.type);
       return sum + first * (1 + walk(nodes?.selectionSet, item));
     }, 0);
   const [operation] = document.definitions;
-  if (operation.operation === 'mutation') return MUTATION_COST;
+  if (operation.operation === 'mutation') {
+    const { name } = operation.selectionSet.selections[0];
+    if (!isUpsert(name.value)) return MUTATION_COST;
+    return MUTATION_COST + Object.values(variables.input).find(Array.isArray).length;
+  }
   return Math.max(1, walk(operation.selectionSet, schema.getQueryType()));
 }
 
@@ -221,6 +230,7 @@ const page = ({ title, description, order, toc = true, component = false }, body
   ].join('\n');
 
 function costText(field, isMutation) {
+  if (isUpsert(field.name)) return '10 points, and 1 for each one you send';
   if (isMutation) return '10 points';
   return getNamedType(field.type).name.endsWith('Connection')
     ? '1 point for each item you ask for'
@@ -238,7 +248,10 @@ function operationPage(schema, field, kind, order, example, data) {
     prose(field.description),
     block(
       'api-facts',
-      [`- **Access:** ${accessOf(field)}`, `- **Cost:** ${costText(field, isMutation)}`].join('\n')
+      [
+        `- **Access:** ${accessOf(field) ?? 'Any token'}`,
+        `- **Cost:** ${costText(field, isMutation)}`,
+      ].join('\n')
     ),
     ...(example.notes ? [example.notes] : []),
     input ? '## Input' : '## Arguments',
