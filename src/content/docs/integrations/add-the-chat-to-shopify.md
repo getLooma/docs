@@ -33,6 +33,20 @@ Your chat widget allows up to 20 sites. If it already has 20, the setup stops wi
 
 Looma can't see your theme, so the step counts as done once Looma's side is ready. Check the store yourself.
 
+## Customers who are signed in to your store
+
+A customer who is signed in to your Shopify store skips the name and email form in the chat. Their conversations appear in Looma under their Shopify customer, with their orders. You set up no sign-in key and write no code.
+
+- A customer who isn't signed in sees the form, as before.
+- If Looma can't recognize a signed-in customer, they see the form too.
+- If **Order status** is on, the AI [answers questions about their orders](../../ai/ai-answers-in-chat/) without asking them for a code.
+
+### Approve the permission
+
+Shopify asks the store to approve one permission for this: **Recognize signed-in shoppers in the chat**. If the store hasn't approved it yet, the Shopify setup page lists it with the other permissions waiting for approval. Approve it there.
+
+The store stays connected and the chat keeps working without it. Customers just see the form until you approve.
+
 ## Turn the chat off
 
 In the theme editor, switch **Looma chat** off under **App embeds** and save.
