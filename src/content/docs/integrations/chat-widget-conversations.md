@@ -53,7 +53,8 @@ never reach the visitor.
 
 If the chat window is open, the visitor sees your reply as soon as it's sent. If they've left your
 site, they see it the next time they open the chat on your site, in the same browser. Looma
-doesn't send chat replies by email.
+doesn't send chat replies by email. To send the whole chat, see
+[Email a chat transcript](../email-a-chat-transcript/).
 
 The widget remembers a visitor in their browser for up to 30 days. After that, or in another
 browser, they fill in the form again and start a new conversation.
