@@ -13,13 +13,13 @@ full details.
 
 ## What Looma keeps about your customers
 
-| What                               | Where it comes from                                                                |
-| ---------------------------------- | ---------------------------------------------------------------------------------- |
-| The customer's name and email      | What a visitor types in the chat widget before their first message, if you ask     |
-| Conversations                      | The messages between the customer and your team, including internal notes          |
-| Conversation analyses              | Looma's reading of each conversation, while AI is on: a summary, intent and scores |
-| Suggested replies and issues       | Written and grouped by Looma while AI is on                                        |
-| Your team's work on a conversation | Its status, assignee, priority, tags and any corrections to its analysis           |
+| What                               | Where it comes from                                                                   |
+| ---------------------------------- | ------------------------------------------------------------------------------------- |
+| The customer's name and email      | What a visitor types in the chat widget before the first message or later, if you ask |
+| Conversations                      | The messages between the customer and your team, including internal notes             |
+| Conversation analyses              | Looma's reading of each conversation, while AI is on: a summary, intent and scores    |
+| Suggested replies and issues       | Written and grouped by Looma while AI is on                                           |
+| Your team's work on a conversation | Its status, assignee, priority, tags and any corrections to its analysis              |
 
 The chat widget tells visitors, before they start, that your team handles the conversation through
 Looma and that their email is used only to reach them about it. The widget remembers a visitor in

@@ -40,6 +40,9 @@ The visitor becomes a customer named with the name they typed. A visitor who gav
 "Unknown visitor". Looma doesn't verify the email address a visitor types, so it never links a chat
 to an existing customer who has that address, even when it's the same person. Each visitor is a customer of their own.
 
+After writing to you, a visitor can add a name or an email they skipped. You see it in the conversation
+without waiting for another message; reload the page if it's already open.
+
 If the visitor typed an email, the conversation's **Details** show it under **Email the visitor
 gave**, marked "Not verified".
 
