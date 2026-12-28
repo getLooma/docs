@@ -175,6 +175,8 @@ type Conversation @access(scope: "read_conversations") {
   aiOffReason: AiOffReason
   "Whether it was imported from another help desk."
   imported: Boolean!
+  "Whether it is in Spam: your team marked it, or its sender is blocked. It is deleted after 30 days."
+  isSpam: Boolean!
   createdAt: DateTime!
   updatedAt: DateTime!
   resolvedAt: DateTime
@@ -196,6 +198,8 @@ input ConversationFilter {
   issueId: ID
   "Changed after this time."
   updatedAfter: DateTime
+  "`true` returns only the conversations in Spam. They are left out otherwise."
+  isSpam: Boolean
 }
 
 enum ConversationStatus {
@@ -242,6 +246,8 @@ enum AiOffReason {
   LIMIT_REACHED
   "The conversation was imported, and imported conversations are not analysed."
   IMPORTED_HISTORY
+  "The conversation is in Spam."
+  SPAM
   "A reason this version does not name."
   OTHER
 }

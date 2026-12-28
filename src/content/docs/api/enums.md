@@ -28,6 +28,9 @@ Why AI is off for a conversation.
 - **`IMPORTED_HISTORY`**
 
   The conversation was imported, and imported conversations are not analysed.
+- **`SPAM`**
+
+  The conversation is in Spam.
 - **`OTHER`**
 
   A reason this version does not name.

@@ -30,6 +30,9 @@ Which conversations to return.
 - **`updatedAfter`** [`DateTime`](/api/enums/#datetime)
 
   Changed after this time.
+- **`isSpam`** `Boolean`
+
+  `true` returns only the conversations in Spam. They are left out otherwise.
 
 </div>
 

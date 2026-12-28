@@ -49,5 +49,6 @@ still filtered. To filter a sender again, click **Remove** next to its address i
 
 ## Related
 
+- [Mark spam and block senders](../spam-and-blocked-senders/)
 - [Filter the inbox](../filter-the-inbox/)
 - [Choose who gets notification emails](../../team/email-notifications/)
