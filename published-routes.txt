@@ -103,3 +103,4 @@
 /api/queries/metaobjects/
 /inbox/metafields/
 /inbox/metaobjects/
+/inbox/search-conversations/
