@@ -70,11 +70,14 @@ nobody, no one is emailed. To create teams, see [Create teams](../teams/).
 ## Customer waiting emails
 
 When a customer starts a conversation or writes again and nobody answers, Looma emails your team
-"A customer is waiting for a reply" with a link to the conversation. It waits three minutes and
-sends nothing if the AI or a member has replied by then. If the AI hands a chat over to your
+"A customer is waiting for a reply" with a link to the conversation. It sends nothing if the AI
+or a member replies within the time your organization chose. If the AI hands a chat over to your
 team, Looma emails about that too, even when the AI had replied before. You get one email for
 each wait, not one for each message.
 
+- Admins choose the time under **If nobody answers within** on the **New customer messages** row:
+  3, 5, 15 or 30 minutes, or 1 hour. New organizations start at 5 minutes. The same time applies
+  to your Slack, Discord and Linear channels.
 - By default it goes to the conversation's assignee, or to every member while nobody is assigned.
   Admins can change this under **Email goes to**.
 - Each member can turn it off with **Email me** on the **New customer messages** row.
