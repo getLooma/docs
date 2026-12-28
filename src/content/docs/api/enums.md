@@ -61,7 +61,7 @@ Where a conversation takes place.
   Text messages.
 - **`API`**
 
-  A custom integration.
+  An API integration.
 - **`GORGIAS`**
 - **`DIXA`**
 - **`ZENDESK`**

@@ -5,7 +5,7 @@ sidebar:
   order: 4
 ---
 
-Your code signs in with an access token, which an admin creates on the custom integration's page. A
+Your code signs in with an access token, which an admin creates on the API integration's page. A
 token reaches only your organization's data, and only the kinds of data you choose.
 
 Send it in the `Authorization` header of every request:
@@ -46,9 +46,10 @@ Looma keeps no copy of a token that anyone can read. If you lose one, create ano
 
 A revoked token stops working at once. If a token leaks, revoke it first and replace it after.
 
-## Pause or stop everything
+## Turn off or delete the integration
 
-Both are under **Connection** on the integration's page.
+Turn off **Integration on** at the top of the integration's page to refuse every request and stop its
+webhooks for a while. Its tokens, webhooks and settings are kept, and work again when you turn it on.
 
-**Pause** on the integration's page refuses every request and stops its webhooks until you resume it.
-**Revoke integration** does it for good.
+**Delete integration**, under **Connection**, stops them for good. See
+[Turn off or delete an integration](/integrations/turn-off-or-delete-an-integration/).

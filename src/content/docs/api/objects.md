@@ -109,7 +109,7 @@ A conversation with a customer, on any channel.
   The integration the conversation came through.
 - **`externalId`** `String`
 
-  The id a custom integration sent it with. Null for any other conversation.
+  The id an API integration sent it with. Null for any other conversation.
 - **`assigneeId`** `ID`
 
   The member it is assigned to.

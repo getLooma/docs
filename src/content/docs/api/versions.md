@@ -6,7 +6,7 @@ sidebar:
   order: 5
 ---
 
-You choose the version of the API on your custom integration's page. The address and your code's
+You choose the version of the API on your API integration's page. The address and your code's
 requests stay the same, so nothing changes until you decide to switch.
 
 A version is named after the quarter it belongs to, such as `2027-01`. It never loses a field while it

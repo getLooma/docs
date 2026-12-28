@@ -1,20 +1,18 @@
 ---
 title: Manage the chat widget
-description: Admins change the chat widget's allowed origins and appearance, rotate its key, disable it or re-enable it with its saved origins.
+description: Admins change the chat widget's allowed origins and appearance, rotate its key, and turn the chat off and on without touching their site.
 sidebar:
   order: 2
 ---
 
 Admins manage the chat widget from its page: click **Integrations** in the sidebar, then **Chat
-widget** under **Connections**. The **Install and settings** card holds the snippet, the allowed
-origins, **Rotate key** and **Disable chat widget**. While the widget is disabled, it holds the
-allowed origins and **Re-enable chat widget** instead.
+widget** under **Connections**. The switch at the top turns the chat off and on. Below it are the
+snippet, the allowed origins and the other settings.
 
 ## Before you start
 
 - You need the admin role. Other members can open the page, but Looma refuses their changes with
-  "Only an organization admin can change the chat widget." While the widget is disabled, they see
-  only a notice, without the form to re-enable it.
+  "Only an organization admin can change the chat widget."
 
 ## Change the allowed origins
 
@@ -37,7 +35,7 @@ Under **Install snippet**, click **Copy snippet**. It's the same snippet until y
 
 ## Change how the widget looks
 
-While the widget is enabled, the **Appearance** card on its page changes how it looks to your visitors. Only admins see it.
+While the chat is on, **Appearance** on its page changes how it looks to your visitors. Only admins see it.
 
 1. Click **Integrations** in the sidebar, then **Chat widget** under **Connections**.
 2. In **Appearance**, change any of the following:
@@ -62,7 +60,7 @@ To undo every change, click **Reset to Looma's default**. Resetting doesn't chan
 ## Choose what the chat asks first
 
 By default, the chat asks visitors for a name and an email before the first message, and they can
-leave either empty. Admins can change this while the widget is enabled.
+leave either empty. Admins can change this while the chat is on.
 
 1. Click **Integrations** in the sidebar, then **Chat widget** under **Connections**.
 2. Under **Name and email before the chat**, choose one:
@@ -95,26 +93,21 @@ rotate.
 Conversations already in your inbox stay there. It can take up to a minute before the old key
 stops working everywhere.
 
-## Disable the chat widget
+## Turn the chat off and on
 
-Click **Disable chat widget**. The widget then answers no visitor: they can't start a chat or send
-a message. Conversations already in your inbox stay there, and the snippet can stay on your pages.
+Turn off **Chat on** at the top of the page. The chat button leaves your site, and nobody can start a
+chat or send a message. Leave the snippet where it is: the widget keeps its key, its allowed origins
+and its look, and conversations already in your inbox stay there.
 
-A disabled widget stays under **Connections** with a **Disabled** badge. It keeps its key and its
-allowed origins. Its settings page shows the snippet again once you re-enable it.
+To bring the chat back, turn **Chat on** on again. You don't change anything on your site.
 
-## Re-enable the chat widget
+Either way, it can take about a minute to show. While the chat is off, you can't change its settings.
 
-1. Click **Integrations** in the sidebar.
-2. Under **Connections**, click **Chat widget**.
-3. Check the **Allowed origins**. Looma fills in the ones you had, and you can change them.
-4. Click **Re-enable chat widget**. If Looma refuses an origin, it says why under the field.
+If your site opens the chat from its own button instead of Looma's, that button stays, and the chat
+says it's unavailable.
 
-The settings show the snippet, **Rotate key** and **Disable chat widget** again. The widget keeps
-its key, so the snippet already on your pages works again.
-
-Members who aren't admins see only this notice: "The chat widget is disabled: it answers no visitor
-until you re-enable it. It keeps its key, so the snippet already on your sites works again."
+To remove the chat for good, see
+[Turn off or delete an integration](../turn-off-or-delete-an-integration/).
 
 ## Related
 

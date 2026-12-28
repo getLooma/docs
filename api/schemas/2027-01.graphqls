@@ -143,7 +143,7 @@ type Conversation @access(scope: "read_conversations") {
   channel: Channel!
   "The integration the conversation came through."
   integrationId: ID!
-  "The id a custom integration sent it with. Null for any other conversation."
+  "The id an API integration sent it with. Null for any other conversation."
   externalId: String
   "The member it is assigned to."
   assigneeId: ID
@@ -225,7 +225,7 @@ enum Channel {
   INSTAGRAM
   "Text messages."
   PHONE
-  "A custom integration."
+  "An API integration."
   API
   GORGIAS
   DIXA
