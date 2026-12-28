@@ -105,3 +105,4 @@
 /inbox/metaobjects/
 /inbox/search-conversations/
 /inbox/customers/
+/integrations/when-an-integration-stops-working/

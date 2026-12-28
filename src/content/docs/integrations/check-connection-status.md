@@ -43,6 +43,8 @@ If trying again doesn't help, the problem is on Looma's side. The notice then ha
 
 ## What happens next
 
+Looma also emails your admins when a connection stops working. See [When an integration stops working](../when-an-integration-stops-working/).
+
 To stop a connection, see [Turn off or delete an integration](../turn-off-or-delete-an-integration/).
 
 To add a connection, click **Add connector**. For a store, see [Connect your Shopify store](../connect-shopify/).

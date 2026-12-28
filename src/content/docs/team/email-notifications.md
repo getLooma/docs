@@ -28,6 +28,7 @@ about each event under **Email goes to**. Each member then chooses for themselve
 | **Escalating issues**                | An issue suddenly gets far more conversations than usual                                       | All members                       |
 | **SLA targets at risk**              | A conversation is about to miss one of your response-time targets                              | Assignee (admins if unassigned)   |
 | **SLA targets missed**               | A conversation missed one of your response-time targets                                        | Assignee (admins if unassigned)   |
+| **Integration problems**             | A connection stops working and someone has to fix it                                           | Admins only                       |
 | **Issues assigned to me**            | An issue is assigned to you, or to a team you belong to                                        | Only the assignee                 |
 
 Some events have extra rules:
@@ -36,6 +37,8 @@ Some events have extra rules:
   find it under **Settings → Issue alerts**, next to **Conversations before
   a threshold alert**. The member who creates an issue by hand isn't emailed about it.
 - **New customer messages** are described in [Customer waiting emails](#customer-waiting-emails).
+- **Integration problems** are described in
+  [When an integration stops working](../../integrations/when-an-integration-stops-working/).
 - An issue whose status is **Ignored**, or that is muted, sends no email.
 - Looma doesn't email about a conversation or an issue whose latest customer message is more than
   24 hours old, for example when older conversations are imported.
