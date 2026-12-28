@@ -41,6 +41,24 @@ Click a customer in the list, or click their name in a conversation. The page sh
 
 Any member can set or clear a metafield on this page, as in a conversation. Names, emails, phones and metaobjects are read only.
 
+## Delete a customer
+
+Admins can delete a customer from their page. Deleting erases their name, email, phone and metadata, and the messages and files in their conversations.
+
+1. Click **Customers** in the sidebar, then click the customer.
+2. Click **Delete customer**.
+3. Read what the confirmation says goes and what stays, then click **Delete customer** again.
+
+Looma shows "The customer was deleted" and takes you back to the list. You can't undo it.
+
+Ratings, scores, dates and order counts stay in your reports. Conversations stay in your inbox, without their messages, and each one shows "This conversation was redacted". Other organizations that know the same person keep what they hold.
+
+If the customer writes to you again, they appear as a new customer, without the old conversations. When a customer or a store is erased at Shopify's request, Looma erases the orders, refunds and order actions it holds for them too.
+
+:::note
+Only admins see **Delete customer**. Members can't delete a customer.
+:::
+
 ## Whose conversation a chat is
 
 Looma files a chat conversation under a customer only when the visitor proves who they are:
