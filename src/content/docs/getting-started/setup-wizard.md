@@ -76,7 +76,7 @@ How the step chooses what to show:
 
 - The integrations for the channels you chose in step 1 come first. If you chose none, the one
   Looma suggests for your industry comes first, marked **Suggested**.
-- A **Custom integration**, which connects your own systems with the [Looma API](/api/), is always offered.
+- **API**, which connects your own systems with the [Looma API](/api/), is always offered.
 - A card you can't click is an integration that can't be connected at the moment.
 - Integrations you have already connected are listed under **Already connected**.
 - Channels you chose that Looma has no integration for are listed under **Not available yet**.
@@ -187,8 +187,8 @@ are done.
 
 Which steps count:
 
-- **Connect a channel** is done once your organization has connected an integration such as Shopify or a
-  custom integration. The chat widget and inbound email don't count.
+- **Connect a channel** is done once your organization has connected an integration such as Shopify or
+  the API. The chat widget and inbound email don't count.
 - **Turn on AI analysis** is done once AI is in your plan and is on for your organization and for
   at least one integration that brings in conversations. Here the chat widget and email count;
   Linear, Slack notifications and Discord notifications don't. Choosing **Not now** shows the

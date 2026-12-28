@@ -5,18 +5,18 @@ sidebar:
   order: 10
 ---
 
-The **Integrations** page lists your connections, each with one status: **Working**, **Needs attention**, **Setup not finished**, **Paused**, **Turned off** or **Disconnected**. When something needs your team, the connection says what and links to where you fix it.
+The **Integrations** page lists your connections, each with one status: **Working**, **Needs attention**, **Setup not finished** or **Turned off**. When something needs your team, the connection says what and links to where you fix it.
 
 ## Read a connection
 
 Each connection shows:
 
 - the connector's name, such as Shopify, Slack or Support inbox;
-- the account under it: the store's domain, the name of your Slack, the name of a custom integration, or the address your team uses for the Support inbox;
+- the account under it: the store's domain, the name of your Slack, the name you gave an API integration, or the address your team uses for the Support inbox;
 - its status, and when something last arrived;
 - a sentence and a link, when something needs your team.
 
-Connections that need attention come first, then those whose setup isn't finished, then the others, and **Disconnected** connections last. The order doesn't change while the page is open. Reload the page to see the new order.
+Connections that need attention come first, then those whose setup isn't finished, then the others. The order doesn't change while the page is open. Reload the page to see the new order.
 
 ## What each status means
 
@@ -25,9 +25,7 @@ Connections that need attention come first, then those whose setup isn't finishe
 | **Working**            | The connection is set up and Looma receives from it.                                  |
 | **Needs attention**    | Looma lost its access, or couldn't read something. Follow the link on the connection. |
 | **Setup not finished** | A required step is left. Click **Finish setup** to continue where you stopped.        |
-| **Paused**             | An admin paused a custom integration. It refuses requests until they resume it.       |
-| **Turned off**         | You turned off the chat widget. It stays listed so you can turn it on again.          |
-| **Disconnected**       | The connection was removed.                                                           |
+| **Turned off**         | An admin turned off the chat widget or an API integration, and can turn it on again.  |
 
 A connection that has an open customer data request shows **Data request**.
 
@@ -44,5 +42,7 @@ You don't need to change anything in Shopify. When Looma has read the updates, t
 If trying again doesn't help, the problem is on Looma's side. The notice then has a button to reach [Looma's support](../../getting-started/get-help-from-looma/). If an update is a privacy request about a customer's data, the notice says so, because such requests have a legal deadline.
 
 ## What happens next
+
+To stop a connection, see [Turn off or delete an integration](../turn-off-or-delete-an-integration/).
 
 To add a connection, click **Add connector**. For a store, see [Connect your Shopify store](../connect-shopify/).

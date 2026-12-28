@@ -11,7 +11,7 @@ a signed `POST` request to an address you choose. It holds ids and statuses, and
 
 ## Add a webhook
 
-1. Click **Integrations**, then open your custom integration.
+1. Click **Integrations**, then open your API integration.
 2. Under **Webhooks**, click **Add webhook**.
 3. Type your address. It starts with `https://` and is open to the internet.
 4. Choose the events to receive, and save.

@@ -88,3 +88,4 @@
 /inbox/companies/
 /inbox/custom-fields/
 /inbox/spam-and-blocked-senders/
+/integrations/turn-off-or-delete-an-integration/
