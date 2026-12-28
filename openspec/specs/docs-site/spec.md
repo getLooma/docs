@@ -27,9 +27,10 @@ and no secret.
 ### Requirement: Pages follow the information architecture
 
 Every page SHALL live under one of the top-level section directories `getting-started/`,
-`inbox/`, `issues/`, `ai/`, `integrations/`, `team/`, `privacy/`, `faq/` or `changelog/` in
+`inbox/`, `issues/`, `ai/`, `integrations/`, `api/`, `team/`, `privacy/`, `faq/` or `changelog/` in
 `src/content/docs/`, except the home page `index.mdx`. Integration pages SHALL live one directory
-per provider under `integrations/` (for example `integrations/shopify/`). A section SHALL appear in
+per provider under `integrations/` (for example `integrations/shopify/`). The API reference SHALL live under
+`api/queries/` and `api/mutations/`, with groups of their own in the sidebar. A section SHALL appear in
 the sidebar only once it holds at least one page.
 
 #### Scenario: A page in an unknown section fails the check
