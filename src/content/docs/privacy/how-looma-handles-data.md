@@ -54,6 +54,10 @@ conversations starts with AI on, and an admin can turn it off.
 
 See [Turn AI on or off](../../ai/turn-ai-on-or-off/).
 
+## When you delete a customer
+
+Admins can delete a customer. Looma erases their contact details and the files in their conversations. It removes personal details from their messages and keeps the messages without them. It deletes the original text within 24 hours, and deletes the messages instead when AI is off. See [Delete a customer](../../inbox/customers/#delete-a-customer).
+
 ## Page performance
 
 To measure how fast the Looma app loads and responds, your browser sends Looma a few measurements
