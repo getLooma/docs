@@ -51,9 +51,9 @@ Admins can delete a customer from their page. Deleting erases their name, email,
 
 Looma shows "The customer was deleted" and takes you back to the list. You can't undo it.
 
-Ratings, scores, dates and order counts stay in your reports. Conversations stay in your inbox, without their messages, and a deleted conversation shows "This conversation was redacted". Other organizations that know the same person keep what they hold.
+Ratings, scores, dates and order counts stay in your reports. Conversations stay in your inbox, without their messages, and each one shows "This conversation was redacted". Other organizations that know the same person keep what they hold.
 
-If the customer writes to you again, they appear as a new customer, without the old conversations. When a customer or a store is erased at Shopify's request, Looma now erases the orders, refunds and order actions it holds for them too.
+If the customer writes to you again, they appear as a new customer, without the old conversations. When a customer or a store is erased at Shopify's request, Looma erases the orders, refunds and order actions it holds for them too.
 
 :::note
 Only admins see **Delete customer**. Members can't delete a customer.
