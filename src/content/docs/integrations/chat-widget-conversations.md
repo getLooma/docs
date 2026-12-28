@@ -37,8 +37,10 @@ Each chat is a conversation in your inbox. To see only chats, filter the inbox b
 choose **Chat widget**.
 
 The visitor becomes a customer named with the name they typed. A visitor who gave no name shows as
-"Unknown visitor". Looma doesn't verify the email address a visitor types, so it never links a chat
-to an existing customer who has that address, even when it's the same person. Each visitor is a customer of their own.
+"Unknown visitor". Typing an email address proves nothing, so a chat isn't filed under the
+customer who has that address. It appears on that customer's page marked **Email not confirmed** until the
+visitor signs in or confirms a code. See
+[Whose conversation a chat is](../../inbox/customers/#whose-conversation-a-chat-is).
 
 After writing to you, a visitor can add a name or an email they skipped. You see it in the conversation
 without waiting for another message; reload the page if it's already open.
@@ -71,5 +73,6 @@ snippet, visitors can't send messages. Conversations already in your inbox stay 
 ## Related
 
 - [Add the chat widget to your website](../add-the-chat-widget/)
+- [Find a customer and their conversations](../../inbox/customers/)
 - [Filter the inbox](../../inbox/filter-the-inbox/)
 - [Set a conversation's status, assignee and priority](../../inbox/conversation-settings/)
