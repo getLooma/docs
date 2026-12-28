@@ -30,8 +30,7 @@ filter; **Status** keeps the value you chose.
 | **AI answers**           | Conversations by whether the AI answered them                                         |
 | **Breaching soon**       | Conversations with an SLA target that is at risk and not missed yet                   |
 | **Safety concerns only** | Conversations flagged with a safety concern                                           |
-| **Company**              | Conversations of the customers in one [company](../companies/)                        |
-| **Field**                | Conversations by up to three fields or customer properties                            |
+| **Metadata**             | Conversations by up to three fields, metafields or metaobject fields                  |
 | **Issue** (chip only)    | Conversations in one issue, set from the issue's page                                 |
 
 Filters combine: a conversation shows only when it matches every filter you set. When nothing
@@ -78,15 +77,17 @@ Members set a conversation's priority, from 1 to 25, on the
 [conversation page](../conversation-settings/), and a [macro](../macros/#apply-a-macros-actions)
 can set it when a reply is sent. Its status and assignee are set the same ways.
 
-## Filter by fields and companies
+## Filter by metadata
 
-**Fields and companies** shows in the panel once your organization has a
-[field, a property](../custom-fields/) or a [company](../companies/).
+**Metadata** shows in the panel once your organization has a [conversation field](../custom-fields/), a
+[metafield](../metafields/) or a [metaobject](../metaobjects/).
 
-- **Company:** search by name or domain, and choose one.
-- **Field:** choose a field or a customer property, a **Condition** such as **is** or **is at least**,
-  and a **Value**. Then click **Add condition**. You can add up to three, and a conversation has to
-  meet all of them.
+1. Under **Field**, choose what to filter by. A metaobject's fields are named after it, such as **Team →
+   Tier**.
+2. Choose a **Condition**, such as **is** or **is at least**, and enter the **Value**.
+3. Click **Add condition**.
+
+You can add up to three, and a conversation has to meet all of them.
 
 ## See the conversations of an issue
 

@@ -20,15 +20,17 @@ by hand before sending. The name in bold is the variable's button in the macro e
 | **Agent name** `{{agent.name}}`                   | The name of the member inserting the macro                |
 | **Agent first name** `{{agent.first_name}}`       | The first word of that member's name                      |
 | **Organization name** `{{organization.name}}`     | Your organization's name                                  |
-| **Company name** `{{company.name}}`               | The [company](../companies/) the customer is in           |
 
-## Fields and properties
+## Metadata
 
-A macro can also use your own [conversation fields and customer properties](../custom-fields/). Type
-the placeholder in the reply, with the key shown in **Settings → Fields and companies**:
+A macro can also use your own metadata. Type the placeholder in the reply, with the key shown in
+**Settings → Metadata**:
 
-- `{{conversation.field.order_size}}` for the conversation field with the key `order_size`;
-- `{{customer.property.plan}}` for the customer property with the key `plan`.
+- `{{conversation.field.order_size}}` for the [conversation field](../custom-fields/) with the key
+  `order_size`;
+- `{{customer.metafield.plan}}` for the [metafield](../metafields/) with the key `plan`;
+- `{{customer.metafield.team.tier}}` for the field `tier` of the customer's `team`, a
+  [metaobject](../metaobjects/).
 
 ## Where the values come from
 

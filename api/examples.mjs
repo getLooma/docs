@@ -9,6 +9,8 @@ const ids = {
   integration: '01979c31-2a90-7d06-94be-c7e15f8a3b60',
   tag: '01979c35-7bb1-7f48-8a19-6e02d4c9f583',
   customer: 'cus_8KqT2mVx4RbNzL7wYcJ5hE',
+  plan: 'mfd_01979c3a4d187c52a0e69b37f15c8d24',
+  team: 'mod_01979c3b6e2f7a91b8d40c5ea7236f18',
   job: '0197a1e4-7d02-7a6c-9e35-b1f40c8d2a97',
 };
 const cursor = 'eyJ1IjoiMjAyNy0wMS0xNVQxMjowNDowMFoifQ';
@@ -26,7 +28,37 @@ const tag = { id: ids.tag, name: 'Damaged', color: 'red' };
 const customer = {
   id: ids.customer,
   identities: [{ channel: 'EMAIL', externalId: 'customer-123' }],
-  properties: [{ key: 'plan', value: 'gold' }],
+  metafields: [
+    { key: 'plan', value: 'gold', metaobject: null },
+    {
+      key: 'team',
+      value: 't-9',
+      metaobject: {
+        externalId: 't-9',
+        definitionKey: 'team',
+        fields: [
+          { key: 'name', value: 'Red squad' },
+          { key: 'tier', value: 'Gold' },
+        ],
+      },
+    },
+  ],
+};
+const planDefinition = {
+  id: ids.plan,
+  key: 'plan',
+  name: 'Plan',
+  type: 'DROPDOWN',
+  options: ['free', 'gold'],
+};
+const teamDefinition = {
+  id: ids.team,
+  key: 'team',
+  name: 'Team',
+  fields: [
+    { key: 'name', name: 'Name', type: 'TEXT' },
+    { key: 'tier', name: 'Tier', type: 'TEXT' },
+  ],
 };
 const issue = {
   id: ids.issue,
@@ -94,6 +126,9 @@ export const data = {
   job,
   tags: { nodes: [tag], pageInfo: lastPage },
   members: { nodes: [member], pageInfo: lastPage },
+  metafieldDefinitions: [planDefinition],
+  metaobjectDefinitions: [teamDefinition],
+  metaobjects: { nodes: [customer.metafields[1].metaobject], pageInfo: lastPage },
 };
 
 /**
@@ -158,7 +193,7 @@ export const examples = {
   },
   customer: {
     description:
-      'Read one customer: how each integration knows them, and the values of your customer properties.',
+      'Read one customer: how each integration knows them, and their metafields, with the metaobjects they link to.',
     query: `query Customer($id: ID!) {
   customer(id: $id) {
     id
@@ -166,9 +201,15 @@ export const examples = {
       channel
       externalId
     }
-    properties {
+    metafields {
       key
       value
+      metaobject {
+        fields {
+          key
+          value
+        }
+      }
     }
   }
 }`,
@@ -342,12 +383,82 @@ export const examples = {
       userErrors: [],
     },
   },
-  customerPropertiesSet: {
+  metafieldDefinitions: {
     description:
-      "Set the values of a customer's properties. Properties you leave out keep the value they have.",
-    query: `mutation SetPlan($input: CustomerPropertiesSetInput!) {
-  customerPropertiesSet(input: $input) {
-    keysSet
+      "List your organization's metafield definitions with their ids, keys, types and allowed values.",
+    query: `query MetafieldDefinitions {
+  metafieldDefinitions {
+    id
+    key
+    name
+    type
+    options
+  }
+}`,
+  },
+  metaobjectDefinitions: {
+    description: "List your organization's metaobject definitions with their ids, keys and fields.",
+    query: `query MetaobjectDefinitions {
+  metaobjectDefinitions {
+    id
+    key
+    name
+    fields {
+      key
+      name
+      type
+    }
+  }
+}`,
+  },
+  metaobjects: {
+    description:
+      'List the metaobjects of one definition page by page, or find one by the id from your own system.',
+    query: `query Teams {
+  metaobjects(definitionKey: "team", first: 50) {
+    nodes {
+      externalId
+      fields {
+        key
+        value
+      }
+    }
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+  }
+}`,
+  },
+  metafieldsSet: {
+    description:
+      'Set up to 25 metafields on customers Looma knows, all or none of them. The ones you leave out keep their value.',
+    notes:
+      "To link a customer to a metaobject, set the metafield with the definition's key to the metaobject's `externalId`.",
+    query: `mutation SetPlan($input: MetafieldsSetInput!) {
+  metafieldsSet(input: $input) {
+    metafields {
+      ownerId
+      key
+    }
+    userErrors {
+      field
+      message
+    }
+  }
+}`,
+    variables: { input: { metafields: [{ ownerId: ids.customer, key: 'plan', value: 'gold' }] } },
+    result: { metafields: [{ ownerId: ids.customer, key: 'plan' }], userErrors: [] },
+  },
+  metafieldDefinitionCreate: {
+    description:
+      'Define a metafield, so that it has a type and your team can use it in SLA targets, rules, filters and macros.',
+    query: `mutation DefinePlan($input: MetafieldDefinitionCreateInput!) {
+  metafieldDefinitionCreate(input: $input) {
+    metafieldDefinition {
+      id
+      key
+    }
     userErrors {
       field
       message
@@ -355,9 +466,154 @@ export const examples = {
   }
 }`,
     variables: {
-      input: { customerId: ids.customer, properties: [{ key: 'plan', value: 'gold' }] },
+      input: { key: 'plan', name: 'Plan', type: 'DROPDOWN', options: ['free', 'gold'] },
     },
-    result: { keysSet: ['plan'], userErrors: [] },
+    result: { metafieldDefinition: planDefinition, userErrors: [] },
+  },
+  metafieldDefinitionUpdate: {
+    description:
+      "Change a metafield definition's name, description or allowed values. What you leave out stays as it is.",
+    query: `mutation AddPlan($input: MetafieldDefinitionUpdateInput!) {
+  metafieldDefinitionUpdate(input: $input) {
+    metafieldDefinition {
+      id
+      options
+    }
+    userErrors {
+      field
+      message
+    }
+  }
+}`,
+    variables: { input: { id: ids.plan, options: ['free', 'gold', 'platinum'] } },
+    result: {
+      metafieldDefinition: { ...planDefinition, options: ['free', 'gold', 'platinum'] },
+      userErrors: [],
+    },
+  },
+  metafieldDefinitionDelete: {
+    description:
+      "Delete a metafield definition that nothing uses, and keep your customers' values as text or delete them too.",
+    query: `mutation DeletePlan($input: MetafieldDefinitionDeleteInput!) {
+  metafieldDefinitionDelete(input: $input) {
+    deletedId
+    userErrors {
+      field
+      message
+    }
+  }
+}`,
+    variables: { input: { id: ids.plan, deleteValues: false } },
+    result: { deletedId: ids.plan, userErrors: [] },
+  },
+  metaobjectDefinitionCreate: {
+    description:
+      'Define a metaobject, something several customers share, and the fields your team can use.',
+    query: `mutation DefineTeam($input: MetaobjectDefinitionCreateInput!) {
+  metaobjectDefinitionCreate(input: $input) {
+    metaobjectDefinition {
+      id
+      key
+    }
+    userErrors {
+      field
+      message
+    }
+  }
+}`,
+    variables: {
+      input: {
+        key: 'team',
+        name: 'Team',
+        fields: [
+          { key: 'name', name: 'Name', type: 'TEXT' },
+          { key: 'tier', name: 'Tier', type: 'TEXT' },
+        ],
+      },
+    },
+    result: { metaobjectDefinition: teamDefinition, userErrors: [] },
+  },
+  metaobjectDefinitionUpdate: {
+    description:
+      'Rename a metaobject definition, or add, change and delete its fields. What you leave out stays as it is.',
+    query: `mutation AddRegion($input: MetaobjectDefinitionUpdateInput!) {
+  metaobjectDefinitionUpdate(input: $input) {
+    metaobjectDefinition {
+      id
+      name
+    }
+    userErrors {
+      field
+      message
+    }
+  }
+}`,
+    variables: {
+      input: { id: ids.team, fieldsCreate: [{ key: 'region', name: 'Region', type: 'TEXT' }] },
+    },
+    result: { metaobjectDefinition: teamDefinition, userErrors: [] },
+  },
+  metaobjectDefinitionDelete: {
+    description:
+      'Delete a metaobject definition that nothing uses, with all its metaobjects and their links to customers.',
+    query: `mutation DeleteTeam($input: MetaobjectDefinitionDeleteInput!) {
+  metaobjectDefinitionDelete(input: $input) {
+    deletedId
+    userErrors {
+      field
+      message
+    }
+  }
+}`,
+    variables: { input: { id: ids.team } },
+    result: { deletedId: ids.team, userErrors: [] },
+  },
+  metaobjectsUpsert: {
+    description:
+      'Add up to 250 metaobjects from your own system, or update the ones you already sent, all or none of them.',
+    notes:
+      'A new value counts for every customer linked to the metaobject, so their open conversations may get another SLA policy.',
+    query: `mutation SendTeams($input: MetaobjectsUpsertInput!) {
+  metaobjectsUpsert(input: $input) {
+    metaobjects {
+      externalId
+    }
+    userErrors {
+      field
+      message
+    }
+  }
+}`,
+    variables: {
+      input: {
+        definitionKey: 'team',
+        metaobjects: [
+          {
+            externalId: 't-9',
+            fields: [
+              { key: 'name', value: 'Red squad' },
+              { key: 'tier', value: 'Gold' },
+            ],
+          },
+        ],
+      },
+    },
+    result: { metaobjects: [{ externalId: 't-9', definitionKey: 'team' }], userErrors: [] },
+  },
+  metaobjectDelete: {
+    description:
+      'Delete one metaobject and its links to customers. The customers and their conversations stay.',
+    query: `mutation DeleteTeamRecord($input: MetaobjectDeleteInput!) {
+  metaobjectDelete(input: $input) {
+    deletedExternalId
+    userErrors {
+      field
+      message
+    }
+  }
+}`,
+    variables: { input: { definitionKey: 'team', externalId: 't-9' } },
+    result: { deletedExternalId: 't-9', userErrors: [] },
   },
   customersUpsert: {
     description:

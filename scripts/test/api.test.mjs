@@ -33,7 +33,7 @@ describe('the reference', () => {
   it('has a page for every query and mutation, and one for each kind of type', () => {
     expect(Object.keys(pages)).toContain('api/queries/conversations.mdx');
     expect(Object.keys(pages)).toContain('api/mutations/conversation-tags-set.mdx');
-    expect(Object.keys(pages)).toHaveLength(15 + 3);
+    expect(Object.keys(pages)).toHaveLength(26 + 3);
   });
 
   it('says what an operation needs, takes and costs', () => {

@@ -1,8 +1,8 @@
 ---
-title: "customerPropertiesSet"
-description: "Set the values of a customer's properties. Properties you leave out keep the value they have."
+title: "metafieldsSet"
+description: "Set up to 25 metafields on customers Looma knows, all or none of them. The ones you leave out keep their value."
 sidebar:
-  order: 203
+  order: 209
 tableOfContents: false
 ---
 
@@ -12,7 +12,7 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 
 <div class="api-text">
 
-Sets a customer's properties. Properties you don't name keep their value.
+Sets customers' metafields, up to 25 at once, all or none of them. Metafields you don't name keep their value.
 
 <div class="api-facts">
 
@@ -21,14 +21,15 @@ Sets a customer's properties. Properties you don't name keep their value.
 
 </div>
 
+To link a customer to a metaobject, set the metafield with the definition's key to the metaobject's `externalId`.
+
 ## Input
 
 <div class="api-fields">
 
-- **`customerId`** `ID!` _Required_
+- **`metafields`** [`[CustomerMetafieldInput!]!`](/api/inputs/#customermetafieldinput) _Required_
 
-  Starts with `cus_`.
-- **`properties`** [`[FieldValueInput!]!`](/api/inputs/#fieldvalueinput) _Required_
+  From 1 to 25.
 
 </div>
 
@@ -36,12 +37,12 @@ Sets a customer's properties. Properties you don't name keep their value.
 
 <div class="api-fields">
 
-- **`keysSet`** `[String!]`
+- **`metafields`** [`[MetafieldSet!]`](/api/objects/#metafieldset)
 
-  The keys that were set, or null when `userErrors` says why nothing changed.
+  What was set, in the order you sent it, or null when `userErrors` says why nothing changed.
 - **`userErrors`** [`[UserError!]!`](/api/objects/#usererror)
 
-  Empty when the properties were set.
+  Empty when every metafield was set.
 
 </div>
 
@@ -56,9 +57,12 @@ Sets a customer's properties. Properties you don't name keep their value.
 <TabItem label="GraphQL">
 
 ```graphql
-mutation SetPlan($input: CustomerPropertiesSetInput!) {
-  customerPropertiesSet(input: $input) {
-    keysSet
+mutation SetPlan($input: MetafieldsSetInput!) {
+  metafieldsSet(input: $input) {
+    metafields {
+      ownerId
+      key
+    }
     userErrors {
       field
       message
@@ -70,9 +74,9 @@ mutation SetPlan($input: CustomerPropertiesSetInput!) {
 ```json title="Variables"
 {
   "input": {
-    "customerId": "cus_8KqT2mVx4RbNzL7wYcJ5hE",
-    "properties": [
+    "metafields": [
       {
+        "ownerId": "cus_8KqT2mVx4RbNzL7wYcJ5hE",
         "key": "plan",
         "value": "gold"
       }
@@ -91,12 +95,12 @@ curl https://api.getlooma.io/graphql \
   -H "Content-Type: application/json" \
   --data @- <<'JSON'
 {
-  "query": "mutation SetPlan($input: CustomerPropertiesSetInput!) { customerPropertiesSet(input: $input) { keysSet userErrors { field message } } }",
+  "query": "mutation SetPlan($input: MetafieldsSetInput!) { metafieldsSet(input: $input) { metafields { ownerId key } userErrors { field message } } }",
   "variables": {
     "input": {
-      "customerId": "cus_8KqT2mVx4RbNzL7wYcJ5hE",
-      "properties": [
+      "metafields": [
         {
+          "ownerId": "cus_8KqT2mVx4RbNzL7wYcJ5hE",
           "key": "plan",
           "value": "gold"
         }
@@ -119,9 +123,12 @@ const response = await fetch('https://api.getlooma.io/graphql', {
     'Content-Type': 'application/json',
   },
   body: JSON.stringify({
-    query: `mutation SetPlan($input: CustomerPropertiesSetInput!) {
-      customerPropertiesSet(input: $input) {
-        keysSet
+    query: `mutation SetPlan($input: MetafieldsSetInput!) {
+      metafieldsSet(input: $input) {
+        metafields {
+          ownerId
+          key
+        }
         userErrors {
           field
           message
@@ -130,9 +137,9 @@ const response = await fetch('https://api.getlooma.io/graphql', {
     }`,
     variables: {
       "input": {
-        "customerId": "cus_8KqT2mVx4RbNzL7wYcJ5hE",
-        "properties": [
+        "metafields": [
           {
+            "ownerId": "cus_8KqT2mVx4RbNzL7wYcJ5hE",
             "key": "plan",
             "value": "gold"
           }
@@ -153,9 +160,12 @@ import os
 import requests
 
 query = """
-mutation SetPlan($input: CustomerPropertiesSetInput!) {
-  customerPropertiesSet(input: $input) {
-    keysSet
+mutation SetPlan($input: MetafieldsSetInput!) {
+  metafieldsSet(input: $input) {
+    metafields {
+      ownerId
+      key
+    }
     userErrors {
       field
       message
@@ -165,9 +175,9 @@ mutation SetPlan($input: CustomerPropertiesSetInput!) {
 """
 variables = {
   "input": {
-    "customerId": "cus_8KqT2mVx4RbNzL7wYcJ5hE",
-    "properties": [
+    "metafields": [
       {
+        "ownerId": "cus_8KqT2mVx4RbNzL7wYcJ5hE",
         "key": "plan",
         "value": "gold"
       }
@@ -192,12 +202,12 @@ answer = response.json()
 
 ```go
 body := strings.NewReader(`{
-  "query": "mutation SetPlan($input: CustomerPropertiesSetInput!) { customerPropertiesSet(input: $input) { keysSet userErrors { field message } } }",
+  "query": "mutation SetPlan($input: MetafieldsSetInput!) { metafieldsSet(input: $input) { metafields { ownerId key } userErrors { field message } } }",
   "variables": {
     "input": {
-      "customerId": "cus_8KqT2mVx4RbNzL7wYcJ5hE",
-      "properties": [
+      "metafields": [
         {
+          "ownerId": "cus_8KqT2mVx4RbNzL7wYcJ5hE",
           "key": "plan",
           "value": "gold"
         }
@@ -229,9 +239,12 @@ The answer. This request costs 10 points.
 ```json
 {
   "data": {
-    "customerPropertiesSet": {
-      "keysSet": [
-        "plan"
+    "metafieldsSet": {
+      "metafields": [
+        {
+          "ownerId": "cus_8KqT2mVx4RbNzL7wYcJ5hE",
+          "key": "plan"
+        }
       ],
       "userErrors": []
     }

@@ -89,3 +89,17 @@
 /inbox/custom-fields/
 /inbox/spam-and-blocked-senders/
 /integrations/turn-off-or-delete-an-integration/
+/api/mutations/metafield-definition-create/
+/api/mutations/metafield-definition-delete/
+/api/mutations/metafield-definition-update/
+/api/mutations/metafields-set/
+/api/mutations/metaobject-definition-create/
+/api/mutations/metaobject-definition-delete/
+/api/mutations/metaobject-definition-update/
+/api/mutations/metaobject-delete/
+/api/mutations/metaobjects-upsert/
+/api/queries/metafield-definitions/
+/api/queries/metaobject-definitions/
+/api/queries/metaobjects/
+/inbox/metafields/
+/inbox/metaobjects/

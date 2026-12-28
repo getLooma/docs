@@ -19,7 +19,7 @@ Authorization: Bearer looma_sk_...
 | Access        | Read                                                                             | Read and write                                                      |
 | ------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
 | Conversations | Conversations, messages, tags and analyses, with the name of who wrote a message | Also reply, add notes, and change a conversation's details and tags |
-| Customers     | A customer's id, properties and how each integration knows them                  | Also set customer properties                                        |
+| Customers     | A customer's id, metafields and metaobjects, and how each integration knows them | Also send customers, and set or define metafields and metaobjects   |
 | Issues        | Issues and their status                                                          | Also change an issue's status and owner                             |
 | Members       | The names, email addresses and roles of your team                                | Not available                                                       |
 
