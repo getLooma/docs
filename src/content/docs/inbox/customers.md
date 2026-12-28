@@ -55,7 +55,9 @@ Ratings, scores, dates and order counts stay in your reports. Conversations stay
 
 Looma uses AI to take personal details, such as names, email addresses and phone numbers, out of the messages. Within a day the messages come back with those details removed, and the conversation shows "Personal details were removed from this conversation." Until then, and whenever the messages are deleted instead, the conversation shows "The messages in this conversation were deleted."
 
-Looma deletes the messages instead of cleaning them when AI is off for the conversation's integration, or when it can't remove every personal detail. The original text is deleted within 24 hours in every case.
+Looma deletes the messages instead of cleaning them when AI is off for the conversation's integration, or when the cleaning fails. The original text is deleted within 24 hours in every case.
+
+AI can miss a detail, so the conversation is also disconnected from the customer.
 
 Other organizations that know the same person keep what they hold.
 
