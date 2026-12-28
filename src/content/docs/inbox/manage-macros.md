@@ -47,12 +47,13 @@ then click **Create macro**. Nothing is created until you click it.
 Under **When sent**, a macro can change the conversation when an agent sends a reply with it.
 Each action is **Leave as is** until you choose a value.
 
-| Action           | Choices                                                                   |
-| ---------------- | ------------------------------------------------------------------------- |
-| **Set status**   | **Open**, **Pending**, **Resolved** or **Closed**                         |
-| **Set priority** | **1 (most urgent)** to **25**                                             |
-| **Assign**       | **The member who sends**, **Nobody (unassign)**, or a member you name     |
-| **Add tags**     | Up to 10 of your organization's [tags](../tags/); they never remove a tag |
+| Action           | Choices                                                                      |
+| ---------------- | ---------------------------------------------------------------------------- |
+| **Set status**   | **Open**, **Pending**, **Resolved** or **Closed**                            |
+| **Set priority** | **1 (most urgent)** to **25**                                                |
+| **Assign**       | **The member who sends**, **Nobody (unassign)**, or a member you name        |
+| **Add tags**     | Up to 10 of your organization's [tags](../tags/); they never remove a tag    |
+| **Set fields**   | Values for your [conversation fields](../custom-fields/), once you have some |
 
 Actions change only the conversation the reply is sent in. They apply when the agent leaves
 **Apply actions** ticked, and a macro's actions need no more rights than making the same changes

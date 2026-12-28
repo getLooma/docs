@@ -53,6 +53,12 @@ To see only the conversations with a target at risk that isn't missed yet, check
 soon** in the [inbox filters](../../inbox/filter-the-inbox/). A
 [saved view](../../inbox/saved-views/) keeps this filter like any other.
 
+## See why a conversation has its SLA
+
+Open the conversation. The **SLA** card shows the policy it got, each target with the time it is due,
+and whether it is met, missed or paused. When customer data decided the policy, the card says so, such
+as "Because Plan is Enterprise".
+
 ## Who gets the alerts
 
 Looma raises each alert once per conversation and target: one when the target is at risk, and one

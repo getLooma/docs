@@ -1,11 +1,11 @@
 ---
 title: Macro variables
-description: The nine variables a macro can use, such as the customer's first name or latest order total, and where Looma finds each value.
+description: The variables a macro can use, such as the customer's first name or latest order total, and where Looma finds each value.
 sidebar:
   order: 10
 ---
 
-A macro can use nine variables. Looma fills each one in from your organization's own data when an
+A macro can use the variables below. Looma fills each one in from your organization's own data when an
 agent inserts the macro, and keeps the placeholder when it has no value, so the agent fills it in
 by hand before sending. The name in bold is the variable's button in the macro editor.
 
@@ -20,6 +20,15 @@ by hand before sending. The name in bold is the variable's button in the macro e
 | **Agent name** `{{agent.name}}`                   | The name of the member inserting the macro                |
 | **Agent first name** `{{agent.first_name}}`       | The first word of that member's name                      |
 | **Organization name** `{{organization.name}}`     | Your organization's name                                  |
+| **Company name** `{{company.name}}`               | The [company](../companies/) the customer is in           |
+
+## Fields and properties
+
+A macro can also use your own [conversation fields and customer properties](../custom-fields/). Type
+the placeholder in the reply, with the key shown in **Settings → Fields and companies**:
+
+- `{{conversation.field.order_size}}` for the conversation field with the key `order_size`;
+- `{{customer.property.plan}}` for the customer property with the key `plan`.
 
 ## Where the values come from
 

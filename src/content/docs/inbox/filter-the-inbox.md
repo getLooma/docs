@@ -30,6 +30,8 @@ filter; **Status** keeps the value you chose.
 | **AI answers**           | Conversations by whether the AI answered them                                         |
 | **Breaching soon**       | Conversations with an SLA target that is at risk and not missed yet                   |
 | **Safety concerns only** | Conversations flagged with a safety concern                                           |
+| **Company**              | Conversations of the customers in one [company](../companies/)                        |
+| **Field**                | Conversations by up to three fields or customer properties                            |
 | **Issue** (chip only)    | Conversations in one issue, set from the issue's page                                 |
 
 Filters combine: a conversation shows only when it matches every filter you set. When nothing
@@ -73,6 +75,16 @@ Choose **1 (most urgent)**, **1 to 3**, **1 to 5**, **1 to 10**, **1 to 15** or 
 Members set a conversation's priority, from 1 to 25, on the
 [conversation page](../conversation-settings/), and a [macro](../macros/#apply-a-macros-actions)
 can set it when a reply is sent. Its status and assignee are set the same ways.
+
+## Filter by fields and companies
+
+**Fields and companies** shows in the panel once your organization has a
+[field, a property](../custom-fields/) or a [company](../companies/).
+
+- **Company:** search by name or domain, and choose one.
+- **Field:** choose a field or a customer property, a **Condition** such as **is** or **is at least**,
+  and a **Value**. Then click **Add condition**. You can add up to three, and a conversation has to
+  meet all of them.
 
 ## See the conversations of an issue
 

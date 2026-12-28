@@ -1,6 +1,6 @@
 ---
 title: Set SLA targets and business hours
-description: Admins set first response and resolution targets by priority, channel or tag in Settings, counted in the organization's business hours.
+description: Admins set first response and resolution targets by customer data, priority, channel or tag, counted in the organization's business hours.
 sidebar:
   order: 2
 ---
@@ -53,40 +53,57 @@ A policy says which conversations it covers and how long the team has.
 
 1. Under **Policies**, click **New policy**.
 2. Enter a **Name** of up to 80 characters, such as "Urgent".
-3. Optionally narrow the policy with a **Priority**, a **Channel** or a **Tag**. Leave **Any
-   priority**, **Any channel** and **Any tag** to cover every conversation.
-4. Enter **First response (minutes)**, **Resolution (minutes)** or both. Each is from 1 to
-   525,600 minutes of business time.
+3. Optionally narrow the policy with **Customer data**, a **Priority**, a **Channel** or a **Tag**.
+   Leave them all on **Any** to cover every conversation.
+4. Enter **First reply within**, **Resolved within** or both, in **minutes** or **hours** of business
+   time. Each is at most 8,760 hours.
 5. Click **Create policy**.
 
 An organization has at most 50 policies.
+
+## Choose targets by customer data
+
+Give some customers faster targets, for example by their plan or membership tier. The policy reads a
+[customer property](../../inbox/custom-fields/) that your team or your own systems fill in.
+
+1. In the policy, choose the property under **Customer data**. If you have none yet, click **Add a
+   customer property**.
+2. Choose how to compare it. The choices depend on the property's type:
+   - text or dropdown: **is one of**, with up to 20 values, or **has a value**;
+   - number: **is at least**, **is at most** or **has a value**;
+   - date: **is on or after**, **is on or before** or **has a value**.
+3. Enter or choose the value, and finish the policy as usual.
+
+When a customer's value changes, their open conversations move to the policy that fits now, within
+about a minute. Targets not yet met or missed start again from that moment. If no policy fits
+anymore, the conversation keeps the targets it has.
 
 ## Put the policies in order
 
 When a conversation arrives, Looma goes down the list and applies the first policy whose
 conditions all hold. Put the most specific policies first, and a policy with no condition last
-as the catch-all. Use **Up** and **Down** to move a policy.
+as the catch-all. To move a policy, open its menu and choose **Move up** or **Move down**.
 
 For example, with these policies in this order:
 
-| Policy   | Condition            | First response | Resolution |
-| -------- | -------------------- | -------------- | ---------- |
-| Urgent   | Priority 1           | 30 min         | 240 min    |
-| Chat     | Channel: chat widget | 60 min         | none       |
-| Everyone | None                 | 480 min        | 2,880 min  |
+| Policy     | Condition            | First reply | Resolution |
+| ---------- | -------------------- | ----------- | ---------- |
+| Enterprise | Plan is Enterprise   | 30 min      | 4 h        |
+| Chat       | Channel: chat widget | 1 h         | none       |
+| Everyone   | None                 | 8 h         | 48 h       |
 
-a priority 1 email conversation gets the Urgent targets, a chat widget conversation gets the Chat
-target, and any other conversation gets the Everyone targets.
+a customer on the Enterprise plan gets the Enterprise targets on every channel. Other customers get
+the Chat target in the chat widget, and the Everyone targets anywhere else.
 
-A conversation is matched once. After its timers have started, changing its priority doesn't
-move it to another policy. If only a tag policy can match, the timers start shortly after the
+After a conversation's timers have started, changing its priority doesn't move it to another policy.
+Only a change to the customer's data does. If only a tag policy can match, the timers start shortly after the
 tag is added to the conversation.
 
 ## Edit or delete a policy
 
 - Click **Edit** next to a policy, make the change and click **Save policy**. Conversations
   already under the policy keep the targets they started with.
-- Click **Delete** next to a policy to remove it. Timers it already started keep running.
+- To remove a policy, open its menu and choose **Delete**. Timers it already started keep running.
 - Deleting a [tag](../../inbox/tags/) also deletes the policies that have that tag as their
   condition.
 
