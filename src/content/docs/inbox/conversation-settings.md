@@ -28,6 +28,14 @@ example "Could not change the priority."
 The reply box is shown only while a conversation is **Open** or **Pending**. To reply to a
 **Resolved** or **Closed** conversation, set it back to **Open** first.
 
+## When a customer writes back
+
+When a customer writes in a **Resolved**, **Closed** or **Pending** conversation, Looma sets it
+back to **Open**, so it shows in your inbox again. The assignee, tags and priority stay as they
+were. Conversations imported from earlier history, and ones that come from Gorgias, Dixa or
+Zendesk, aren't reopened. Looma also emails your team when a customer is waiting. See
+[Choose who gets notification emails](../../team/email-notifications/#customer-waiting-emails).
+
 ## Undo a macro's actions
 
 A [macro](../macros/#apply-a-macros-actions) can set the status, the priority and the assignee

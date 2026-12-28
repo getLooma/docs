@@ -18,22 +18,24 @@ about each event under **Email goes to**. Each member then chooses for themselve
 
 ## The events
 
-| Event                                | Looma emails when                                                                              | Email goes to, by default       |
-| ------------------------------------ | ---------------------------------------------------------------------------------------------- | ------------------------------- |
-| **New issues**                       | Looma or a member creates an issue                                                             | All members                     |
-| **Conversations that need a person** | A conversation analysis recommends escalating a conversation                                   | All members                     |
-| **Thresholds crossed**               | An issue reaches the number of conversations set in **Conversations before a threshold alert** | All members                     |
-| **Regressions**                      | A resolved issue receives a new conversation                                                   | All members                     |
-| **Escalating issues**                | An issue suddenly gets far more conversations than usual                                       | All members                     |
-| **SLA targets at risk**              | A conversation is about to miss one of your response-time targets                              | Assignee (admins if unassigned) |
-| **SLA targets missed**               | A conversation missed one of your response-time targets                                        | Assignee (admins if unassigned) |
-| **Issues assigned to me**            | An issue is assigned to you, or to a team you belong to                                        | Only the assignee               |
+| Event                                | Looma emails when                                                                              | Email goes to, by default         |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------- | --------------------------------- |
+| **New customer messages**            | A customer is waiting for a reply (see below)                                                  | Assignee (everyone if unassigned) |
+| **New issues**                       | Looma or a member creates an issue                                                             | All members                       |
+| **Conversations that need a person** | A conversation analysis recommends escalating a conversation                                   | All members                       |
+| **Thresholds crossed**               | An issue reaches the number of conversations set in **Conversations before a threshold alert** | All members                       |
+| **Regressions**                      | A resolved issue receives a new conversation                                                   | All members                       |
+| **Escalating issues**                | An issue suddenly gets far more conversations than usual                                       | All members                       |
+| **SLA targets at risk**              | A conversation is about to miss one of your response-time targets                              | Assignee (admins if unassigned)   |
+| **SLA targets missed**               | A conversation missed one of your response-time targets                                        | Assignee (admins if unassigned)   |
+| **Issues assigned to me**            | An issue is assigned to you, or to a team you belong to                                        | Only the assignee                 |
 
 Some events have extra rules:
 
 - **New issues** are emailed only while **Notify the team about each new issue** is on. Admins
   find it under **Settings → Issue alerts**, next to **Conversations before
   a threshold alert**. The member who creates an issue by hand isn't emailed about it.
+- **New customer messages** are described in [Customer waiting emails](#customer-waiting-emails).
 - An issue whose status is **Ignored**, or that is muted, sends no email.
 - Looma doesn't email about a conversation or an issue whose latest customer message is more than
   24 hours old, for example when older conversations are imported.
@@ -44,13 +46,14 @@ Some events have extra rules:
 2. In the event's row, choose a value in **Email goes to**. The page confirms, for example
    "Conversations that need a person: email goes to admins only."
 
-| Email goes to                       | Who is emailed                                                                                    |
-| ----------------------------------- | ------------------------------------------------------------------------------------------------- |
-| **All members**                     | Every member of the organization                                                                  |
-| **Admins only**                     | Every admin, the owner included                                                                   |
-| **Nobody**                          | No one, except the members who follow the issue                                                   |
-| **Chosen teams and members**        | The teams and members you choose                                                                  |
-| **Assignee (admins if unassigned)** | The SLA events only: the member the conversation is assigned to, or every admin while it has none |
+| Email goes to                         | Who is emailed                                                                                                |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| **All members**                       | Every member of the organization                                                                              |
+| **Admins only**                       | Every admin, the owner included                                                                               |
+| **Nobody**                            | No one, except the members who follow the issue                                                               |
+| **Chosen teams and members**          | The teams and members you choose                                                                              |
+| **Assignee (admins if unassigned)**   | The SLA events only: the member the conversation is assigned to, or every admin while it has none             |
+| **Assignee (everyone if unassigned)** | **New customer messages** only: the member the conversation is assigned to, or every member while it has none |
 
 **Issues assigned to me** always goes to the assignee only, so it has no choice.
 
@@ -63,6 +66,24 @@ Some events have extra rules:
 
 A member who is chosen and is also in a chosen team gets one email, not two. If you choose
 nobody, no one is emailed. To create teams, see [Create teams](../teams/).
+
+## Customer waiting emails
+
+When a customer starts a conversation or writes again and nobody answers, Looma emails your team
+"A customer is waiting for a reply" with a link to the conversation. It waits three minutes and
+sends nothing if the AI or a member has replied by then. If the AI hands a chat over to your
+team, Looma emails about that too, even when the AI had replied before. You get one email for
+each wait, not one for each message.
+
+- By default it goes to the conversation's assignee, or to every member while nobody is assigned.
+  Admins can change this under **Email goes to**.
+- Each member can turn it off with **Email me** on the **New customer messages** row.
+- Slack, Discord and Linear channels get it only after an admin turns on **New customer
+  messages** for the channel.
+- The email holds no customer name, subject or message.
+
+Conversations imported from earlier history, and ones that come from Gorgias, Dixa or Zendesk,
+send no such email.
 
 ## Members who follow an issue
 
