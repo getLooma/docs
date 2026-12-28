@@ -37,6 +37,8 @@ filter; **Status** keeps the value you chose.
 Filters combine: a conversation shows only when it matches every filter you set. When nothing
 matches, the inbox says so; clear a filter to see more.
 
+Conversations in [Spam](../spam-and-blocked-senders/) never show here, whatever the filters.
+
 ## Load more conversations
 
 The inbox lists 25 conversations at a time. When more match, click **Load more** below the list to

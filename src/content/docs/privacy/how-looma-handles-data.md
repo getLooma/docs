@@ -25,6 +25,9 @@ The chat widget tells visitors, before they start, that your team handles the co
 Looma and that their email is used only to reach them about it. The widget remembers a visitor in
 their browser for up to 30 days. See [Chat widget conversations](../../integrations/chat-widget-conversations/).
 
+Looma permanently deletes conversations in Spam after 30 days. See
+[Mark spam and block senders](../../inbox/spam-and-blocked-senders/).
+
 ## What Looma keeps about your members
 
 For each member, Looma keeps the name, email address and profile picture from the account they sign

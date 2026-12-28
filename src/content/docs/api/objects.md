@@ -140,6 +140,9 @@ A conversation with a customer, on any channel.
 - **`imported`** `Boolean!`
 
   Whether it was imported from another help desk.
+- **`isSpam`** `Boolean!`
+
+  Whether it is in Spam: your team marked it, or its sender is blocked. It is deleted after 30 days.
 - **`createdAt`** [`DateTime!`](/api/enums/#datetime)
 - **`updatedAt`** [`DateTime!`](/api/enums/#datetime)
 - **`resolvedAt`** [`DateTime`](/api/enums/#datetime)
