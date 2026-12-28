@@ -85,3 +85,5 @@
 /api/send-data/
 /integrations/check-connection-status/
 /inbox/filtered-emails/
+/inbox/companies/
+/inbox/custom-fields/
