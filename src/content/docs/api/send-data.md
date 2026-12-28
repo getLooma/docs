@@ -44,6 +44,60 @@ know yet.
 
 To send customers without a conversation, use [`customersUpsert`](/api/mutations/customers-upsert/).
 
+## Send customer details
+
+Add `metafields` to a customer, here or in `customersUpsert`, to keep details such as their plan:
+
+```json title="Variables"
+{
+  "input": {
+    "customers": [
+      {
+        "externalId": "customer-123",
+        "email": "jane@example.com",
+        "metafields": [
+          { "key": "plan", "value": "gold" },
+          { "key": "team", "value": "t-9" }
+        ]
+      }
+    ]
+  }
+}
+```
+
+Name each one by its `key`, or by its `definitionId`, which you can copy in **Settings → Metadata**. A key nobody
+has defined is kept as text. See [metafields](/inbox/metafields/) for what your team can do with them.
+
+For a customer Looma already knows, [`metafieldsSet`](/api/mutations/metafields-set/) sets up to 25 at once
+and answers right away.
+
+## Send what customers share
+
+A [metaobject](/inbox/metaobjects/) is something several customers share, such as a team. Define it in
+**Settings → Metadata** or with
+[`metaobjectDefinitionCreate`](/api/mutations/metaobject-definition-create/), then send yours with
+[`metaobjectsUpsert`](/api/mutations/metaobjects-upsert/):
+
+```json title="Variables"
+{
+  "input": {
+    "definitionKey": "team",
+    "metaobjects": [
+      {
+        "externalId": "t-9",
+        "fields": [
+          { "key": "name", "value": "Red squad" },
+          { "key": "tier", "value": "Gold" }
+        ]
+      }
+    ]
+  }
+}
+```
+
+To link a customer to it, set the metafield with the definition's key to its `externalId`. In the example above,
+`"key": "team", "value": "t-9"` puts Jane in Red squad. You can send the two in either order.
+
 ## Check what was kept
 
 Looma answers right away with a job, and works through your data after. Ask for the

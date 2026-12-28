@@ -107,17 +107,30 @@ A customer to add or update. Give `externalId`, `email` or both.
 
   The address alone, such as `jane@example.com`.
 - **`name`** `String`
+- **`metafields`** [`[MetafieldInput!]`](/api/inputs/#metafieldinput)
+
+  Up to 50. Metafields you don't name keep their value.
 
 </div>
 
-## CustomerPropertiesSetInput
+## CustomerMetafieldInput
+
+A value to set on a customer Looma knows. Give `key` or `definitionId`, not both.
 
 <div class="api-fields">
 
-- **`customerId`** `ID!` _Required_
+- **`ownerId`** `ID!` _Required_
 
-  Starts with `cus_`.
-- **`properties`** [`[FieldValueInput!]!`](/api/inputs/#fieldvalueinput) _Required_
+  The customer. Starts with `cus_`.
+- **`key`** `String`
+
+  Lower-case letters, digits and underscores, starting with a letter. A key without a definition is kept as text.
+- **`definitionId`** `ID`
+
+  Starts with `mfd_`, or `mod_` for a link to a metaobject.
+- **`value`** `String`
+
+  For a link, the metaobject's `externalId`; you can send the metaobject itself later. Null clears it.
 
 </div>
 
@@ -202,5 +215,234 @@ A message of a conversation.
 - **`sentAt`** [`DateTime`](/api/enums/#datetime)
 
   When it was written. Leave it out for a message written now.
+
+</div>
+
+## MetafieldDefinitionCreateInput
+
+<div class="api-fields">
+
+- **`key`** `String!` _Required_
+
+  1 to 40 lower-case letters, digits and underscores, starting with a letter. It never changes.
+- **`name`** `String!` _Required_
+
+  What your team reads, up to 60 characters.
+- **`description`** `String`
+
+  Up to 200 characters.
+- **`type`** [`MetafieldType!`](/api/enums/#metafieldtype) _Required_
+
+  It never changes.
+- **`options`** `[String!]`
+
+  The values a dropdown takes, from 1 to 50.
+- **`pinned`** `Boolean`
+
+  True when left out.
+
+</div>
+
+## MetafieldDefinitionDeleteInput
+
+<div class="api-fields">
+
+- **`id`** `ID!` _Required_
+
+  Starts with `mfd_`.
+- **`deleteValues`** `Boolean!` _Required_
+
+  True deletes your customers' values for good. False keeps them as text without a definition.
+
+</div>
+
+## MetafieldDefinitionUpdateInput
+
+<div class="api-fields">
+
+- **`id`** `ID!` _Required_
+
+  Starts with `mfd_`.
+- **`name`** `String`
+- **`description`** `String`
+- **`options`** `[String!]`
+
+  Every value the dropdown takes from now on. One in use cannot be left out.
+- **`pinned`** `Boolean`
+
+</div>
+
+## MetafieldInput
+
+A value to set on a customer you send. Give `key` or `definitionId`, not both.
+
+<div class="api-fields">
+
+- **`key`** `String`
+
+  Lower-case letters, digits and underscores, starting with a letter. A key without a definition is kept as text.
+- **`definitionId`** `ID`
+
+  Starts with `mfd_`, or `mod_` for a link to a metaobject.
+- **`value`** `String`
+
+  For a link, the metaobject's `externalId`; you can send the metaobject itself later. Null clears it.
+
+</div>
+
+## MetafieldsSetInput
+
+<div class="api-fields">
+
+- **`metafields`** [`[CustomerMetafieldInput!]!`](/api/inputs/#customermetafieldinput) _Required_
+
+  From 1 to 25.
+
+</div>
+
+## MetaobjectDefinitionCreateInput
+
+<div class="api-fields">
+
+- **`key`** `String!` _Required_
+
+  1 to 40 lower-case letters, digits and underscores, starting with a letter, such as `company`. It never changes.
+- **`name`** `String!` _Required_
+
+  What your team reads, up to 60 characters.
+- **`description`** `String`
+
+  Up to 200 characters.
+- **`fields`** [`[MetaobjectFieldDefinitionCreateInput!]!`](/api/inputs/#metaobjectfielddefinitioncreateinput) _Required_
+
+  From 1 to 20. A field with the key `name` is what your team sees a metaobject by.
+
+</div>
+
+## MetaobjectDefinitionDeleteInput
+
+<div class="api-fields">
+
+- **`id`** `ID!` _Required_
+
+  Starts with `mod_`.
+
+</div>
+
+## MetaobjectDefinitionUpdateInput
+
+<div class="api-fields">
+
+- **`id`** `ID!` _Required_
+
+  Starts with `mod_`.
+- **`name`** `String`
+- **`description`** `String`
+- **`fieldsCreate`** [`[MetaobjectFieldDefinitionCreateInput!]`](/api/inputs/#metaobjectfielddefinitioncreateinput)
+
+  Fields to add.
+- **`fieldsUpdate`** [`[MetaobjectFieldDefinitionUpdateInput!]`](/api/inputs/#metaobjectfielddefinitionupdateinput)
+
+  Fields to change, by their key.
+- **`fieldsDelete`** `[String!]`
+
+  The keys of fields to delete, with their values. One in use cannot be deleted.
+
+</div>
+
+## MetaobjectDeleteInput
+
+<div class="api-fields">
+
+- **`definitionKey`** `String!` _Required_
+
+  The definition's key, such as `company`.
+- **`externalId`** `String!` _Required_
+
+  The metaobject's id in your system.
+
+</div>
+
+## MetaobjectFieldDefinitionCreateInput
+
+<div class="api-fields">
+
+- **`key`** `String!` _Required_
+
+  1 to 40 lower-case letters, digits and underscores, starting with a letter. It never changes.
+- **`name`** `String!` _Required_
+
+  What your team reads, up to 60 characters.
+- **`description`** `String`
+
+  Up to 200 characters.
+- **`type`** [`MetafieldType!`](/api/enums/#metafieldtype) _Required_
+
+  It never changes.
+- **`options`** `[String!]`
+
+  The values a dropdown takes, from 1 to 50.
+- **`pinned`** `Boolean`
+
+  True when left out.
+
+</div>
+
+## MetaobjectFieldDefinitionUpdateInput
+
+<div class="api-fields">
+
+- **`key`** `String!` _Required_
+
+  Which field to change.
+- **`name`** `String`
+- **`description`** `String`
+- **`options`** `[String!]`
+
+  Every value the dropdown takes from now on. One in use cannot be left out.
+- **`pinned`** `Boolean`
+
+</div>
+
+## MetaobjectFieldInput
+
+A value to set on a metaobject.
+
+<div class="api-fields">
+
+- **`key`** `String!` _Required_
+
+  The key of one of the definition's fields.
+- **`value`** `String`
+
+  Null clears it.
+
+</div>
+
+## MetaobjectInput
+
+A metaobject to add or update.
+
+<div class="api-fields">
+
+- **`externalId`** `String!` _Required_
+
+  The metaobject's id in your system, up to 200 characters. Sending it again updates the same one.
+- **`fields`** [`[MetaobjectFieldInput!]`](/api/inputs/#metaobjectfieldinput)
+
+  Fields you don't name keep their value.
+
+</div>
+
+## MetaobjectsUpsertInput
+
+<div class="api-fields">
+
+- **`definitionKey`** `String!` _Required_
+
+  The definition's key, such as `company`.
+- **`metaobjects`** [`[MetaobjectInput!]!`](/api/inputs/#metaobjectinput) _Required_
+
+  From 1 to 250.
 
 </div>

@@ -51,14 +51,15 @@ function loomaToken(user) {
 }
 ```
 
-| Claim            | What to put in it                                                                          |
-| ---------------- | ------------------------------------------------------------------------------------------ |
-| `sub`            | Required. Your own id for the customer, up to 200 characters. Never reuse one.             |
-| `exp`            | Required. When the token expires, at most one hour from now.                               |
-| `email`          | Optional. The customer's email address.                                                    |
-| `email_verified` | `true` only if your site has confirmed that the address belongs to the customer.           |
-| `name`           | Optional. The customer's name, up to 100 characters.                                       |
-| `company`        | Optional. The customer's company, as `{"id": "42", "name": "Acme"}`, for your team to see. |
+| Claim            | What to put in it                                                                                       |
+| ---------------- | ------------------------------------------------------------------------------------------------------- |
+| `sub`            | Required. Your own id for the customer, up to 200 characters. Never reuse one.                          |
+| `exp`            | Required. When the token expires, at most one hour from now.                                            |
+| `email`          | Optional. The customer's email address.                                                                 |
+| `email_verified` | `true` only if your site has confirmed that the address belongs to the customer.                        |
+| `name`           | Optional. The customer's name, up to 100 characters.                                                    |
+| `metafields`     | Optional. [Details about the customer](#send-details-about-the-customer), by key, at most 50.           |
+| `metaobjects`    | Optional. [What the customer shares with others](#send-details-about-the-customer), by key, at most 10. |
 
 ### Why the email must be verified
 
@@ -66,6 +67,36 @@ Looma uses a verified email to find the customer's past conversations from other
 email. If your site lets people sign up without confirming their address, send `email_verified` as
 `false`. The customer still skips the form, and your team sees the address, but the chat isn't linked
 to anyone else's history.
+
+## Send details about the customer
+
+The token can also carry what your site knows about the customer. Your team sees it beside the conversation,
+and can use it for [SLA targets](../../quality/sla-targets/#choose-targets-by-customer-data), filters and
+rules. Add either claim next to `name`:
+
+```js
+{
+  metafields: { plan: user.plan },
+  metaobjects: {
+    team: { id: String(user.team.id), fields: { name: user.team.name, tier: user.team.tier } },
+  },
+}
+```
+
+- **`metafields`** are details of this customer, as text or a number. See
+  [metafields](../../inbox/metafields/).
+- **`metaobjects`** link the customer to something several customers share. Define it in **Settings →
+  Metadata** first, then use its key. `id` is your own id for it, and `fields` is optional. See
+  [metaobjects](../../inbox/metaobjects/).
+
+Send `null` to clear a metafield or remove a link. What you leave out keeps its value. Looma updates them each
+time the customer sends a message. A key or value Looma can't use is left out, and the message still
+arrives.
+
+:::note
+Looma no longer reads the `company` claim. To keep sending companies, define a metaobject for them and send
+it under `metaobjects`.
+:::
 
 ## Hand the token to the widget
 

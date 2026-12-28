@@ -2,7 +2,7 @@
 title: Mark spam and block senders
 description: Move a conversation to Spam, block an address or a whole domain, and take a conversation back out of Spam before Looma deletes it after 30 days.
 sidebar:
-  order: 15
+  order: 16
 ---
 
 Mark a conversation as spam to take it out of your inbox and your reports. Block its sender to

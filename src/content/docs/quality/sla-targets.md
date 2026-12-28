@@ -53,7 +53,7 @@ A policy says which conversations it covers and how long the team has.
 
 1. Under **Policies**, click **New policy**.
 2. Enter a **Name** of up to 80 characters, such as "Urgent".
-3. Optionally narrow the policy with **Customer data**, a **Priority**, a **Channel** or a **Tag**.
+3. Optionally narrow the policy with a **Customer metafield**, a **Priority**, a **Channel** or a **Tag**.
    Leave them all on **Any** to cover every conversation.
 4. Enter **First reply within**, **Resolved within** or both, in **minutes** or **hours** of business
    time. Each is at most 8,760 hours.
@@ -64,19 +64,21 @@ An organization has at most 50 policies.
 ## Choose targets by customer data
 
 Give some customers faster targets, for example by their plan or membership tier. The policy reads a
-[customer property](../../inbox/custom-fields/) that your team or your own systems fill in.
+[metafield](../../inbox/metafields/), or a field of a [metaobject](../../inbox/metaobjects/) several
+customers share.
 
-1. In the policy, choose the property under **Customer data**. If you have none yet, click **Add a
-   customer property**.
-2. Choose how to compare it. The choices depend on the property's type:
+1. In the policy, choose it under **Customer metafield**. A metaobject's fields are named after it, such as
+   **Team → Tier**. If you have none yet, click **Define a metafield**.
+2. Choose how to compare it. The choices depend on its type:
    - text or dropdown: **is one of**, with up to 20 values, or **has a value**;
    - number: **is at least**, **is at most** or **has a value**;
    - date: **is on or after**, **is on or before** or **has a value**.
-3. Enter or choose the value, and finish the policy as usual.
+3. Enter or choose the value, and finish the policy as usual. Looma offers the values your customers have,
+   with how many customers have each.
 
-When a customer's value changes, their open conversations move to the policy that fits now, within
-about a minute. Targets not yet met or missed start again from that moment. If no policy fits
-anymore, the conversation keeps the targets it has.
+When a value changes, the open conversations of the customers it concerns move to the policy that fits now,
+within about a minute. Targets not yet met or missed start again from that moment. If no policy fits
+anymore, the conversation keeps the targets it has. The conversation shows which policy it got and why.
 
 ## Put the policies in order
 

@@ -1,0 +1,271 @@
+---
+title: "metafieldDefinitionCreate"
+description: "Define a metafield, so that it has a type and your team can use it in SLA targets, rules, filters and macros."
+sidebar:
+  order: 206
+tableOfContents: false
+---
+
+import { TabItem, Tabs } from '@astrojs/starlight/components';
+
+<div class="api-columns">
+
+<div class="api-text">
+
+Defines a metafield, so that it has a type and your team can use it in SLA policies, rules, filters and macros. Values already sent under its key that fit the type become its values.
+
+<div class="api-facts">
+
+- **Access:** Read and write customers
+- **Cost:** 10 points
+
+</div>
+
+## Input
+
+<div class="api-fields">
+
+- **`key`** `String!` _Required_
+
+  1 to 40 lower-case letters, digits and underscores, starting with a letter. It never changes.
+- **`name`** `String!` _Required_
+
+  What your team reads, up to 60 characters.
+- **`description`** `String`
+
+  Up to 200 characters.
+- **`type`** [`MetafieldType!`](/api/enums/#metafieldtype) _Required_
+
+  It never changes.
+- **`options`** `[String!]`
+
+  The values a dropdown takes, from 1 to 50.
+- **`pinned`** `Boolean`
+
+  True when left out.
+
+</div>
+
+## Returns
+
+<div class="api-fields">
+
+- **`metafieldDefinition`** [`MetafieldDefinition`](/api/objects/#metafielddefinition)
+
+  The new definition, or null when `userErrors` says why there is none.
+- **`valuesNotFitting`** `Int`
+
+  How many customers have a value sent before that does not fit the type. It is kept, unused, until you send another.
+- **`userErrors`** [`[UserError!]!`](/api/objects/#usererror)
+
+  Empty when the definition was created.
+
+</div>
+
+</div>
+
+<div class="api-example">
+
+## Example
+
+<Tabs syncKey="api-language">
+
+<TabItem label="GraphQL">
+
+```graphql
+mutation DefinePlan($input: MetafieldDefinitionCreateInput!) {
+  metafieldDefinitionCreate(input: $input) {
+    metafieldDefinition {
+      id
+      key
+    }
+    userErrors {
+      field
+      message
+    }
+  }
+}
+```
+
+```json title="Variables"
+{
+  "input": {
+    "key": "plan",
+    "name": "Plan",
+    "type": "DROPDOWN",
+    "options": [
+      "free",
+      "gold"
+    ]
+  }
+}
+```
+
+</TabItem>
+
+<TabItem label="curl">
+
+```sh
+curl https://api.getlooma.io/graphql \
+  -H "Authorization: Bearer $LOOMA_TOKEN" \
+  -H "Content-Type: application/json" \
+  --data @- <<'JSON'
+{
+  "query": "mutation DefinePlan($input: MetafieldDefinitionCreateInput!) { metafieldDefinitionCreate(input: $input) { metafieldDefinition { id key } userErrors { field message } } }",
+  "variables": {
+    "input": {
+      "key": "plan",
+      "name": "Plan",
+      "type": "DROPDOWN",
+      "options": [
+        "free",
+        "gold"
+      ]
+    }
+  }
+}
+JSON
+```
+
+</TabItem>
+
+<TabItem label="JavaScript">
+
+```js
+const response = await fetch('https://api.getlooma.io/graphql', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.LOOMA_TOKEN}`,
+    'Content-Type': 'application/json',
+  },
+  body: JSON.stringify({
+    query: `mutation DefinePlan($input: MetafieldDefinitionCreateInput!) {
+      metafieldDefinitionCreate(input: $input) {
+        metafieldDefinition {
+          id
+          key
+        }
+        userErrors {
+          field
+          message
+        }
+      }
+    }`,
+    variables: {
+      "input": {
+        "key": "plan",
+        "name": "Plan",
+        "type": "DROPDOWN",
+        "options": [
+          "free",
+          "gold"
+        ]
+      }
+    },
+  }),
+});
+const { data, errors } = await response.json();
+```
+
+</TabItem>
+
+<TabItem label="Python">
+
+```python
+import os
+import requests
+
+query = """
+mutation DefinePlan($input: MetafieldDefinitionCreateInput!) {
+  metafieldDefinitionCreate(input: $input) {
+    metafieldDefinition {
+      id
+      key
+    }
+    userErrors {
+      field
+      message
+    }
+  }
+}
+"""
+variables = {
+  "input": {
+    "key": "plan",
+    "name": "Plan",
+    "type": "DROPDOWN",
+    "options": [
+      "free",
+      "gold"
+    ]
+  }
+}
+
+response = requests.post(
+    "https://api.getlooma.io/graphql",
+    headers={
+        "Authorization": f"Bearer {os.environ['LOOMA_TOKEN']}",
+    },
+    json={"query": query, "variables": variables},
+    timeout=30,
+)
+answer = response.json()
+```
+
+</TabItem>
+
+<TabItem label="Go">
+
+```go
+body := strings.NewReader(`{
+  "query": "mutation DefinePlan($input: MetafieldDefinitionCreateInput!) { metafieldDefinitionCreate(input: $input) { metafieldDefinition { id key } userErrors { field message } } }",
+  "variables": {
+    "input": {
+      "key": "plan",
+      "name": "Plan",
+      "type": "DROPDOWN",
+      "options": [
+        "free",
+        "gold"
+      ]
+    }
+  }
+}`)
+req, err := http.NewRequest("POST", "https://api.getlooma.io/graphql", body)
+if err != nil {
+	return err
+}
+req.Header.Set("Authorization", "Bearer "+os.Getenv("LOOMA_TOKEN"))
+req.Header.Set("Content-Type", "application/json")
+
+res, err := http.DefaultClient.Do(req)
+if err != nil {
+	return err
+}
+defer res.Body.Close()
+answer, err := io.ReadAll(res.Body)
+```
+
+</TabItem>
+
+</Tabs>
+
+The answer. This request costs 10 points.
+
+```json
+{
+  "data": {
+    "metafieldDefinitionCreate": {
+      "metafieldDefinition": {
+        "id": "mfd_01979c3a4d187c52a0e69b37f15c8d24",
+        "key": "plan"
+      },
+      "userErrors": []
+    }
+  }
+}
+```
+
+</div>
+
+</div>

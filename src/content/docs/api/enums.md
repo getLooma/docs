@@ -195,6 +195,45 @@ Who wrote a message you send.
 
 </div>
 
+## MetafieldSource
+
+<div class="api-fields">
+
+- **`TEAM`**
+
+  A person on your team, in Looma.
+- **`API`**
+
+  This API.
+- **`CHAT`**
+
+  The signed token of your website's chat.
+- **`HUBSPOT`**
+- **`OTHER`**
+
+  A source this version does not name.
+
+</div>
+
+## MetafieldType
+
+<div class="api-fields">
+
+- **`TEXT`**
+
+  Up to 500 characters.
+- **`NUMBER`**
+
+  A decimal number, such as `42` or `-1.5`.
+- **`DROPDOWN`**
+
+  One of the definition's `options`, whatever the case.
+- **`DATE`**
+
+  A day, written as `2027-01-15`.
+
+</div>
+
 ## RequestedRemedy
 
 What the customer asks for to put things right.

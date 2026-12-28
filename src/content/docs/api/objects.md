@@ -243,9 +243,9 @@ A customer of your organization.
 - **`identities`** [`[CustomerIdentity!]!`](/api/objects/#customeridentity)
 
   How the customer is known on each integration.
-- **`properties`** [`[FieldValue!]!`](/api/objects/#fieldvalue)
+- **`metafields`** [`[Metafield!]!`](/api/objects/#metafield)
 
-  The values of your organization's customer properties.
+  What your organization knows about the customer: a plan, a renewal date.
 - **`createdAt`** [`DateTime!`](/api/enums/#datetime)
 - **`updatedAt`** [`DateTime!`](/api/enums/#datetime)
 - **`redactedAt`** [`DateTime`](/api/enums/#datetime)
@@ -276,19 +276,6 @@ How a customer is known on one integration.
 
 </div>
 
-## CustomerPropertiesSetPayload
-
-<div class="api-fields">
-
-- **`keysSet`** `[String!]`
-
-  The keys that were set, or null when `userErrors` says why nothing changed.
-- **`userErrors`** [`[UserError!]!`](/api/objects/#usererror)
-
-  Empty when the properties were set.
-
-</div>
-
 ## CustomersUpsertPayload
 
 <div class="api-fields">
@@ -304,7 +291,7 @@ How a customer is known on one integration.
 
 ## FieldValue
 
-The value of a conversation field or a customer property, by the key set in Looma.
+The value of a conversation field, by the key set in Looma.
 
 <div class="api-fields">
 
@@ -582,6 +569,329 @@ Who wrote a message.
 - **`customerId`** `ID`
 
   The customer's id, when the customer wrote it.
+
+</div>
+
+## Metafield
+
+One value your organization keeps about a customer, by its key.
+
+<div class="api-facts">
+
+- **Access:** Read customers
+
+</div>
+
+<div class="api-fields">
+
+- **`key`** `String!`
+- **`value`** `String!`
+
+  A number or a date is written as text, such as `42` or `2027-01-15`. For a link to a metaobject it is the metaobject's `externalId`.
+- **`definitionId`** `ID`
+
+  The definition of this key: `mfd_…`, or `mod_…` for a link to a metaobject. Null while the key has none.
+- **`metaobject`** [`Metaobject`](/api/objects/#metaobject)
+
+  The metaobject this links to, such as the customer's company. Null for any other metafield.
+- **`source`** [`MetafieldSource!`](/api/enums/#metafieldsource)
+
+  Where the value came from.
+- **`updatedAt`** [`DateTime!`](/api/enums/#datetime)
+
+</div>
+
+## MetafieldDefinition
+
+What a metafield is: its name, its key and the values it takes.
+
+<div class="api-facts">
+
+- **Access:** Read customers
+
+</div>
+
+<div class="api-fields">
+
+- **`id`** `ID!`
+
+  Starts with `mfd_`. You can write a value by this id or by the key.
+- **`key`** `String!`
+- **`name`** `String!`
+- **`description`** `String!`
+- **`type`** [`MetafieldType!`](/api/enums/#metafieldtype)
+- **`options`** `[String!]!`
+
+  The values a dropdown takes. Empty for the other types.
+- **`pinned`** `Boolean!`
+
+  Whether conversations show it without opening Show all.
+
+</div>
+
+## MetafieldDefinitionCreatePayload
+
+<div class="api-fields">
+
+- **`metafieldDefinition`** [`MetafieldDefinition`](/api/objects/#metafielddefinition)
+
+  The new definition, or null when `userErrors` says why there is none.
+- **`valuesNotFitting`** `Int`
+
+  How many customers have a value sent before that does not fit the type. It is kept, unused, until you send another.
+- **`userErrors`** [`[UserError!]!`](/api/objects/#usererror)
+
+  Empty when the definition was created.
+
+</div>
+
+## MetafieldDefinitionDeletePayload
+
+<div class="api-fields">
+
+- **`deletedId`** `ID`
+
+  The id of the deleted definition, or null when `userErrors` says why it is still there.
+- **`userErrors`** [`[UserError!]!`](/api/objects/#usererror)
+
+  Empty when the definition was deleted.
+
+</div>
+
+## MetafieldDefinitionUpdatePayload
+
+<div class="api-fields">
+
+- **`metafieldDefinition`** [`MetafieldDefinition`](/api/objects/#metafielddefinition)
+
+  The definition after the change, or null when `userErrors` says why nothing changed.
+- **`userErrors`** [`[UserError!]!`](/api/objects/#usererror)
+
+  Empty when the definition was changed.
+
+</div>
+
+## MetafieldSet
+
+A metafield that was set or cleared.
+
+<div class="api-fields">
+
+- **`ownerId`** `ID!`
+
+  The customer. Starts with `cus_`.
+- **`key`** `String!`
+- **`definitionId`** `ID`
+
+  Null while the key has no definition.
+
+</div>
+
+## MetafieldsSetPayload
+
+<div class="api-fields">
+
+- **`metafields`** [`[MetafieldSet!]`](/api/objects/#metafieldset)
+
+  What was set, in the order you sent it, or null when `userErrors` says why nothing changed.
+- **`userErrors`** [`[UserError!]!`](/api/objects/#usererror)
+
+  Empty when every metafield was set.
+
+</div>
+
+## Metaobject
+
+Something several customers share, such as a company. Only your own systems write one.
+
+<div class="api-facts">
+
+- **Access:** Read customers
+
+</div>
+
+<div class="api-fields">
+
+- **`externalId`** `String!`
+
+  The metaobject's id in your system.
+- **`definitionKey`** `String!`
+
+  The key of its definition, such as `company`.
+- **`fields`** [`[MetaobjectField!]!`](/api/objects/#metaobjectfield)
+
+  The fields that have a value, in the definition's order. Empty when a customer was linked to it before it was sent.
+
+</div>
+
+## MetaobjectConnection
+
+A page of metaobjects.
+
+<div class="api-facts">
+
+- **Access:** Read customers
+
+</div>
+
+<div class="api-fields">
+
+- **`nodes`** [`[Metaobject!]!`](/api/objects/#metaobject)
+- **`pageInfo`** [`PageInfo!`](/api/objects/#pageinfo)
+
+</div>
+
+## MetaobjectDefinition
+
+What a metaobject is: its name, its key and its fields.
+
+<div class="api-facts">
+
+- **Access:** Read customers
+
+</div>
+
+<div class="api-fields">
+
+- **`id`** `ID!`
+
+  Starts with `mod_`.
+- **`key`** `String!`
+
+  It names the definition in every request, and is the key of the metafield that links a customer to one.
+- **`name`** `String!`
+- **`description`** `String!`
+- **`fields`** [`[MetaobjectFieldDefinition!]!`](/api/objects/#metaobjectfielddefinition)
+
+  From 1 to 20.
+
+</div>
+
+## MetaobjectDefinitionCreatePayload
+
+<div class="api-fields">
+
+- **`metaobjectDefinition`** [`MetaobjectDefinition`](/api/objects/#metaobjectdefinition)
+
+  The new definition, or null when `userErrors` says why there is none.
+- **`userErrors`** [`[UserError!]!`](/api/objects/#usererror)
+
+  Empty when the definition was created.
+
+</div>
+
+## MetaobjectDefinitionDeletePayload
+
+<div class="api-fields">
+
+- **`deletedId`** `ID`
+
+  The id of the deleted definition, or null when `userErrors` says why it is still there.
+- **`userErrors`** [`[UserError!]!`](/api/objects/#usererror)
+
+  Empty when the definition was deleted.
+
+</div>
+
+## MetaobjectDefinitionUpdatePayload
+
+<div class="api-fields">
+
+- **`metaobjectDefinition`** [`MetaobjectDefinition`](/api/objects/#metaobjectdefinition)
+
+  The definition after the change, or null when `userErrors` says why nothing changed.
+- **`userErrors`** [`[UserError!]!`](/api/objects/#usererror)
+
+  Empty when the definition was changed.
+
+</div>
+
+## MetaobjectDeletePayload
+
+<div class="api-fields">
+
+- **`deletedExternalId`** `String`
+
+  The `externalId` of the deleted metaobject, or null when `userErrors` says why it is still there.
+- **`userErrors`** [`[UserError!]!`](/api/objects/#usererror)
+
+  Empty when the metaobject was deleted.
+
+</div>
+
+## MetaobjectField
+
+One value of a metaobject, by its field's key.
+
+<div class="api-facts">
+
+- **Access:** Read customers
+
+</div>
+
+<div class="api-fields">
+
+- **`key`** `String!`
+- **`value`** `String!`
+
+  A number or a date is written as text, such as `42` or `2027-01-15`.
+- **`source`** [`MetafieldSource!`](/api/enums/#metafieldsource)
+
+  Where the value came from.
+- **`updatedAt`** [`DateTime!`](/api/enums/#datetime)
+
+</div>
+
+## MetaobjectFieldDefinition
+
+A field of a metaobject definition.
+
+<div class="api-facts">
+
+- **Access:** Read customers
+
+</div>
+
+<div class="api-fields">
+
+- **`key`** `String!`
+- **`name`** `String!`
+- **`description`** `String!`
+- **`type`** [`MetafieldType!`](/api/enums/#metafieldtype)
+- **`options`** `[String!]!`
+
+  The values a dropdown takes. Empty for the other types.
+- **`pinned`** `Boolean!`
+
+  Whether conversations show it without opening Show all.
+
+</div>
+
+## MetaobjectsUpsertPayload
+
+<div class="api-fields">
+
+- **`metaobjects`** [`[MetaobjectUpserted!]`](/api/objects/#metaobjectupserted)
+
+  What was written, in the order you sent it, or null when `userErrors` says why nothing changed.
+- **`userErrors`** [`[UserError!]!`](/api/objects/#usererror)
+
+  Empty when every metaobject was written.
+
+</div>
+
+## MetaobjectUpserted
+
+A metaobject that was added or updated.
+
+<div class="api-fields">
+
+- **`externalId`** `String!`
+
+  The metaobject's id in your system.
+- **`definitionKey`** `String!`
+
+  The key of its definition, such as `company`.
 
 </div>
 

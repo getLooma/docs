@@ -41,6 +41,24 @@ type Query {
   "One customer, or null when there is none with this id."
   customer("The customer's id, which starts with `cus_`." id: ID!): Customer
 
+  "Your organization's metafield definitions, in the order Looma shows them. At most 50."
+  metafieldDefinitions: [MetafieldDefinition!]!
+
+  "Your organization's metaobject definitions, such as a company. At most 10."
+  metaobjectDefinitions: [MetaobjectDefinition!]!
+
+  "The metaobjects of one definition, such as your companies, in the order Looma first got them."
+  metaobjects(
+    "The definition's key, such as `company`."
+    definitionKey: String!
+    "How many to return, from 1 to 100."
+    first: Int!
+    "The `endCursor` of the page before."
+    after: String
+    "Return only the one with this id in your system."
+    externalId: String
+  ): MetaobjectConnection!
+
   """
   What became of the customers or conversations you sent. Null when this
   token's integration has no job with this id.
@@ -88,8 +106,66 @@ type Mutation {
   "Changes an issue's status or assignee."
   issueUpdate(input: IssueUpdateInput!): IssueUpdatePayload! @access(scope: "write_issues")
 
-  "Sets a customer's properties. Properties you don't name keep their value."
-  customerPropertiesSet(input: CustomerPropertiesSetInput!): CustomerPropertiesSetPayload!
+  """
+  Sets customers' metafields, up to 25 at once, all or none of them. Metafields
+  you don't name keep their value.
+  """
+  metafieldsSet(input: MetafieldsSetInput!): MetafieldsSetPayload! @access(scope: "write_customers")
+
+  """
+  Defines a metafield, so that it has a type and your team can use it in SLA
+  policies, rules, filters and macros. Values already sent under its key that
+  fit the type become its values.
+  """
+  metafieldDefinitionCreate(
+    input: MetafieldDefinitionCreateInput!
+  ): MetafieldDefinitionCreatePayload! @access(scope: "write_customers")
+
+  "Changes a metafield definition. What you leave out stays as it is; its key and type never change."
+  metafieldDefinitionUpdate(
+    input: MetafieldDefinitionUpdateInput!
+  ): MetafieldDefinitionUpdatePayload! @access(scope: "write_customers")
+
+  "Deletes a metafield definition that no SLA policy, rule, macro or saved view uses."
+  metafieldDefinitionDelete(
+    input: MetafieldDefinitionDeleteInput!
+  ): MetafieldDefinitionDeletePayload! @access(scope: "write_customers")
+
+  """
+  Defines a metaobject: something several customers share, such as a company,
+  and its fields. Your team can use each field in SLA policies, rules, filters
+  and macros. Link a customer to one by setting the metafield with the
+  definition's key to the metaobject's `externalId`.
+  """
+  metaobjectDefinitionCreate(
+    input: MetaobjectDefinitionCreateInput!
+  ): MetaobjectDefinitionCreatePayload! @access(scope: "write_customers")
+
+  """
+  Changes a metaobject definition: its name, its description and its fields.
+  What you leave out stays as it is; keys and types never change.
+  """
+  metaobjectDefinitionUpdate(
+    input: MetaobjectDefinitionUpdateInput!
+  ): MetaobjectDefinitionUpdatePayload! @access(scope: "write_customers")
+
+  """
+  Deletes a metaobject definition that no SLA policy, rule, macro or saved view
+  uses, with every metaobject it has and their links to customers.
+  """
+  metaobjectDefinitionDelete(
+    input: MetaobjectDefinitionDeleteInput!
+  ): MetaobjectDefinitionDeletePayload! @access(scope: "write_customers")
+
+  """
+  Adds metaobjects, or updates the ones with the same `externalId`, up to 250 at
+  once, all or none of them. Fields you don't name keep their value.
+  """
+  metaobjectsUpsert(input: MetaobjectsUpsertInput!): MetaobjectsUpsertPayload!
+    @access(scope: "write_customers")
+
+  "Deletes a metaobject and its links to customers. The customers stay."
+  metaobjectDelete(input: MetaobjectDeleteInput!): MetaobjectDeletePayload!
     @access(scope: "write_customers")
 
   """
@@ -383,7 +459,7 @@ enum SafetyConcern {
   DANGER_TO_LIFE
 }
 
-"The value of a conversation field or a customer property, by the key set in Looma."
+"The value of a conversation field, by the key set in Looma."
 type FieldValue {
   key: String!
   "A number or a date is written as text, such as `42` or `2027-01-15`."
@@ -461,8 +537,8 @@ type Customer @access(scope: "read_customers") {
   id: ID!
   "How the customer is known on each integration."
   identities: [CustomerIdentity!]! @embedded
-  "The values of your organization's customer properties."
-  properties: [FieldValue!]! @embedded
+  "What your organization knows about the customer: a plan, a renewal date."
+  metafields: [Metafield!]! @embedded
   createdAt: DateTime!
   updatedAt: DateTime!
   "When the customer's data was erased."
@@ -599,16 +675,336 @@ type IssueUpdated {
   updatedAt: DateTime!
 }
 
-input CustomerPropertiesSetInput {
-  "Starts with `cus_`."
-  customerId: ID!
-  properties: [FieldValueInput!]!
+# --- Metafields ----------------------------------------------------------------
+
+"One value your organization keeps about a customer, by its key."
+type Metafield @access(scope: "read_customers") {
+  key: String!
+  """
+  A number or a date is written as text, such as `42` or `2027-01-15`. For a
+  link to a metaobject it is the metaobject's `externalId`.
+  """
+  value: String!
+  "The definition of this key: `mfd_…`, or `mod_…` for a link to a metaobject. Null while the key has none."
+  definitionId: ID
+  "The metaobject this links to, such as the customer's company. Null for any other metafield."
+  metaobject: Metaobject @embedded
+  "Where the value came from."
+  source: MetafieldSource!
+  updatedAt: DateTime!
 }
 
-type CustomerPropertiesSetPayload {
-  "The keys that were set, or null when `userErrors` says why nothing changed."
-  keysSet: [String!]
-  "Empty when the properties were set."
+enum MetafieldSource {
+  "A person on your team, in Looma."
+  TEAM
+  "This API."
+  API
+  "The signed token of your website's chat."
+  CHAT
+  HUBSPOT
+  "A source this version does not name."
+  OTHER
+}
+
+"What a metafield is: its name, its key and the values it takes."
+type MetafieldDefinition @access(scope: "read_customers") {
+  "Starts with `mfd_`. You can write a value by this id or by the key."
+  id: ID!
+  key: String!
+  name: String!
+  description: String!
+  type: MetafieldType!
+  "The values a dropdown takes. Empty for the other types."
+  options: [String!]!
+  "Whether conversations show it without opening Show all."
+  pinned: Boolean!
+}
+
+enum MetafieldType {
+  "Up to 500 characters."
+  TEXT
+  "A decimal number, such as `42` or `-1.5`."
+  NUMBER
+  "One of the definition's `options`, whatever the case."
+  DROPDOWN
+  "A day, written as `2027-01-15`."
+  DATE
+}
+
+input MetafieldsSetInput {
+  "From 1 to 25."
+  metafields: [CustomerMetafieldInput!]!
+}
+
+"A value to set on a customer Looma knows. Give `key` or `definitionId`, not both."
+input CustomerMetafieldInput {
+  "The customer. Starts with `cus_`."
+  ownerId: ID!
+  "Lower-case letters, digits and underscores, starting with a letter. A key without a definition is kept as text."
+  key: String
+  "Starts with `mfd_`, or `mod_` for a link to a metaobject."
+  definitionId: ID
+  "For a link, the metaobject's `externalId`; you can send the metaobject itself later. Null clears it."
+  value: String
+}
+
+type MetafieldsSetPayload {
+  "What was set, in the order you sent it, or null when `userErrors` says why nothing changed."
+  metafields: [MetafieldSet!]
+  "Empty when every metafield was set."
+  userErrors: [UserError!]!
+}
+
+"A metafield that was set or cleared."
+type MetafieldSet {
+  "The customer. Starts with `cus_`."
+  ownerId: ID!
+  key: String!
+  "Null while the key has no definition."
+  definitionId: ID
+}
+
+"A value to set on a customer you send. Give `key` or `definitionId`, not both."
+input MetafieldInput {
+  "Lower-case letters, digits and underscores, starting with a letter. A key without a definition is kept as text."
+  key: String
+  "Starts with `mfd_`, or `mod_` for a link to a metaobject."
+  definitionId: ID
+  "For a link, the metaobject's `externalId`; you can send the metaobject itself later. Null clears it."
+  value: String
+}
+
+input MetafieldDefinitionCreateInput {
+  "1 to 40 lower-case letters, digits and underscores, starting with a letter. It never changes."
+  key: String!
+  "What your team reads, up to 60 characters."
+  name: String!
+  "Up to 200 characters."
+  description: String
+  "It never changes."
+  type: MetafieldType!
+  "The values a dropdown takes, from 1 to 50."
+  options: [String!]
+  "True when left out."
+  pinned: Boolean
+}
+
+type MetafieldDefinitionCreatePayload {
+  "The new definition, or null when `userErrors` says why there is none."
+  metafieldDefinition: MetafieldDefinition
+  "How many customers have a value sent before that does not fit the type. It is kept, unused, until you send another."
+  valuesNotFitting: Int
+  "Empty when the definition was created."
+  userErrors: [UserError!]!
+}
+
+input MetafieldDefinitionUpdateInput {
+  "Starts with `mfd_`."
+  id: ID!
+  name: String
+  description: String
+  "Every value the dropdown takes from now on. One in use cannot be left out."
+  options: [String!]
+  pinned: Boolean
+}
+
+type MetafieldDefinitionUpdatePayload {
+  "The definition after the change, or null when `userErrors` says why nothing changed."
+  metafieldDefinition: MetafieldDefinition
+  "Empty when the definition was changed."
+  userErrors: [UserError!]!
+}
+
+input MetafieldDefinitionDeleteInput {
+  "Starts with `mfd_`."
+  id: ID!
+  "True deletes your customers' values for good. False keeps them as text without a definition."
+  deleteValues: Boolean!
+}
+
+type MetafieldDefinitionDeletePayload {
+  "The id of the deleted definition, or null when `userErrors` says why it is still there."
+  deletedId: ID
+  "Empty when the definition was deleted."
+  userErrors: [UserError!]!
+}
+
+# --- Metaobjects ---------------------------------------------------------------
+
+"Something several customers share, such as a company. Only your own systems write one."
+type Metaobject @access(scope: "read_customers") {
+  "The metaobject's id in your system."
+  externalId: String!
+  "The key of its definition, such as `company`."
+  definitionKey: String!
+  "The fields that have a value, in the definition's order. Empty when a customer was linked to it before it was sent."
+  fields: [MetaobjectField!]! @embedded
+}
+
+"One value of a metaobject, by its field's key."
+type MetaobjectField @access(scope: "read_customers") {
+  key: String!
+  "A number or a date is written as text, such as `42` or `2027-01-15`."
+  value: String!
+  "Where the value came from."
+  source: MetafieldSource!
+  updatedAt: DateTime!
+}
+
+"A page of metaobjects."
+type MetaobjectConnection @access(scope: "read_customers") {
+  nodes: [Metaobject!]!
+  pageInfo: PageInfo!
+}
+
+"What a metaobject is: its name, its key and its fields."
+type MetaobjectDefinition @access(scope: "read_customers") {
+  "Starts with `mod_`."
+  id: ID!
+  "It names the definition in every request, and is the key of the metafield that links a customer to one."
+  key: String!
+  name: String!
+  description: String!
+  "From 1 to 20."
+  fields: [MetaobjectFieldDefinition!]! @embedded
+}
+
+"A field of a metaobject definition."
+type MetaobjectFieldDefinition @access(scope: "read_customers") {
+  key: String!
+  name: String!
+  description: String!
+  type: MetafieldType!
+  "The values a dropdown takes. Empty for the other types."
+  options: [String!]!
+  "Whether conversations show it without opening Show all."
+  pinned: Boolean!
+}
+
+input MetaobjectDefinitionCreateInput {
+  "1 to 40 lower-case letters, digits and underscores, starting with a letter, such as `company`. It never changes."
+  key: String!
+  "What your team reads, up to 60 characters."
+  name: String!
+  "Up to 200 characters."
+  description: String
+  "From 1 to 20. A field with the key `name` is what your team sees a metaobject by."
+  fields: [MetaobjectFieldDefinitionCreateInput!]!
+}
+
+input MetaobjectFieldDefinitionCreateInput {
+  "1 to 40 lower-case letters, digits and underscores, starting with a letter. It never changes."
+  key: String!
+  "What your team reads, up to 60 characters."
+  name: String!
+  "Up to 200 characters."
+  description: String
+  "It never changes."
+  type: MetafieldType!
+  "The values a dropdown takes, from 1 to 50."
+  options: [String!]
+  "True when left out."
+  pinned: Boolean
+}
+
+type MetaobjectDefinitionCreatePayload {
+  "The new definition, or null when `userErrors` says why there is none."
+  metaobjectDefinition: MetaobjectDefinition
+  "Empty when the definition was created."
+  userErrors: [UserError!]!
+}
+
+input MetaobjectDefinitionUpdateInput {
+  "Starts with `mod_`."
+  id: ID!
+  name: String
+  description: String
+  "Fields to add."
+  fieldsCreate: [MetaobjectFieldDefinitionCreateInput!]
+  "Fields to change, by their key."
+  fieldsUpdate: [MetaobjectFieldDefinitionUpdateInput!]
+  "The keys of fields to delete, with their values. One in use cannot be deleted."
+  fieldsDelete: [String!]
+}
+
+input MetaobjectFieldDefinitionUpdateInput {
+  "Which field to change."
+  key: String!
+  name: String
+  description: String
+  "Every value the dropdown takes from now on. One in use cannot be left out."
+  options: [String!]
+  pinned: Boolean
+}
+
+type MetaobjectDefinitionUpdatePayload {
+  "The definition after the change, or null when `userErrors` says why nothing changed."
+  metaobjectDefinition: MetaobjectDefinition
+  "Empty when the definition was changed."
+  userErrors: [UserError!]!
+}
+
+input MetaobjectDefinitionDeleteInput {
+  "Starts with `mod_`."
+  id: ID!
+}
+
+type MetaobjectDefinitionDeletePayload {
+  "The id of the deleted definition, or null when `userErrors` says why it is still there."
+  deletedId: ID
+  "Empty when the definition was deleted."
+  userErrors: [UserError!]!
+}
+
+input MetaobjectsUpsertInput {
+  "The definition's key, such as `company`."
+  definitionKey: String!
+  "From 1 to 250."
+  metaobjects: [MetaobjectInput!]!
+}
+
+"A metaobject to add or update."
+input MetaobjectInput {
+  "The metaobject's id in your system, up to 200 characters. Sending it again updates the same one."
+  externalId: String!
+  "Fields you don't name keep their value."
+  fields: [MetaobjectFieldInput!]
+}
+
+"A value to set on a metaobject."
+input MetaobjectFieldInput {
+  "The key of one of the definition's fields."
+  key: String!
+  "Null clears it."
+  value: String
+}
+
+type MetaobjectsUpsertPayload {
+  "What was written, in the order you sent it, or null when `userErrors` says why nothing changed."
+  metaobjects: [MetaobjectUpserted!]
+  "Empty when every metaobject was written."
+  userErrors: [UserError!]!
+}
+
+"A metaobject that was added or updated."
+type MetaobjectUpserted {
+  "The metaobject's id in your system."
+  externalId: String!
+  "The key of its definition, such as `company`."
+  definitionKey: String!
+}
+
+input MetaobjectDeleteInput {
+  "The definition's key, such as `company`."
+  definitionKey: String!
+  "The metaobject's id in your system."
+  externalId: String!
+}
+
+type MetaobjectDeletePayload {
+  "The `externalId` of the deleted metaobject, or null when `userErrors` says why it is still there."
+  deletedExternalId: String
+  "Empty when the metaobject was deleted."
   userErrors: [UserError!]!
 }
 
@@ -626,6 +1022,8 @@ input CustomerInput {
   "The address alone, such as `jane@example.com`."
   email: String
   name: String
+  "Up to 50. Metafields you don't name keep their value."
+  metafields: [MetafieldInput!]
 }
 
 type CustomersUpsertPayload {

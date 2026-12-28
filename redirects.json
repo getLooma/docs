@@ -1,1 +1,4 @@
-[]
+[
+  { "from": "/inbox/companies/", "to": "/inbox/metaobjects/" },
+  { "from": "/api/mutations/customer-properties-set/", "to": "/api/mutations/metafields-set/" }
+]
