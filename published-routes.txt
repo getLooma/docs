@@ -104,3 +104,4 @@
 /inbox/metafields/
 /inbox/metaobjects/
 /inbox/search-conversations/
+/inbox/customers/

@@ -123,6 +123,9 @@ once the widget's script has loaded.
 
 Visitors who aren't signed in keep the plain snippet and the form.
 
+A customer may write before they sign in. Once they sign in and send a message, the chats they had in that
+browser are filed under them too, unless they had typed a different email.
+
 ## Check that it works
 
 1. Sign in to your website as a test customer and open the chat. The form doesn't appear.
