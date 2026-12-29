@@ -52,6 +52,14 @@ If you can't turn a switch on, get in touch with Looma.
   every integration at once. An integration whose own switch is still on shows "AI is off for the
   organization, so this connector does not use it."
 
+## Choose whether your conversations help improve Looma's AI
+
+Looma keeps copies of resolved conversations, with personal details taken out, to test and improve its AI. This is on unless an admin turns it off.
+
+To turn it off, open **Settings → AI settings** and turn off **Use our conversations to improve Looma's AI**. New messages are then left out. Messages sent while it was on can still be used.
+
+A Shopify store is asked separately. See [Connect your Shopify store](../../integrations/connect-shopify/#choose-whether-the-store-helps-improve-loomas-ai).
+
 ## What happens while AI is off
 
 - No new analysis or suggested reply for those conversations. The **Analysis**

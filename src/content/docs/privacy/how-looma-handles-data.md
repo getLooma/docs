@@ -54,6 +54,10 @@ conversations starts with AI on, and an admin can turn it off.
 
 See [Turn AI on or off](../../ai/turn-ai-on-or-off/).
 
+## Improving Looma's AI
+
+Looma keeps copies of resolved conversations, with personal details taken out, to test and improve its AI. An admin can [turn this off](../../ai/turn-ai-on-or-off/#choose-whether-your-conversations-help-improve-loomas-ai).
+
 ## When you delete a customer
 
 Any member can delete a customer. Looma deletes their name, email, phone and files, and keeps their conversations without personal details. See [Delete a customer](../../inbox/customers/#delete-a-customer).
