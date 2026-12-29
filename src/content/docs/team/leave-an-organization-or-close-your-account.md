@@ -13,6 +13,10 @@ If you are the owner of an organization, Looma asks you to transfer ownership or
 
 ## Leave an organization
 
+:::note
+Owners don't see **Leave organization**. Your account page says that you own the organization and shows **Transfer ownership**, which opens the members page. Transfer ownership first, then leave.
+:::
+
 **Your account** also has **Change email or password**, which opens the page where you change how you sign in.
 
 1. Open the organization you want to leave.
