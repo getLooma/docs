@@ -89,6 +89,8 @@ Under **In effect**, each rule shows as hidden or "shown as" its new name. Click
 
 ## Satisfaction, quality and experience cards
 
+When NPS surveys are on, Insights also shows an NPS section. See [Ask customers for an NPS score](../nps-surveys/).
+
 Further down, cards show how customers rate the help they got and how the conversations score.
 
 - **CSAT by who answered:** two tiles, **Team** and **AI**. Each shows the share of customers who
