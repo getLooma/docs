@@ -43,29 +43,15 @@ Any member can set or clear a metafield on this page, as in a conversation. Name
 
 ## Delete a customer
 
-Admins can delete a customer from their page. Deleting erases their name, email, phone and metadata, and the files in their conversations. Their messages disappear at once, then come back without personal details.
+Any member can delete a customer from their page.
 
 1. Click **Customers** in the sidebar, then click the customer.
 2. Click **Delete customer**.
 3. Read what the confirmation says goes and what stays, then click **Delete customer** again.
 
-Looma shows "The customer was deleted" and takes you back to the list. You can't undo it.
+You can't undo it. The customer's name, email, phone, metadata and files are deleted. Their conversations stay in your inbox without personal details, and your reports don't change.
 
-Ratings, scores, dates and order counts stay in your reports. Conversations stay in your inbox.
-
-Looma uses AI to take personal details, such as names, email addresses and phone numbers, out of the messages. Within a day the messages come back with those details removed, and the conversation shows "Personal details were removed from this conversation." Until then, and whenever the messages are deleted instead, the conversation shows "The messages in this conversation were deleted."
-
-Looma deletes the messages instead of cleaning them when AI is off for the conversation's integration, or when the cleaning fails. The original text is deleted within 24 hours in every case.
-
-AI can miss a detail, so the conversation is also disconnected from the customer.
-
-Other organizations that know the same person keep what they hold.
-
-If the customer writes to you again, they appear as a new customer, without the old conversations. When a customer or a store is erased at Shopify's request, Looma erases the orders, refunds and order actions it holds for them too.
-
-:::note
-Only admins see **Delete customer**. Members can't delete a customer.
-:::
+If the customer writes to you again, they appear as a new customer.
 
 ## Whose conversation a chat is
 

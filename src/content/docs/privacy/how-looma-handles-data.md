@@ -56,7 +56,7 @@ See [Turn AI on or off](../../ai/turn-ai-on-or-off/).
 
 ## When you delete a customer
 
-Admins can delete a customer. Looma erases their name, email and phone and the files in their conversations. It removes personal details from their messages and keeps the messages without them. It deletes the original text within 24 hours, and deletes the messages instead when AI is off. See [Delete a customer](../../inbox/customers/#delete-a-customer).
+Any member can delete a customer. Looma deletes their name, email, phone and files, and keeps their conversations without personal details. See [Delete a customer](../../inbox/customers/#delete-a-customer).
 
 ## Page performance
 
