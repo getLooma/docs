@@ -5,56 +5,31 @@ sidebar:
   order: 6
 ---
 
-Only the organization's owner can download its data or delete it, from **Settings → General**. A deleted organization stops at once and the owner can restore it for 30 days. After that, Looma erases its data.
-
-Admins who are not the owner see a note on the same page that names the owner.
+Only the organization's owner can download its data, delete it or restore it. Admins see who the owner is on the same page.
 
 ## Download your data
 
 1. Open **Settings → General**.
-2. In **Download your data**, keep **Include files** checked to add your files, or clear it for a smaller download.
-3. Click **Download**. Keep your browser open until the download finishes.
+2. In **Download your data**, clear **Include files** if you want a smaller download.
+3. Click **Download**, and keep your browser open until it finishes.
 
-You get one zip with your customers, conversations, issues, help center and settings. You can download up to 5 times a day. Every admin gets an email each time.
+You get one zip with your customers, conversations, issues, help center and settings. You can download it up to 5 times a day.
 
 ## Delete the organization
 
 1. Open **Settings → General**.
-2. In **Delete organization**, click **Delete organization**.
-3. Read what stops now and what is deleted after 30 days.
-4. Type the organization's name to confirm, then click **Delete organization**.
+2. Click **Delete organization**.
+3. Type the organization's name, then click **Delete organization**.
 
-Looma takes you to another organization you belong to. If you have none, you land on the page that creates one, where you can also click **Log out**.
+Everything stops at once, including chat, email, AI, integrations and API tokens, and nobody has access. Messages sent to you after that aren't kept, even if you restore the organization.
 
-### What stops at once
+## Restore the organization
 
-- Access for every member.
-- Email, chat and every other integration, including open chats.
-- AI, alerts, scheduled replies, imports, outgoing webhooks and the help center.
-- API and AI tool tokens, survey links and the forwarding address.
+You have 30 days.
 
-Messages sent to the organization from now on aren't kept, even if you restore it. Shopify, HubSpot and your other tools keep their own data.
-
-Every admin gets an email about the deletion.
-
-## Restore a deleted organization
-
-1. Open the notice that names the deleted organization, or go to the organization from the page you land on.
+1. Open the organization from the organization menu, where it is marked **Deleted**. If you have no other organization, use the link on the page that creates one.
 2. Click **Restore organization**.
 
-Restoring turns back on what the deletion turned off. You can also click **Download** on that page to take your data first. Three days before the erasure, Looma emails you a reminder.
+Everything that the deletion turned off comes back on. You can also download your data from this page.
 
-## What happens after 30 days
-
-Looma deletes:
-
-- Customers' names, emails and phones.
-- Orders, files and connections.
-- Members, settings, macros and help center articles.
-
-Looma keeps, tied to nobody:
-
-- Messages without personal details.
-- Ratings, topics and dates.
-
-Backups hold a copy for up to 30 more days.
+After 30 days, the organization's data is deleted and can't be restored. Looma emails you 3 days before. Every admin also gets an email when the organization is downloaded, deleted or restored.
