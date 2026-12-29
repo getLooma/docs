@@ -65,6 +65,15 @@ Looma shows "Your store is connected." If Looma doesn't open after the install, 
 
 An install link works for one store, or for the stores of one Plus organization. For any other store, click **Create another app**.
 
+## Choose whether the store helps improve Looma's AI
+
+Once a store is connected, admins see the question "Can this store's conversations help improve Looma's AI?" under the setup steps. Neither answer is chosen for you, and no step waits for it.
+
+- **Yes, use them:** messages sent after you answer can be used. Looma takes personal details out first and never copies orders.
+- **No, leave this store out:** new messages from this store's customers are left out.
+
+Until you answer, the store's conversations are left out. You can change the answer at any time on the store's settings page, under **Help improve Looma's AI**. Members who aren't admins see the answer but can't change it. For the organization-wide switch, see [Turn AI on or off](../../ai/turn-ai-on-or-off/).
+
 ## Set it up by hand
 
 To make the app yourself, click **Set it up by hand** on the setup page and follow its steps. The app needs the same access to customer data: in the Dev Dashboard, open the app, then **Settings**, and under **Protected customer data access** click **Manage**.
