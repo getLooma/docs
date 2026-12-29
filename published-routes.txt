@@ -108,3 +108,5 @@
 /integrations/when-an-integration-stops-working/
 /team/download-or-delete-your-organization/
 /team/leave-an-organization-or-close-your-account/
+/ai/review-answers-that-did-not-help/
+/quality/nps-surveys/
