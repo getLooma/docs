@@ -12,7 +12,7 @@ severity, and a daily digest for the rest. Your choices never affect anyone else
 
 ## Turn an event on or off
 
-1. Go to **Settings → Notifications**.
+1. Go to **Settings → Notifications** and open the **My emails** tab.
 2. In the event's row, check or clear **Email me**. The page confirms, for example
    "Thresholds crossed: you will not be emailed."
 
@@ -24,7 +24,7 @@ When **Email me** is cleared and can't be changed, the reason is shown under it:
 
 | Reason shown                                            | What it means                                                                 |
 | ------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| "New-issue notifications are off for the organization." | An admin turned off **Notify the team about each new issue**.                 |
+| "New-issue notifications are off for the organization." | An admin switched off **New issues** in **Settings → Notifications**.         |
 | "No one is emailed about this."                         | **Email goes to** is **Nobody**.                                              |
 | "Only admins are emailed about this."                   | **Email goes to** is **Admins only**, and you're an agent.                    |
 | "You are not among the chosen teams and members."       | **Email goes to** is **Chosen teams and members**, and you aren't among them. |
@@ -34,13 +34,13 @@ cleared **Email me** for that event yourself.
 
 ## Narrow your emails in My delivery
 
-**My delivery** sits under the notifications table. Each choice is saved as soon as you make it.
+**My delivery** is on the **My emails** tab, next to your choices for each event. Each choice is saved as soon as you make it.
 
-| Setting                                | Choices                                                                                                      | Default                            |
-| -------------------------------------- | ------------------------------------------------------------------------------------------------------------ | ---------------------------------- |
-| **Email me about**                     | **Everything my settings above allow**, or **Only issues and conversations assigned to me or that I follow** | Everything my settings above allow |
-| **Email me instantly about issues of** | **Any severity**, **Medium and up**, **High and up** or **Critical only**                                    | Any severity                       |
-| **Less severe issues**                 | **Don't email me**, or **Send a daily digest (07:00 UTC)**                                                   | Don't email me                     |
+| Setting                                | Choices                                                                                          | Default                |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------ | ---------------------- |
+| **Email me about**                     | **Everything I turned on**, or **Only issues and conversations assigned to me or that I follow** | Everything I turned on |
+| **Email me instantly about issues of** | **Any severity**, **Medium and up**, **High and up** or **Critical only**                        | Any severity           |
+| **Less severe issues**                 | **Don't email me**, or **Send a daily digest (07:00 UTC)**                                       | Don't email me         |
 
 These settings only ever remove emails. They never add an email that **Email me** and **Email
 goes to** wouldn't send you.
