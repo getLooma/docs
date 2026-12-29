@@ -34,13 +34,13 @@ cleared **Email me** for that event yourself.
 
 ## Narrow your emails in My delivery
 
-**My delivery** is on the **My emails** tab, under the notifications table. Each choice is saved as soon as you make it.
+**My delivery** is on the **My emails** tab, next to your choices for each event. Each choice is saved as soon as you make it.
 
-| Setting                                | Choices                                                                                                      | Default                            |
-| -------------------------------------- | ------------------------------------------------------------------------------------------------------------ | ---------------------------------- |
-| **Email me about**                     | **Everything my settings above allow**, or **Only issues and conversations assigned to me or that I follow** | Everything my settings above allow |
-| **Email me instantly about issues of** | **Any severity**, **Medium and up**, **High and up** or **Critical only**                                    | Any severity                       |
-| **Less severe issues**                 | **Don't email me**, or **Send a daily digest (07:00 UTC)**                                                   | Don't email me                     |
+| Setting                                | Choices                                                                                          | Default                |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------ | ---------------------- |
+| **Email me about**                     | **Everything I turned on**, or **Only issues and conversations assigned to me or that I follow** | Everything I turned on |
+| **Email me instantly about issues of** | **Any severity**, **Medium and up**, **High and up** or **Critical only**                        | Any severity           |
+| **Less severe issues**                 | **Don't email me**, or **Send a daily digest (07:00 UTC)**                                       | Don't email me         |
 
 These settings only ever remove emails. They never add an email that **Email me** and **Email
 goes to** wouldn't send you.

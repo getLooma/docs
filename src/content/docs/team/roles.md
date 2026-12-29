@@ -25,7 +25,7 @@ ownership to another member.
 | Change the organization's settings, such as tags and thresholds           | No    | Yes   | Yes   |
 | Transfer ownership                                                        | No    | No    | Yes   |
 
-An agent who opens **Settings** sees four pages: **General**, **Teams**, **Notifications** and **Your account**. Their own email
+An agent who opens **Settings** sees **General**, **Teams**, **Notifications**, **Blocked senders** and **Your account**. Their own email
 settings are on the **My emails** tab of **Notifications**.
 
 Being a team lead isn't a role. See [Create teams](../teams/).

@@ -1,6 +1,6 @@
 ---
 title: Leave an organization or close your account
-description: Leave an organization from **Your account**, or close your account. You can restore a closed account for 30 days.
+description: Leave an organization from Your account in Settings, or close your account. You can restore a closed account for 30 days.
 sidebar:
   order: 7
 ---

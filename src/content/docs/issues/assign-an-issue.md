@@ -44,8 +44,8 @@ When you assign an issue to a team:
 In both cases, the other people who [follow the issue](../follow-and-mute-issues/) are emailed
 about who it was assigned to. The emails don't carry anything a customer wrote.
 
-To stop these emails for yourself, go to **Settings → Notifications**, find the
-**Issues assigned to me** row and clear **Email me**.
+To stop these emails for yourself, go to **Settings → Notifications**, open the
+**My emails** tab and clear **Issues assigned to me**.
 
 ## Find issues by assignee
 
