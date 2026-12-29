@@ -13,7 +13,7 @@ about each event under **Email goes to**. Each member then chooses for themselve
 ## Before you start
 
 - To change **Email goes to**, you need the admin role. Other members see the choice as text.
-- Every member sees the table and sets their own **Email me** column. See
+- Every member sets their own **Email me** choices on the **My emails** tab. See
   [Choose which emails you receive](../your-email-settings/).
 
 ## The events
@@ -33,9 +33,8 @@ about each event under **Email goes to**. Each member then chooses for themselve
 
 Some events have extra rules:
 
-- **New issues** are emailed only while **Notify the team about each new issue** is on. Admins
-  find it under **Settings → Issue alerts**, next to **Conversations before
-  a threshold alert**. The member who creates an issue by hand isn't emailed about it.
+- **New issues** are emailed only while the switch on the **New issues** row is on. Admins
+  find it in **Settings → Notifications**, on the **Team** tab. The member who creates an issue by hand isn't emailed about it.
 - **New customer messages** are described in [Customer waiting emails](#customer-waiting-emails).
 - **Integration problems** are described in
   [When an integration stops working](../../integrations/when-an-integration-stops-working/).
@@ -45,7 +44,7 @@ Some events have extra rules:
 
 ## Choose who is emailed about an event
 
-1. Go to **Settings → Notifications**.
+1. Go to **Settings → Notifications** and open the **Team** tab.
 2. In the event's row, choose a value in **Email goes to**. The page confirms, for example
    "Conversations that need a person: email goes to admins only."
 

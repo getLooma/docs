@@ -28,22 +28,21 @@ carry what customers wrote.
 
 Only admins can change these settings.
 
-1. Go to **Settings → Issue alerts**.
+1. Go to **Settings → Issues**.
 2. Change the values you need.
 3. Click **Save thresholds**. The page confirms with "Thresholds saved."
 
-| Setting                                                 | What it does                                                                                                     | Allowed values                | Default                         |
-| ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ----------------------------- | ------------------------------- |
-| **How similar conversations must be to share an issue** | The largest distance at which a conversation still joins its nearest issue. Above it, Looma creates a new issue. | Greater than 0 and at most 2  | 0.25                            |
-| **Conversations before a threshold alert**              | How many conversations an issue needs within the alert window before Looma sends the threshold alert.            | A whole number from 1 to 1000 | 3                               |
-| **Alert window (hours)**                                | The period in which an issue's conversations count toward the threshold.                                         | A whole number from 1 to 720  | 24                              |
-| **Notify the team about each new issue**                | Whether Looma sends the new issue alert.                                                                         | Checked or unchecked          | Unchecked for new organizations |
+| Setting                                                 | What it does                                                                                                     | Allowed values                | Default |
+| ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ----------------------------- | ------- |
+| **How similar conversations must be to share an issue** | The largest distance at which a conversation still joins its nearest issue. Above it, Looma creates a new issue. | Greater than 0 and at most 2  | 0.25    |
+| **Conversations before a threshold alert**              | How many conversations an issue needs within the alert window before Looma sends the threshold alert.            | A whole number from 1 to 1000 | 3       |
+| **Alert window (hours)**                                | The period in which an issue's conversations count toward the threshold.                                         | A whole number from 1 to 720  | 24      |
 
 A smaller distance gives more issues, each more specific. A larger one gives fewer,
 broader issues.
 
-Organizations created before this setting keep their choice for **Notify the team about each new
-issue**.
+Whether Looma sends the new issue alert is not on this page. Admins switch it on or off in
+**Settings → Notifications**, on the **New issues** row. It is off for new organizations.
 
 With the organization's threshold, an issue alerts when the conversations it received within the
 alert window reach the number you set. By default, that is 3 conversations in 24 hours. The alert
@@ -121,7 +120,8 @@ Members can't set **Regressed** themselves. Once you have looked at a regressed 
 
 ## Choose who is emailed
 
-The table in **Settings → Notifications** has one row for each alert.
+The table in **Settings → Notifications** has one row for each alert. Admins find it on the
+**Team** tab, and every member finds their own choices on **My emails**.
 
 - **Email goes to** is the organization's choice, set by admins: **All members**, **Admins only**,
   **Nobody**, or **Chosen teams and members**. It starts on **All members**.

@@ -47,7 +47,7 @@ Looma checks your sending domain once a day, and again an hour later when a chec
 
 ## Choose who is told
 
-By default, every admin is emailed, and your Slack and Discord channels get a message. To change this, go to **Settings → Notifications** and find the **Integration problems** row. See [Choose who gets notification emails](../../team/email-notifications/).
+By default, every admin is emailed, and your Slack and Discord channels get a message. To change this, go to **Settings → Notifications** and find the **Integration problems** row on the **Team** tab. An email about a broken Slack, Linear or Discord channel opens the **Channels** tab. See [Choose who gets notification emails](../../team/email-notifications/).
 
 ## What Looma doesn't alert you about
 

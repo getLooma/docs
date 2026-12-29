@@ -1,11 +1,11 @@
 ---
 title: Leave an organization or close your account
-description: Leave an organization from the menu behind your name, or close your account. You can restore a closed account for 30 days.
+description: Leave an organization from **Your account**, or close your account. You can restore a closed account for 30 days.
 sidebar:
   order: 7
 ---
 
-Anyone can leave an organization or close their own account from the menu behind their name. Leaving removes your access to one organization. Closing ends your access to all of them, and you can restore your account for 30 days.
+Anyone can leave an organization or close their own account from **Settings → Your account**. Leaving removes your access to one organization. Closing ends your access to all of them, and you can restore your account for 30 days.
 
 ## Before you start
 
@@ -13,9 +13,12 @@ If you are the owner of an organization, Looma asks you to transfer ownership or
 
 ## Leave an organization
 
+**Your account** also has **Change email or password**, which opens the page where you change how you sign in.
+
 1. Open the organization you want to leave.
-2. Click your name at the bottom of the sidebar, then click **Leave organization**.
-3. Read the dialog, then confirm.
+2. Click your name at the bottom of the sidebar, then click **Your account**.
+3. Click **Leave organization**.
+4. Read the dialog, then confirm.
 
 You lose access to the organization at once. Your account and your other organizations stay, and an admin can invite you back. Looma shows you another organization, or the page that creates one if you have none left.
 
@@ -23,7 +26,7 @@ Your open conversations and issues become unassigned, and your scheduled replies
 
 ## Close your account
 
-1. Click your name at the bottom of the sidebar, then click **Close account**. If you have no organization, the button is on the page that creates one. It is also on the page of a deleted organization.
+1. Click your name at the bottom of the sidebar, then click **Your account**, then **Close account**. If you have no organization, the button is on the page that creates one. It is also on the page of a deleted organization.
 2. To delete your account right away, select **Delete everything now**. You won't be able to restore it.
 3. Type your email address to confirm, then click **Close account**.
 

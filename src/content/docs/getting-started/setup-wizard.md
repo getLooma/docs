@@ -149,7 +149,7 @@ range and nothing is saved.
 These settings apply to the whole team. Each member chooses which emails they get in
 **Settings → Notifications**.
 
-To change the thresholds later, go to **Settings → Issue alerts**. Only admins can change them.
+To change the thresholds later, go to **Settings → Issues**. Only admins can change them. To switch new-issue emails on or off later, use the **New issues** row in **Settings → Notifications**.
 
 ## Step 6: A first look at Looma
 
