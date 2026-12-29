@@ -53,6 +53,18 @@ You can't undo it. The customer's name, email, phone, metadata and files are del
 
 If the customer writes to you again, they appear as a new customer.
 
+## Delete old customers automatically
+
+Admins can have Looma delete customers you haven't been in touch with for 1, 2, 3 or 5 years. It is off until an admin turns it on.
+
+1. Click **Settings → General**.
+2. In the **Old customers** card, choose a length in **Delete customers after**. Looma shows how many customers would be deleted first.
+3. Click **Save**, then confirm.
+
+Every admin gets an email with the date of the first deletions, at least 7 days away. Until then, you can turn it off and nobody is deleted. To turn it off, choose **Never** and click **Save**.
+
+Being in touch means a message in either direction, or an order. Customers are deleted the same way as when you [delete them yourself](#delete-a-customer), and you can't undo it.
+
 ## Whose conversation a chat is
 
 Looma files a chat conversation under a customer only when the visitor proves who they are:
