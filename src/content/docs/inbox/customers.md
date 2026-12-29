@@ -55,22 +55,15 @@ If the customer writes to you again, they appear as a new customer.
 
 ## Delete old customers automatically
 
-Admins can have Looma delete customers you haven't been in touch with for 1, 2, 3 or 5 years. It is off until an admin turns it on. A customer is deleted the same way as when you delete them yourself.
+Admins can have Looma delete customers you haven't been in touch with for 1, 2, 3 or 5 years. It is off until an admin turns it on.
 
 1. Click **Settings → General**.
-2. In the **Old customers** card, choose a length in **Delete customers after**.
-3. Read how many customers would be deleted first, then click **Save**.
-4. Read the confirmation, then click **Turn on**. To change the length later, click **Save** in the confirmation instead.
+2. In the **Old customers** card, choose a length in **Delete customers after**. Looma shows how many customers would be deleted first.
+3. Click **Save**, then confirm.
 
-To turn it off, choose **Never** and click **Save**. It takes effect at once.
+Every admin gets an email with the date of the first deletions, at least 7 days away. Until then, you can turn it off and nobody is deleted. To turn it off, choose **Never** and click **Save**.
 
-A customer counts as out of touch since the latest message between you and them, in either direction, from a person or the AI, or their latest order, whichever is later. Internal notes don't count. A customer with no messages or orders counts from when they first appeared in Looma.
-
-:::note
-After every change that leaves the setting on, nobody is deleted for 7 days, and every admin gets an email with the length and the date of the first deletions. Turn it off before that date and nobody is deleted.
-:::
-
-After the 7 days, Looma deletes customers hourly, up to 200 an hour for your organization. Just before it deletes a customer, it checks again, so someone who has just written to you is kept. You can't undo a deletion. Only admins can see or change this setting.
+Being in touch means a message in either direction, or an order. Customers are deleted the same way as when you [delete them yourself](#delete-a-customer), and you can't undo it.
 
 ## Whose conversation a chat is
 
