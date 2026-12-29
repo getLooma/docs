@@ -1,11 +1,11 @@
 ---
 title: Leave an organization or close your account
-description: Leave an organization from the menu behind your name, or close your account to remove your personal data from Looma for good.
+description: Leave an organization from the menu behind your name, or close your account. You can restore a closed account for 30 days.
 sidebar:
   order: 7
 ---
 
-Anyone can leave an organization or close their own account from the menu behind their name. Leaving removes your access to one organization. Closing deletes your account and can't be undone.
+Anyone can leave an organization or close their own account from the menu behind their name. Leaving removes your access to one organization. Closing ends your access to all of them, and you can restore your account for 30 days.
 
 ## Before you start
 
@@ -24,20 +24,21 @@ Your open conversations and issues become unassigned, and your scheduled replies
 ## Close your account
 
 1. Click your name at the bottom of the sidebar, then click **Close account**. If you have no organization, the button is on the page that creates one. It is also on the page of a deleted organization.
-2. Read what is deleted and what stays.
+2. To delete your account right away, select **Delete everything now**. You won't be able to restore it.
 3. Type your email address to confirm, then click **Close account**.
 
-Closing is immediate and can't be undone.
+You lose access at once. Your name, email, picture and sign-in are deleted after 30 days. Replies you sent stay with each organization, shown as **Former member**, along with text you typed, including a signature.
 
-| Deleted                           | Stays with each organization                                      |
-| --------------------------------- | ----------------------------------------------------------------- |
-| Your name, email and picture      | Replies you sent, shown as **Former member** within a few minutes |
-| Your sign-in                      | Text you typed, including a signature                             |
-| Your access to every organization |                                                                   |
+Your open conversations and issues become unassigned, and your scheduled replies are cancelled, in every organization. Looma emails the owner of each organization you belonged to, and sends you an email with the date until which you can restore your account.
 
-Your open conversations and issues become unassigned, and your scheduled replies are cancelled, in every organization. Looma emails the owner of each organization you belonged to, and sends you an email to confirm. You can sign up again later with the same email address, as a new account.
+## Restore a closed account
 
-If you have a deleted organization, you can no longer restore it once your account is closed.
+1. Within 30 days, sign in with the same email address.
+2. Click **Restore my account**.
+
+Your name, email and picture come back, also on replies you sent. If you deleted an organization, you can restore it until its own date. To rejoin another organization, ask one of its admins to invite you.
+
+To begin with a new account instead, click **Start fresh**, then **Delete and start fresh**. Your old account is deleted, along with any chance to restore an organization you deleted. After 30 days, signing in also starts a new account.
 
 :::note
 If you remove a member instead, the same happens to their conversations, issues and scheduled replies. See [Roles](../roles/).
