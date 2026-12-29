@@ -62,6 +62,8 @@ Looma keeps copies of resolved conversations, with personal details taken out, t
 
 Any member can delete a customer. Looma deletes their name, email, phone and files, and keeps their conversations without personal details. See [Delete a customer](../../inbox/customers/#delete-a-customer).
 
+An admin can also have Looma delete customers you haven't been in touch with for 1, 2, 3 or 5 years. It is off by default. See [Delete old customers automatically](../../inbox/customers/#delete-old-customers-automatically).
+
 ## Page performance
 
 To measure how fast the Looma app loads and responds, your browser sends Looma a few measurements
