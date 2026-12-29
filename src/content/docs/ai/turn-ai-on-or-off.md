@@ -54,13 +54,11 @@ If you can't turn a switch on, get in touch with Looma.
 
 ## Choose whether your conversations help improve Looma's AI
 
-Looma keeps a copy of resolved conversations, with personal details taken out, to test and improve its AI. A copy isn't linked to your organization or your customers, and Looma never sells it or shares it with other organizations. The switch is on unless an admin turns it off.
+Looma keeps copies of resolved conversations, with personal details taken out, to test and improve its AI. This is on unless an admin turns it off.
 
-To turn it off, an admin opens **Settings → AI settings** and turns off **Use our conversations to improve Looma's AI** under **Help improve Looma's AI**. Other members see whether it is on, but can't change it.
+To turn it off, open **Settings → AI settings** and turn off **Use our conversations to improve Looma's AI**. New messages are then left out. Messages sent while it was on can still be used.
 
-Turning it off affects new messages only. Messages sent while it was on can still be used, and copies already kept stay. Turn it on again at any time.
-
-For Shopify stores, see [Connect your Shopify store](../../integrations/connect-shopify/#choose-whether-the-store-helps-improve-looma-s-ai).
+A Shopify store is asked separately. See [Connect your Shopify store](../../integrations/connect-shopify/#choose-whether-the-store-helps-improve-loomas-ai).
 
 ## What happens while AI is off
 

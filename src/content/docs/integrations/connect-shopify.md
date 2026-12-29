@@ -67,12 +67,7 @@ An install link works for one store, or for the stores of one Plus organization.
 
 ## Choose whether the store helps improve Looma's AI
 
-Once a store is connected, admins see the question "Can this store's conversations help improve Looma's AI?" under the setup steps. Neither answer is chosen for you, and no step waits for it.
-
-- **Yes, use them:** messages sent after you answer can be used. Looma takes personal details out first and never copies orders.
-- **No, leave this store out:** new messages from this store's customers are left out.
-
-Until you answer, the store's conversations are left out. You can change the answer at any time on the store's settings page, under **Help improve Looma's AI**. Members who aren't admins see the answer but can't change it. For the organization-wide switch, see [Turn AI on or off](../../ai/turn-ai-on-or-off/).
+After a store is connected, Looma asks admins "Can this store's conversations help improve Looma's AI?" The store's conversations are left out until an admin answers **Yes, use them**. You can change the answer on the store's page at any time.
 
 ## Set it up by hand
 

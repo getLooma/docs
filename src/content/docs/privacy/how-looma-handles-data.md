@@ -56,11 +56,7 @@ See [Turn AI on or off](../../ai/turn-ai-on-or-off/).
 
 ## Improving Looma's AI
 
-Unless an admin turns it off, Looma keeps a copy of your resolved conversations to test and improve its AI. Before a copy is kept, names, email addresses, phone numbers, links, order numbers and other personal details are taken out. Files, pictures, internal notes and orders are never copied, and neither are conversations with a safety concern.
-
-A copy isn't linked to your organization, your customers or the original conversation. Looma doesn't sell copies or give them to other organizations.
-
-Admins turn this off in **Settings → AI settings**. After that, new messages aren't used; messages sent while it was on can still be used. For a connected Shopify store, Looma does this only if an admin said yes for that store. See [Turn AI on or off](../../ai/turn-ai-on-or-off/#choose-whether-your-conversations-help-improve-looma-s-ai).
+Looma keeps copies of resolved conversations, with personal details taken out, to test and improve its AI. An admin can [turn this off](../../ai/turn-ai-on-or-off/#choose-whether-your-conversations-help-improve-loomas-ai).
 
 ## When you delete a customer
 
