@@ -29,6 +29,10 @@ The snippet doesn't change, so you don't need to update your pages. A new site s
 snippet pasted into it. On a site you removed, the widget stops appearing even if the snippet is
 still there.
 
+A connected Shopify store is always allowed, on its `myshopify.com` address and on its own domain, so
+you don't add it to the list. With a store connected, the list may be empty. When you disconnect the
+store, its addresses are no longer allowed.
+
 ## Copy the snippet again
 
 Under **Install snippet**, click **Copy snippet**. It's the same snippet until you rotate the key.

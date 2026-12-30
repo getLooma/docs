@@ -1,6 +1,6 @@
 ---
 title: Get help from Looma
-description: Chat with Looma's support team from Help in the app or from Looma's public pages, or send an email to the support address.
+description: Chat with Looma's support team or request a feature from Help in the app, chat from Looma's public pages, or send an email.
 sidebar:
   order: 4
 ---
@@ -11,11 +11,21 @@ To reach Looma's support team, click **Help** in the sidebar of the app and star
 ## Chat from the app
 
 1. Click **Help** in the sidebar.
-2. Read the notice in the **Chat with Looma support** dialog. The support team sees your name, your
-   email address and which organization you are in.
-3. Click **Start chat** and write your message.
+2. Click **Chat with us** and write your message.
+
+The support team sees your name, your email address and which organization you are in.
 
 Don't paste your customers' personal data into the chat. Share a link to the conversation instead.
+
+## Request a feature
+
+Tell us what you would like Looma to do. Every member can send a request.
+
+1. Click **Help** in the sidebar, then **Request a feature**.
+2. Answer **What would you like Looma to do?** You can also say how it would help you.
+3. Click **Send request**.
+
+Our team reads every request. If we have a question, we email you.
 
 ## Read the docs
 

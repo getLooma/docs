@@ -17,7 +17,8 @@ is off in a new organization until an admin turns it on.
 - **By hand.** Click **Log a conversation** in the inbox for a phone call, a walk-in, or a
   message from a channel Looma doesn't connect. Enter the **Customer email** and the
   **Message**, and optionally the **Customer name** and a **Subject**, then click **Create
-  conversation**.
+  conversation**. A logged conversation is a record: you can't send a message from it, unless the
+  customer writes in it later.
 
 Everything in the inbox works without AI: you can open the conversation, reply to it,
 [set its status, assignee and priority](../../inbox/conversation-settings/) and
