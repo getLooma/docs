@@ -47,7 +47,7 @@ before you save.
   [Send data](../../api/send-data/#send-customer-details).
 - **From your website's chat:** add `metafields` to the token of
   [a signed-in customer](../../integrations/identify-signed-in-customers/#send-details-about-the-customer).
-- **By hand:** in a conversation, find **Customer details**, click **Show all** and edit the value.
+- **By hand:** in a conversation, open the **Customer** tab, find **Customer details**, click **Show all** and edit the value.
 
 The latest value wins, wherever it came from. The next time your system sends the metafield, it replaces a value
 your team changed by hand.

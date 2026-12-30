@@ -48,8 +48,8 @@ You can link a customer before you send the metaobject. Looma shows its id until
 
 ## See them in a conversation
 
-A linked metaobject shows under **Customer details** beside each of the customer's conversations, with its title,
-its fields and where they came from. To hide a field there, edit the definition and turn off its **Show on
+A linked metaobject shows in the **Customer** tab of each of the customer's conversations, under **Customer
+details**, with its title, its fields and where they came from. To hide a field there, edit the definition and turn off its **Show on
 conversations**.
 
 ## Use the fields

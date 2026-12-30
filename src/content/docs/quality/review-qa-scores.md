@@ -16,8 +16,8 @@ Admins see every score and can correct any of them. A member can dispute one of 
   AI, and **By issue**. Team leads see the members of the teams they lead. Other members see
   **Your scores, last 30 days** and the AI's. A member's averages appear only after five reviewed
   conversations.
-- **Quality** section of a conversation: for each person who replied, every criterion with its
-  score and its reason. A corrected score shows "Corrected by", the admin's name, the date and the
+- **Quality** tab of a conversation: for each person who replied, every criterion with its
+  score. Click a criterion to see the reason. A corrected score shows "Corrected by", the admin's name, the date and the
   AI's original score.
 
 A member who sent a suggested reply in a reviewed conversation shows "Sent an AI-drafted reply" in
@@ -28,7 +28,7 @@ conversations in its own column.
 
 You need the admin role.
 
-1. Open a reviewed conversation and find **Quality**.
+1. Open a reviewed conversation and click the **Quality** tab.
 2. Click **Correct scores**.
 3. Choose a new score from 1 to 5, or **Not applicable**, for each criterion you change.
 4. Add a **Note (optional)**, up to 500 characters.
@@ -39,7 +39,7 @@ reference. To go back, choose **Undo correction** and save.
 
 ## Dispute your score
 
-1. Open the conversation and find your score in **Quality**.
+1. Open the conversation, click the **Quality** tab and click the criterion you disagree with.
 2. Click **Dispute**, followed by the criterion's name and "score".
 3. Under **Why do you disagree with this score?**, explain in up to 500 characters.
 4. Click **Send dispute**.
@@ -54,7 +54,7 @@ You need the admin role. **Open disputes** on the **Quality** page lists the dis
 an answer.
 
 1. Open the conversation from **Open disputes**.
-2. In **Quality**, find the disputed score.
+2. In the **Quality** tab, find the disputed score.
 3. To change it, choose a **Corrected score** from 1 to 5, or **Not applicable**, and click
    **Correct score**. To keep it, click **Keep score**.
 
