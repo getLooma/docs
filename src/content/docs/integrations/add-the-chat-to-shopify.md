@@ -19,10 +19,10 @@ Admins add Looma's chat to a connected Shopify store from the Shopify setup page
 2. In the step **Add the chat to your store**, find your store and click **Set up the chat**.
 3. Wait while Looma adds the chat to the app in Shopify. The page says this takes about a minute. If it stops, click **Try again**.
 
-Looma turns your chat widget on, allows your store's addresses as its sites, and prepares the app. When a store connects, Looma does this by itself, so you may find it ready. If a member had switched the chat widget off, **Set up the chat** turns it on again.
+Looma turns your chat widget on and prepares the app. When a store connects, Looma does this by itself, so you may find it ready. If a member had switched the chat widget off, **Set up the chat** turns it on again.
 
 :::note
-Your chat widget allows up to 20 sites. If it already has 20, the setup stops with a message. Remove a site on the chat widget's page, then try again.
+Your store is always allowed to show the chat, so you don't add its address to the chat widget's **Allowed origins**.
 :::
 
 ## Switch it on in your theme
