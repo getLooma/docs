@@ -7,14 +7,17 @@ sidebar:
 
 Admins manage the plan in **Settings → Billing**: choose one, start it before the trial ends, change it or cancel it. Card details are entered on Stripe's pages, and Looma never sees them.
 
-Every plan has unlimited conversations and teammates. The billing page and the [pricing page](https://getlooma.io/pricing) show what each plan includes.
+Every plan has unlimited conversations and teammates. The [pricing page](https://getlooma.io/pricing) shows what each plan includes.
 
 ## Try Growth for 14 days
 
 1. Open **Settings → Billing**.
 2. Click **Start 14-day Growth trial, no card**.
 
-Each person gets one free trial, however many organizations they have. The AI works on up to 100 conversations during the trial. Looma emails your admins 7, 3 and 1 days before it ends. Without a payment method, your organization then moves to Free.
+Each person gets one free trial, however many organizations they have. The AI works on up to 100 conversations during the trial.
+
+- **Without a payment method:** your organization moves to Free when the trial ends, and you pay nothing. Looma emails your admins 7, 3 and 1 days before.
+- **With one:** the trial becomes the plan you chose. Looma emails your admins the date and the price 5 days before the first charge.
 
 ## Start your plan during the trial
 
@@ -31,8 +34,9 @@ You are charged today, and the trial's AI limit goes away. If the payment doesn'
 1. Click **Choose a plan**.
 2. Click **Choose** under the plan you want.
 3. Enter your payment details on Stripe's page.
+4. Tick the box to agree to the terms, the monthly renewal and an immediate start, then confirm.
 
-If your organization has a discount, it is taken off by itself. The billing page shows it and the day it ends, and Looma emails your admins 30 days before that day.
+If your organization has a discount, it is taken off by itself. The billing page shows it and the day it ends, and Looma emails your admins 30 and 7 days before that day.
 
 ## Change your plan
 
@@ -54,6 +58,15 @@ A smaller plan never deletes anything. What it doesn't include is paused or lock
 Everything works until the end of the period you paid for. Your organization then moves to Free and you aren't charged again. To change your mind before that day, click **Keep my plan**.
 
 A discount ends with the plan. If you buy a plan again later, you pay the usual price.
+
+## Withdraw within 14 days (EU and UK)
+
+If you bought the plan for yourself in the EU or the UK, you can take the purchase back within 14 days, without giving a reason. The billing page shows the last day.
+
+1. Click **Withdraw from contract here**.
+2. Check your name, then click **Confirm withdrawal**.
+
+Looma emails you a receipt. Within 14 days, we end the plan and send the money for the unused part back to your card. Your organization moves to Free, and nothing is deleted.
 
 ## If a payment fails
 
