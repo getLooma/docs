@@ -6,13 +6,21 @@ sidebar:
   order: 6
 ---
 
-Each request costs points for what it asks for, not for how often you ask. A token has a budget of
-points that fills up again every second.
+Each request costs points for what it asks for, not for how often you ask. Your organization has a budget
+of points that fills up again every second. Its size depends on your plan.
 
-|                   | Points it holds | Points it gets back |
-| ----------------- | --------------- | ------------------- |
-| A token           | 2,000           | 100 per second      |
-| Your organization | 5,000           | 250 per second      |
+| Plan    | Points your organization holds | Points it gets back |
+| ------- | ------------------------------ | ------------------- |
+| Free    | No API                         | No API              |
+| Starter | 2,500                          | 125 per second      |
+| Growth  | 5,000                          | 250 per second      |
+| Scale   | 10,000                         | 500 per second      |
+
+All your tokens share that budget. One token can hold up to 2,000 points and gets back 100 per second. On
+Scale, one token can hold up to 4,000 and gets back 200 per second.
+
+An admin sees your organization's amounts on the API integration's page in Looma. When your plan changes,
+the new amounts apply to your next request.
 
 ## What a request costs
 

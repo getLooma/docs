@@ -30,6 +30,7 @@ and `message` says what to do.
 | `BAD_REQUEST`                 | 400    | Correct what the message names: a field that doesn't exist, a missing argument or a missing header.      |
 | `MAX_COST_EXCEEDED`           | 400    | Ask for fewer items. See [what a request costs](/api/limits/#what-a-request-costs).                      |
 | `UNAUTHENTICATED`             | 401    | Check that the token is complete, and not revoked or past its end date.                                  |
+| `PLAN_REQUIRED`               | 402    | Your plan doesn't include the API. An admin chooses a plan, or updates the payment, on the Billing page. |
 | `ACCESS_DENIED`               | 403    | Create a token with the access in `requiredAccess`. If the integration is off, turn it on from its page. |
 | `NOT_FOUND`                   | 404    | Check the address: `https://api.getlooma.io/graphql`.                                                    |
 | `IDEMPOTENCY_KEY_IN_PROGRESS` | 409    | The first request with this key is still running. Wait a moment and send it again.                       |

@@ -109,3 +109,5 @@
 /team/download-or-delete-your-organization/
 /team/leave-an-organization-or-close-your-account/
 /inbox/merge-email-conversations/
+/ai/ai-credits/
+/team/plans-and-billing/
