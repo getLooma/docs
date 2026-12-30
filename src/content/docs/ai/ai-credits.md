@@ -14,20 +14,28 @@ AI credits measure the work the AI does for you. Each paid plan includes some ev
 | Growth  | 15,000                |
 | Scale   | 50,000                |
 
-A typical conversation with suggested replies uses about 11 credits. Longer conversations use more. Included credits start again on the 1st of each month (UTC), and unused ones don't carry over.
+A typical conversation with suggested replies uses about 11 credits. Longer conversations use more. Unused credits don't carry over.
+
+## When your credits renew
+
+On a paid plan, credits renew every month on the day your plan does. **Settings → Billing** shows the date.
+
+- **You move to a larger plan:** you get the extra credits for the days left at once.
+- **A renewal payment is late:** you have half of the month's credits until it goes through, and no extra ones.
+- **Your trial becomes a paid plan:** a tenth of the credits is ready at once, and the rest when your first payment goes through.
 
 AI work that fails because of Looma isn't counted.
 
 ## See what used your credits
 
-Open **Settings → AI usage**. You see the credits used this month, what used them and whether you are on track. **History** shows past months. A conversation's page shows admins the credits it used.
+Open **Settings → AI usage**. You see the credits used since they last renewed, what used them and whether you are on track. **History** shows past months. A conversation's page shows admins the credits it used.
 
 ## Allow extra credits
 
 Extra credits cost $10 per 1,000. They are off until an admin allows them, and need a paid plan.
 
 1. Open **Settings → Billing**.
-2. Under **AI this month**, enter a **Monthly limit for extra credits**.
+2. Under **AI credits**, enter a **Monthly limit for extra credits**.
 3. Click **Allow extra credits**.
 
 To turn them off, click **Stop extra credits**.
@@ -35,7 +43,7 @@ To turn them off, click **Stop extra credits**.
 ## When the credits are used
 
 - **With extra credits allowed:** the AI goes on, then pauses at your limit.
-- **Without them:** the AI pauses until next month, and new messages go to your team.
+- **Without them:** the AI pauses until your credits renew, and new messages go to your team.
 
 Looma emails your admins when 80% and 100% of the included credits are used, and at 80%, 90%, 95% and 100% of your limit on extra ones.
 
