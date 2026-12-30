@@ -1,0 +1,45 @@
+---
+title: See and control your AI credits
+description: AI credits measure the work the AI does. Admins see what used them, and can allow extra credits up to a monthly limit.
+sidebar:
+  order: 8
+---
+
+AI credits measure the work the AI does for you. Each paid plan includes some every month, and admins can allow extra ones up to a limit they choose.
+
+| Plan    | AI credits each month |
+| ------- | --------------------- |
+| Free    | No AI                 |
+| Starter | 3,000                 |
+| Growth  | 15,000                |
+| Scale   | 50,000                |
+
+A typical conversation with suggested replies uses about 11 credits. Longer conversations use more. Included credits start again on the 1st of each month (UTC), and unused ones don't carry over.
+
+AI work that fails because of Looma isn't counted.
+
+## See what used your credits
+
+Open **Settings → AI usage**. You see the credits used this month, what used them and whether you are on track. **History** shows past months. A conversation's page shows admins the credits it used.
+
+## Allow extra credits
+
+Extra credits cost $10 per 1,000. They are off until an admin allows them, and need a paid plan.
+
+1. Open **Settings → Billing**.
+2. Under **AI this month**, enter a **Monthly limit for extra credits**.
+3. Click **Allow extra credits**.
+
+To turn them off, click **Stop extra credits**.
+
+## When the credits are used
+
+- **With extra credits allowed:** the AI goes on, then pauses at your limit.
+- **Without them:** the AI pauses until next month, and new messages go to your team.
+
+Looma emails your admins when 80% and 100% of the included credits are used, and at 80%, 90%, 95% and 100% of your limit on extra ones.
+
+## Related
+
+- [Choose, change or cancel your plan](../../team/plans-and-billing/)
+- [Turn AI on or off](../turn-ai-on-or-off/)
