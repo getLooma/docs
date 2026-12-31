@@ -13,7 +13,13 @@ Admins connect a store from the Shopify setup page. Looma creates its own app in
 - You need a Shopify account that can develop apps and install them on the store.
 - Shopify may ask for your passkey, so use a device where you can sign in with it.
 
-To open the setup page, click **Integrations** in the sidebar, then **Add connector**, and choose **Shopify**. Looma marks each step done as you go. You can leave and come back, and you continue where you stopped.
+To open the setup page, click **Integrations** in the sidebar, then **Add connector**, and choose **Shopify**. Looma marks each step done as you go. **Add connector** then **Shopify** always starts a new app.
+
+## Finish or cancel an unfinished setup
+
+If you leave before a store is connected, the **Integrations** page lists the app as **Setup not finished**. Click **Finish setup** to continue where you stopped; the address of the setup page keeps its place when you reload it. To drop the app instead, open the setup and click **Cancel this setup**, then confirm.
+
+While Shopify has not yet created an app, **Add connector** then **Shopify** reopens that setup instead of starting another.
 
 ## 1. Let Looma create its app
 
