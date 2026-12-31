@@ -28,6 +28,12 @@ a minute.
 - **The file is blocked:** nobody can open it. The visitor sees "This file was blocked", and the
   conversation in Looma says why. A file with a password is blocked too, because Looma can't check it.
 
+## Videos in a conversation
+
+A video in a conversation has a round play button. If the video is 10 MB or smaller, Looma shows its
+first picture, so you can see what it is before you play it. A bigger video shows the button alone
+and loads only when you click it. If your browser can't play a video, you can still download it.
+
 ## Who answers a message with a file
 
 A person does. If the AI answers visitors in your chat, it hands the conversation to your team as
