@@ -64,7 +64,7 @@ the column. Text that already fits shows no tooltip.
 
 The **Channel** column shows the icon and name of the channel each conversation arrived through,
 such as **Chat widget** or **Email**. On a phone, the channel appears beside the time. The names
-match the ones in the **Channel** filter.
+match the ones in the **Channel** filter. A conversation your team [logged by hand](../../getting-started/first-conversation/) shows **Logged**, not **Chat widget**. The **Channel** filter and **Insights** still count it under **Chat widget**.
 
 ## Filter by tags
 

@@ -15,7 +15,7 @@ A customer is listed when they have a conversation outside Spam and you know the
 
 - the name, or the email or phone when there is no name;
 - how many conversations they have, and how many are open;
-- up to two of the metafields shown on conversations.
+- up to two of the metafields shown on conversations, in a **Metadata** column. The column appears once your organization has a customer field or a customer has a value in one.
 
 People who never wrote to you, such as other buyers in your store, aren't listed. A chat visitor who left no name, email or phone isn't listed either; their conversation stays in the inbox.
 
