@@ -12,7 +12,7 @@ the customer gets it.
 ## Before you start
 
 - The conversation came by email or through the chat widget. Other channels offer no attaching.
-- Photos, PDFs, text files, spreadsheets and Office documents are accepted. Looma decides a file's
+- Photos, MP4 and iPhone (MOV) videos, PDFs, text files, spreadsheets and Office documents are accepted. Looma decides a file's
   type from its contents, not from its name.
 - A reply carries up to 10 files and 25 MB in all.
 
@@ -51,6 +51,7 @@ again. In the chat widget, the visitor already has your text and never sees the 
 
 ## Good to know
 
+- Videos from customers play in the conversation when you press **Play**, with a **Download** button beside them. This also applies to voice messages and videos from WhatsApp, Messenger, Instagram and phone conversations.
 - **Send later** doesn't work while a file is attached. See [Send a reply later](../send-a-reply-later/).
 - A file you attached but didn't send is visible only to you, and Looma deletes it after 24 hours.
 - Visitors can send you files too. See [Files in the chat widget](../../integrations/files-in-chat/).
