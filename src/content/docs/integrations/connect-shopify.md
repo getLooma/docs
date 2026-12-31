@@ -17,10 +17,11 @@ To open the setup page, click **Integrations** in the sidebar, then **Add connec
 
 ## 1. Let Looma create its app
 
-1. Choose what Looma may do. Looma always reads your orders and customers. **Change orders** and **Read products** are optional, and you can change them later.
-2. Click **Create the app**, then **Sign in to Shopify**.
-3. Check that Shopify shows the same code as Looma, and approve.
-4. If your account has several Shopify organizations, choose the one to create the app in.
+1. Name the app, up to 30 characters. Shopify and Looma both show this name, so you can tell your apps apart. You can change it later.
+2. Choose what Looma may do. Looma always reads your orders and customers. **Change orders** and **Read products** are optional, and you can change them later.
+3. Click **Create the app**, then **Sign in to Shopify**.
+4. Check that Shopify shows the same code as Looma, and approve.
+5. If your account has several Shopify organizations, choose the one to create the app in.
 
 Keep the app in Shopify. Deleting it disconnects your stores.
 
@@ -61,9 +62,24 @@ This step is required. The app's access then works only from Looma.
 1. Click **Install on your store**.
 2. Choose the store and approve the install.
 
-Looma shows "Your store is connected." If Looma doesn't open after the install, open **Looma** from **Apps** in your Shopify admin to finish.
+Looma shows "Your store is connected." If Looma doesn't open after the install, open the app from **Apps** in your Shopify admin, under the name you gave it, to finish.
 
-An install link works for one store, or for the stores of one Plus organization. For any other store, click **Create another app**.
+## Connect another store
+
+An install link works for one store, or for the stores of one Plus organization.
+
+- **Another store of the same Plus organization**: open a connected store in **Integrations**, and on the **Stores** tab click **Install on another store**.
+- **Any other store**: add a new Shopify integration. Click **Integrations**, then **Add connector**, and choose **Shopify**. Give its app its own name.
+
+## Change the app's name or access
+
+Open the store in **Integrations**, then the **Looma app** tab. Change the name or what Looma may do, and click **Save**. It applies to every store that uses the app. Each store has to approve any access you add.
+
+## If two Looma apps are on one store
+
+Both keep working, and each order and customer counts once. The store says **Needs attention**, because it can show the chat twice, and one app can lose its Shopify sign-in while the other goes on.
+
+We suggest keeping one. [Delete the integration](../turn-off-or-delete-an-integration/) you don't need, then uninstall its app in Shopify. The store stays connected through the other app, and your customers and conversations stay.
 
 ## Choose whether the store helps improve Looma's AI
 
