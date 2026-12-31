@@ -39,6 +39,8 @@ WhatsApp takes one file with each reply. Your text goes with it and can have up 
 
 WhatsApp doesn't take iPhone MOV videos or HEIC photos. Save them as MP4 or JPG first. To send several files, send several replies.
 
+Some MP4 videos use a newer format that WhatsApp can't play, for example H.265 from a recent iPhone. Looma says so when you attach one. Export the video again as a standard MP4, with H.264 video and AAC sound.
+
 ## While files are checked
 
 You can send the reply before every check has finished.
