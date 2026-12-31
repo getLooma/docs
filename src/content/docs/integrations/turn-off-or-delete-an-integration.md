@@ -28,7 +28,8 @@ Turn the switch on again to use it as before. Looma doesn't send the webhooks it
 ## Delete it
 
 1. Click **Integrations** in the sidebar, then choose the integration.
-2. Under **Connection**, click **Delete integration**.
+2. Under **Connection**, click **Delete integration**. For a Shopify store, open the **Looma app** tab
+   first.
 3. Read what stops, what stays, and what is left for you to do.
 4. Click **Delete integration**.
 
@@ -50,8 +51,9 @@ Some integrations need a step outside Looma:
   pasted its snippet into your theme.
 - **Chat widget**: remove the snippet from your site.
 
-When you delete a Shopify store, you can also tick **Also erase this store's customers from Looma**. That
-can't be undone either.
+Deleting a Shopify store ends its link to your customers. Everyone who wrote to you stays, with their
+conversations. After you uninstall the app, Looma also deletes the store's orders and the customer
+details that came from Shopify, unless another Looma app is on the store.
 
 ## If a connection needs attention
 
