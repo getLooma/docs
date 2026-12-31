@@ -25,6 +25,8 @@ You can leave and finish later. Until the app is installed on a store, **Integra
 4. Check that Shopify shows the same code as Looma, and approve.
 5. If your account has several Shopify organizations, choose the one your store belongs to. If Shopify refuses to create the app there, Looma tells you and you can choose again. To use that organization, ask its owner to let you develop apps.
 
+**Chose the wrong organization?** Until a store is connected, you can click **Switch organization** at the bottom of the setup page. The setup starts again from this step, and Looma keeps the app's name and your choices. The app already created stays in the first organization until you delete it there. If the right organization isn't in the list, click **Use another account** and sign in with the Shopify account it belongs to.
+
 Keep the app in Shopify. Deleting it disconnects your stores.
 
 ## 2. Choose the app's distribution
@@ -63,6 +65,8 @@ This step is required. The app's access then works only from Looma.
 
 1. Click **Install on your store**.
 2. Choose the store and approve the install.
+
+If you have no **Install on your store** button, open the app in your Dev Dashboard and click **Install app** on its **Installs** card. If your store isn't in that list, the app may be in another organization than your store: use **Switch organization**.
 
 Looma shows "Your store is connected." If Looma doesn't open after the install, open the app from **Apps** in your Shopify admin, under the name you gave it, to finish.
 
