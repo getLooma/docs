@@ -41,10 +41,14 @@ Conversations in [Spam](../spam-and-blocked-senders/) never show here, whatever 
 To find conversations by what was said, use the search box above the list. See
 [Search conversations](../search-conversations/).
 
-## Load more conversations
+## Move between pages
 
-The inbox lists 25 conversations at a time. When more match, click **Load more** below the list to
-add the next 25. Changing a filter starts the list again from the first page.
+The inbox shows as many conversations as fit your window. When more match, click **Next** and
+**Previous** below the list. Changing a filter starts the list again from the first page.
+
+To show a set number instead, choose **10** or **20** under **Rows**, or **Fit window** to go back.
+Your choice is remembered in your browser and applies to Looma's other lists too, such as customers
+and issues.
 
 ## Resize the columns
 

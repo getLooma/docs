@@ -18,7 +18,7 @@ is off in a new organization until an admin turns it on.
   message from a channel Looma doesn't connect. Enter the **Customer email** and the
   **Message**, and optionally the **Customer name** and a **Subject**, then click **Create
   conversation**. A logged conversation is a record: you can't send a message from it, unless the
-  customer writes in it later.
+  customer writes in it later. You can add [internal notes](../../inbox/internal-notes/).
 
 Everything in the inbox works without AI: you can open the conversation, reply to it,
 [set its status, assignee and priority](../../inbox/conversation-settings/) and

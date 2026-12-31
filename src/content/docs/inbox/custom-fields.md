@@ -37,8 +37,7 @@ type can't change later, so check them before you add.
 
 ## Fill in a value
 
-1. Open a conversation and click the **More** tab beside the messages. Your fields are under
-   **Fields**.
+1. Open a conversation and click the **Fields** tab beside the messages.
 2. Enter or choose the value, then click **Save** next to it.
 
 To clear a value, empty the box, or choose **None** in a dropdown, and click **Save**.
