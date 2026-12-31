@@ -12,7 +12,7 @@ the customer gets it.
 ## Before you start
 
 - The conversation came by email or through the chat widget. Other channels offer no attaching.
-- Photos, PDFs, text files, spreadsheets and Office documents are accepted. Looma decides a file's
+- Photos, videos (MP4 and iPhone MOV), PDFs, text files, spreadsheets and Office documents are accepted. Looma decides a file's
   type from its contents, not from its name.
 - A reply carries up to 10 files and 25 MB in all.
 
