@@ -23,7 +23,7 @@ You can leave and finish later. Until the app is installed on a store, **Integra
 2. Choose what Looma may do. Looma always reads your orders and customers. **Change orders** and **Read products** are optional, and you can change them later.
 3. Click **Create the app**, then **Sign in to Shopify**.
 4. Check that Shopify shows the same code as Looma, and approve.
-5. If your account has several Shopify organizations, choose the one your store belongs to. If Shopify refuses to create the app there, Looma tells you and you can choose again. To use that organization, ask its owner to let you develop apps.
+5. If your account has several Shopify organizations, choose the one your store belongs to. If your store's organization isn't in the list, it may belong to another Shopify account: click **Use another account** and sign in again. If Shopify refuses to create the app there, Looma tells you and you can choose again. To use that organization, ask its owner to let you develop apps.
 
 Keep the app in Shopify. Deleting it disconnects your stores.
 
@@ -65,6 +65,18 @@ This step is required. The app's access then works only from Looma.
 2. Choose the store and approve the install.
 
 Looma shows "Your store is connected." If Looma doesn't open after the install, open the app from **Apps** in your Shopify admin, under the name you gave it, to finish.
+
+## Switch to another Shopify organization
+
+If you created the app in the wrong Shopify organization, for example because your store isn't in the list when you install, you can start over in another one. You can do this until a store uses the app.
+
+1. Open the setup page of the unfinished app. Click **Finish setup** in **Integrations**.
+2. At the bottom of the page, click **Switch organization**.
+3. Read the message and click **Switch organization** to confirm, or **Keep it** to stay.
+
+The setup starts again from step 1, and you choose the organization your store belongs to. If Looma had already created the app, that app stays in the first organization, and you can delete it there.
+
+Looma can't switch while it is creating or updating the app, or once a store is installed on it.
 
 ## Connect another store
 
