@@ -42,6 +42,14 @@ Turning AI on for the organization doesn't change integrations you already conne
 You can turn AI on or off for any integration from its own settings page, with **AI for this
 connector**.
 
+### Chat on a Shopify store
+
+A chat on a connected Shopify store follows that store's own switch, not the chat widget's. The
+**AI settings** page says what each switch controls: the store's switch covers the chat on that
+store, and the chat widget's switch covers the chat on your website or app. Each Shopify store has
+its own switch. If a store's switch is off, the chat on that store gets no AI answers, suggested
+replies or analysis, even when the chat widget's switch is on.
+
 If you can't turn a switch on, get in touch with Looma.
 
 ## Turn AI off
@@ -63,7 +71,8 @@ A Shopify store is asked separately. See [Connect your Shopify store](../../inte
 ## What happens while AI is off
 
 - No new analysis or suggested reply for those conversations. The **Analysis**
-  panel says why, for example "AI is off for this organization."
+  panel says why, for example "AI is off for this organization." For a chat on a Shopify store,
+  it names the store whose switch is off.
 - A suggested reply that was waiting is no longer shown.
 - An analysis made earlier is still shown, marked "The analysis below is from before AI was turned
   off."
