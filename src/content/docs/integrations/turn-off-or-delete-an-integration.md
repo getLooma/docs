@@ -2,7 +2,7 @@
 title: Turn off or delete an integration
 description: Turn the chat widget or an API integration off for a while, or delete any integration from its page. Your conversations and customers stay in Looma.
 sidebar:
-  order: 11
+  order: 12
 ---
 
 Turn an integration off when you want it back later. Delete it when you don't.

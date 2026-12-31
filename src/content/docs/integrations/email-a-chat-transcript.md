@@ -2,7 +2,7 @@
 title: Email a chat transcript
 description: Send a chat widget conversation by email from the conversation page, and learn how visitors ask for their own copy.
 sidebar:
-  order: 9
+  order: 10
 ---
 
 A chat widget conversation can be emailed as a transcript. You can send one from the conversation page, and visitors can ask for their own from the chat. The email holds only what the visitor could see.

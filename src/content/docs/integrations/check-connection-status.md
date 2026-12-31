@@ -2,7 +2,7 @@
 title: Check the status of your connections
 description: The Integrations page shows each connection with one status in plain words, and a Shopify store's page lets an admin try again when updates failed.
 sidebar:
-  order: 10
+  order: 11
 ---
 
 The **Integrations** page lists your connections, each with one status: **Working**, **Needs attention**, **Setup not finished** or **Turned off**. When something needs your team, the connection says what and links to where you fix it.
