@@ -1,18 +1,18 @@
 ---
 title: Files in the chat widget
-description: Visitors can send pictures and documents in your chat, and you can send files back. Looma checks each one for malware; admins can turn this off.
+description: Visitors can send pictures, videos and documents in your chat, and you can send files back. Looma checks each one for malware; admins can turn this off.
 sidebar:
   order: 6
 ---
 
-Visitors can attach pictures, PDFs and documents to their messages in the chat widget, and you can
+Visitors can attach pictures, videos, PDFs and documents to their messages in the chat widget, and you can
 attach files to your replies. Looma checks each file for malware before anyone can open it. This is
 on by default, and admins can turn it off.
 
 ## What visitors can send
 
-- Up to 5 files with one message, and up to 10 MB for each file.
-- Photos, PDFs, text files, spreadsheets and Office documents. Looma decides a file's type from its
+- Up to 5 files with one message, and up to 25 MB for each file.
+- Photos, videos (MP4 and iPhone MOV), PDFs, text files, spreadsheets and Office documents. Looma decides a file's type from its
   contents, not from its name.
 
 A visitor clicks the paperclip in the chat, pastes a file or drags it onto the chat window. They can
@@ -24,9 +24,16 @@ again later.
 After a visitor sends a file, the chat shows **Checking…** next to it. A check usually takes less than
 a minute.
 
-- **The file is safe:** the visitor and your team can open it. Pictures show in the conversation.
+- **The file is safe:** the visitor and your team can open it. Pictures show in the conversation,
+  and videos play there.
 - **The file is blocked:** nobody can open it. The visitor sees "This file was blocked", and the
   conversation in Looma says why. A file with a password is blocked too, because Looma can't check it.
+
+## Play a video
+
+Click the round play button and the video plays in the conversation, for you and for the visitor. The
+download stays next to it. A video up to 10 MB shows its first picture before you play it; a bigger one
+loads only when someone plays it, to save phone data. If a browser can't play a video, it says so, and you can still download it.
 
 ## Who answers a message with a file
 
