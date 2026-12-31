@@ -39,6 +39,14 @@ Its setup shows "AI is on for this connector", with a link to its settings. Noti
 connectors, such as Linear, Slack notifications and Discord notifications, start with AI off.
 Turning AI on for the organization doesn't change integrations you already connected.
 
+Each integration has its own switch, and no two share one:
+
+- **A Shopify store's switch** covers the chat on that store. If you connected several stores, each
+  store's chat follows its own switch.
+- **The chat widget's switch** covers the chat on your other websites and apps.
+- A store chat that started before stores had their own switch (December 31, 2026) keeps following
+  the chat widget's switch.
+
 You can turn AI on or off for any integration from its own settings page, with **AI for this
 connector**.
 

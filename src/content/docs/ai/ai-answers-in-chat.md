@@ -12,7 +12,7 @@ turn it on for the chat widget. It is off until you do.
 ## Before you start
 
 - You need the admin role.
-- AI must be on for the chat widget. See [Turn AI on or off](../turn-ai-on-or-off/).
+- AI must be on for the chat widget or, for the chat on a Shopify store, for that store. See [Turn AI on or off](../turn-ai-on-or-off/).
 - Add and enable at least one [FAQ entry](../../self-service/faq-entries/). The AI answers only
   from your enabled entries.
 
@@ -26,6 +26,9 @@ turn it on for the chat widget. It is off until you do.
 With no limit, the AI keeps answering until it is unsure, the topic is one you always hand off,
 or the visitor asks for a person. A limit you saved earlier stays as it is. Chat widgets that
 used the old default of 3 answers now have no limit.
+
+These settings apply to every chat, on your website and on your Shopify stores. To stop the AI on one
+store only, turn off **AI for this connector** on that store's page.
 
 The AI settings page shows whether AI answers are on, for every member.
 

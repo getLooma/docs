@@ -52,6 +52,10 @@ A store you connect now approves this when you install the app. A store you conn
 
 Until then the store stays connected and the chat works as before, but it doesn't recognize signed-in customers.
 
+## Turn AI on or off for the store's chat
+
+Open the store under **Integrations** and use **AI for this connector**. It covers this store's chat only. See [Turn AI on or off](../../ai/turn-ai-on-or-off/).
+
 ## Turn the chat off
 
 In the theme editor, switch **Looma chat** off under **App embeds** and save.
