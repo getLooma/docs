@@ -30,6 +30,12 @@ No suggestion is offered while [AI is off](../turn-ai-on-or-off/) for the conver
 
 Looma records whether you sent the suggestion as written or edited it.
 
+## Fold a suggestion
+
+Click **AI suggestion** to fold the suggestion to one line and leave more room for the messages. You
+can still click **Use** without opening it. Click **AI suggestion** again to read it in full. New
+suggestions stay folded in your browser until you open one.
+
 ## Discard a suggestion
 
 Click **Discard**. The suggestion disappears and the reply box keeps its text.

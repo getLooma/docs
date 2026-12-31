@@ -75,7 +75,7 @@ recurring issue has 2 or more conversations. Issues you create by hand always sh
   browser for each organization, and **Reset to defaults** restores the starting columns.
 - On a phone or in a narrow window, the page shows a list without columns. Tap **Filters** to find
   **Show**, **Assigned to** and **Sort by**.
-- The list shows 20 issues at a time. Click **Load more** for the next 20.
+- The list shows as many issues as fit your window. Click **Next** below it for more.
 
 ## The trend over time
 

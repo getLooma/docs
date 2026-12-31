@@ -78,6 +78,12 @@ ruleset in `.github/rulesets/main.json` (phased, design.md D19). Every commit is
 (`git commit -s`, DCO). Pull requests from `drafts/` branches come from the Looma docs bot and
 are reviewed and merged by a maintainer like any other; the bot never merges.
 
+## Tests
+
+- **Every bug gets a regression test**, whoever found it and however small. Write the test first, watch
+  it fail for the bug's own reason, then fix the bug; the test stays. When no test can reach it, say so in
+  the pull request and what was checked by hand instead.
+
 ## Scope is owned by OpenSpec
 
 Every non-trivial change starts as an OpenSpec change under `openspec/changes/<name>/`
