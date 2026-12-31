@@ -28,7 +28,9 @@ AI work that fails because of Looma isn't counted.
 
 ## See what used your credits
 
-Open **Settings → AI usage**. You see the credits used since they last renewed, what used them and whether you are on track. **History** shows past months. A conversation's page shows admins the credits it used.
+Open **Settings → AI usage**. You see the credits used since they last renewed, what used them and whether you are on track. **History** shows past months.
+
+To find out why credits went up, click **Conversations**. It lists the ten conversations that used the most credits since they last renewed, and their share of the total. Click one to open it. A conversation's own page also shows admins the credits it used.
 
 ## Allow extra credits
 
