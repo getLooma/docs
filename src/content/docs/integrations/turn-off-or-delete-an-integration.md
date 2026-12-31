@@ -50,8 +50,8 @@ Some integrations need a step outside Looma:
   pasted its snippet into your theme.
 - **Chat widget**: remove the snippet from your site.
 
-When you delete a Shopify store, you can also tick **Also erase this store's customers from Looma**. That
-can't be undone either.
+Removing a Shopify app or deleting an integration ends its link to your customers. It never removes a
+customer. The same holds when you erase a helpdesk's imported conversations.
 
 ## If a connection needs attention
 
