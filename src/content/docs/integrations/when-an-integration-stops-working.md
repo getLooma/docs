@@ -2,7 +2,7 @@
 title: When an integration stops working
 description: Looma emails your admins once when a connection stops working and shows a notice until it's fixed. Find what each alert means and how to fix it.
 sidebar:
-  order: 12
+  order: 13
 ---
 
 Looma tells your admins when a connection stops working and someone has to fix it. Admins get one email for each problem, and see a notice at the top of Looma until it's fixed. Both have a button that opens the page where you fix it.

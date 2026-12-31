@@ -112,3 +112,4 @@
 /ai/ai-credits/
 /team/plans-and-billing/
 /inbox/internal-notes/
+/integrations/connect-whatsapp/

@@ -1,20 +1,20 @@
 ---
 title: Attach files to a reply
-description: Attach up to 10 files, 25 MB in all, to a reply by email or in the chat widget; Looma checks each file for malware before the customer gets it.
+description: Attach up to 10 files, 25 MB in all, to a reply by email or in the chat widget, or one file on WhatsApp; Looma checks each file for malware first.
 sidebar:
   order: 11
 ---
 
-On an email or chat widget conversation, you can attach files to your reply with the paperclip
+On an email, chat widget or WhatsApp conversation, you can attach files to your reply with the paperclip
 button, by pasting, or by dragging them onto the composer. Looma checks each file for malware before
 the customer gets it.
 
 ## Before you start
 
-- The conversation came by email or through the chat widget. Other channels offer no attaching.
+- The conversation came by email, through the chat widget or on WhatsApp. Other channels offer no attaching.
 - Photos, videos (MP4 and iPhone MOV), PDFs, text files, spreadsheets and Office documents are accepted. Looma decides a file's
   type from its contents, not from its name.
-- A reply carries up to 10 files and 25 MB in all.
+- A reply carries up to 10 files and 25 MB in all. WhatsApp has its own limits: see [On WhatsApp](#on-whatsapp).
 
 ## Attach files
 
@@ -27,11 +27,25 @@ the customer gets it.
 To drop a file, click **Remove** on its row. If an upload fails, the row says so and you can try it
 again.
 
+## On WhatsApp
+
+WhatsApp takes one file with each reply. Your text goes with it and can have up to 1,024 characters.
+
+| File     | Kinds                              | Up to |
+| -------- | ---------------------------------- | ----- |
+| Photo    | JPG, PNG                           | 5 MB  |
+| Video    | MP4                                | 16 MB |
+| Document | PDF, text, Word, Excel, PowerPoint | 25 MB |
+
+WhatsApp doesn't take iPhone MOV videos or HEIC photos. Save them as MP4 or JPG first. To send several files, send several replies.
+
+Some MP4 videos use a newer format that WhatsApp can't play, for example H.265 from a recent iPhone. Looma says so when you attach one. Export the video again as a standard MP4, with H.264 video and AAC sound.
+
 ## While files are checked
 
 You can send the reply before every check has finished.
 
-- **By email:** the message reads **Waiting for the file check**, and Looma sends the reply to the
+- **By email and on WhatsApp:** the message reads **Waiting for the file check**, and Looma sends the reply to the
   customer as soon as each file has its result.
 - **In the chat widget:** the visitor sees your text right away, and each file once it has passed.
 
