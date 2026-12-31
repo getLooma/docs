@@ -23,7 +23,7 @@ You can leave and finish later. Until the app is installed on a store, **Integra
 2. Choose what Looma may do. Looma always reads your orders and customers. **Change orders** and **Read products** are optional, and you can change them later.
 3. Click **Create the app**, then **Sign in to Shopify**.
 4. Check that Shopify shows the same code as Looma, and approve.
-5. If your account has several Shopify organizations, choose the one to create the app in.
+5. If your account has several Shopify organizations, choose the one your store belongs to. If Shopify refuses to create the app there, Looma tells you and you can choose again. To use that organization, ask its owner to let you develop apps.
 
 Keep the app in Shopify. Deleting it disconnects your stores.
 
