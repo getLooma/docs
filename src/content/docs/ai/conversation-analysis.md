@@ -37,8 +37,8 @@ organization." See [Turn AI on or off](../turn-ai-on-or-off/).
 | **Churn risk**           | How likely the customer is to stop being a customer because of this conversation: stop buying, cancel, or switch provider |
 | **Confidence**           | How sure the analysis is of itself; it is lower for short, unclear or partly hidden conversations                         |
 
-The language and the four scores are in the conversation's **More** tab, under **Analysis scores**. The
-rest is in the **Summary** tab.
+The **Summary** tab holds the whole analysis, including the language and the scores. The scores,
+rule activity, merges and AI usage take little room there.
 
 Urgency, frustration, churn risk and confidence are shown as a percentage with a bar. For the
 first three, a higher value is more serious, and the bar turns from the accent colour to amber,

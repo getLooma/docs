@@ -41,10 +41,12 @@ Conversations in [Spam](../spam-and-blocked-senders/) never show here, whatever 
 To find conversations by what was said, use the search box above the list. See
 [Search conversations](../search-conversations/).
 
-## Load more conversations
+## Page through conversations
 
-The inbox lists 25 conversations at a time. When more match, click **Load more** below the list to
-add the next 25. Changing a filter starts the list again from the first page.
+The inbox shows as many conversations as fit in your window, and 10 on a phone. When more match,
+**Previous** and **Next** below the list move between pages, and the list says which rows you see.
+Under **Rows**, choose **Fit window**, **10** or **20**. Your browser remembers the choice for every
+list. Changing a filter starts the list again from the first page.
 
 ## Resize the columns
 

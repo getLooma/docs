@@ -49,8 +49,8 @@ Removing someone as a lead, or from the team, ends their access at once.
 
 Before scoring starts, every member gets an email that names the start date, the criteria, who
 sees scores and how long they are kept. The app also shows a notice, with a **How Auto QA works**
-link, until each member clicks **Got it**. The **How Auto QA works** section on the **Quality**
-page always repeats these facts.
+link, until each member clicks **Got it**. The **Quality** page links to this page from its
+heading, so the facts stay one click away.
 
 When an admin names the first lead in an organization whose members were told only that admins
 see everyone's scores, every member gets a second email about leads, and the notice appears
