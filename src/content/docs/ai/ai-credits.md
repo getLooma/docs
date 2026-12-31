@@ -30,6 +30,12 @@ AI work that fails because of Looma isn't counted.
 
 Open **Settings → AI usage**. You see the credits used since they last renewed, what used them and whether you are on track. **History** shows past months. A conversation's page shows admins the credits it used.
 
+### Find the conversations that used the most
+
+Open the **Conversations** tab to see the ten conversations that used the most credits in the current month, the most first. Each row shows the conversation, its customer, the credits it used and its share of all credits. Click a conversation to open it.
+
+The list counts only the AI work done on each conversation. Work that isn't about one conversation, such as survey comment summaries, is left out.
+
 ## Allow extra credits
 
 Extra credits cost $10 per 1,000. They are off until an admin allows them, and need a paid plan.
