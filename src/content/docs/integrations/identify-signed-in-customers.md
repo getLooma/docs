@@ -22,7 +22,7 @@ widget. Looma checks the signature, so a visitor can't pretend to be somebody el
 
 1. Click **Integrations** in the sidebar, then **Chat widget** under **Connections**.
 2. Under **Signed-in customers**, click **Create a sign-in key**.
-3. Click **Copy key** and store the key on your server. Looma shows it only once.
+3. Click the copy icon next to the key and store the key on your server. Looma shows it only once.
 
 :::caution
 Anyone who has the key can pretend to be any of your customers. Never put it in a page, an app or a

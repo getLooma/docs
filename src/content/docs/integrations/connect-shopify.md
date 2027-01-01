@@ -53,7 +53,7 @@ Looma checks with Shopify and finishes setting up the app, which can take a few 
 
 This step is required. The app's access then works only from Looma.
 
-1. Click **Copy the addresses**.
+1. Click the copy icon next to the addresses.
 2. Open the Looma app in your Dev Dashboard, then **Settings**.
 3. In the **IP allowlist** section, click **Create policy**. If the app already has a policy, open that one.
 4. Click **Add rule**, paste the addresses, then click **Add rule** again.
