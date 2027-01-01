@@ -68,7 +68,7 @@ Give some customers faster targets, for example by their plan or membership tier
 customers share.
 
 1. In the policy, choose it under **Customer metafield**. A metaobject's fields are named after it, such as
-   **Team → Tier**. If you have none yet, click **Define a metafield**.
+   **Team → Tier** or **Company → Contracts → Renewal date**. When a customer has several, one that fits is enough. If you have none yet, click **Define a metafield**.
 2. Choose how to compare it. The choices depend on its type:
    - text or dropdown: **is one of**, with up to 20 values, or **has a value**;
    - number: **is at least**, **is at most** or **has a value**;

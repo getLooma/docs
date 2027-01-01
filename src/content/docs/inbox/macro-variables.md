@@ -30,7 +30,9 @@ A macro can also use your own metadata. Type the placeholder in the reply, with 
   `order_size`;
 - `{{customer.metafield.plan}}` for the [metafield](../metafields/) with the key `plan`;
 - `{{customer.metafield.team.tier}}` for the field `tier` of the customer's `team`, a
-  [metaobject](../metaobjects/).
+  [metaobject](../metaobjects/);
+- `{{customer.metafield.company.contracts.name}}` for the names of the `contracts` the customer's `company`
+  [connects to](../metaobjects/#connect-metaobjects-to-each-other). Several are separated by commas, up to 10.
 
 ## Where the values come from
 

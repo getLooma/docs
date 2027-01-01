@@ -253,6 +253,8 @@ type Conversation @access(scope: "read_conversations") {
   imported: Boolean!
   "Whether it is in Spam: your team marked it, or its sender is blocked. It is deleted after 30 days."
   isSpam: Boolean!
+  "The conversation its messages are in, when your team merged it into another. It has no messages itself."
+  mergedIntoId: ID
   createdAt: DateTime!
   updatedAt: DateTime!
   resolvedAt: DateTime
@@ -299,6 +301,7 @@ enum Channel {
   DISCORD
   MESSENGER
   INSTAGRAM
+  WHATSAPP
   "Text messages."
   PHONE
   "An API integration."
@@ -682,13 +685,18 @@ type Metafield @access(scope: "read_customers") {
   key: String!
   """
   A number or a date is written as text, such as `42` or `2027-01-15`. For a
-  link to a metaobject it is the metaobject's `externalId`.
+  link to a metaobject it is the metaobject's `externalId`, the newest one's
+  when the customer has several.
   """
   value: String!
+  "The `externalId` of every metaobject a link is to, the newest first. For any other metafield, its one value."
+  values: [String!]!
   "The definition of this key: `mfd_…`, or `mod_…` for a link to a metaobject. Null while the key has none."
   definitionId: ID
-  "The metaobject this links to, such as the customer's company. Null for any other metafield."
+  "The metaobject this links to, such as the customer's company, the newest one when there are several. Null for any other metafield."
   metaobject: Metaobject @embedded
+  "Every metaobject this links to, the newest first. Empty for any other metafield."
+  metaobjects: [Metaobject!]! @embedded
   "Where the value came from."
   source: MetafieldSource!
   updatedAt: DateTime!
@@ -729,6 +737,8 @@ enum MetafieldType {
   DROPDOWN
   "A day, written as `2027-01-15`."
   DATE
+  "A connection to other metaobjects. Only a field of a metaobject definition has this type."
+  METAOBJECT
 }
 
 input MetafieldsSetInput {
@@ -746,6 +756,12 @@ input CustomerMetafieldInput {
   definitionId: ID
   "For a link, the metaobject's `externalId`; you can send the metaobject itself later. Null clears it."
   value: String
+  """
+  For a link, in place of `value`: the `externalId` of each metaobject the
+  customer has, up to 100. They replace the ones you sent before, and an empty
+  list clears them. More than one needs a definition with `many`.
+  """
+  values: [String!]
 }
 
 type MetafieldsSetPayload {
@@ -772,6 +788,12 @@ input MetafieldInput {
   definitionId: ID
   "For a link, the metaobject's `externalId`; you can send the metaobject itself later. Null clears it."
   value: String
+  """
+  For a link, in place of `value`: the `externalId` of each metaobject the
+  customer has, up to 100. They replace the ones you sent before, and an empty
+  list clears them. More than one needs a definition with `many`.
+  """
+  values: [String!]
 }
 
 input MetafieldDefinitionCreateInput {
@@ -844,8 +866,13 @@ type Metaobject @access(scope: "read_customers") {
 "One value of a metaobject, by its field's key."
 type MetaobjectField @access(scope: "read_customers") {
   key: String!
-  "A number or a date is written as text, such as `42` or `2027-01-15`."
+  """
+  A number or a date is written as text, such as `42` or `2027-01-15`. For a
+  connection it is the newest connected metaobject's `externalId`.
+  """
   value: String!
+  "The `externalId` of every metaobject a connection is to, the newest first. For any other field, its one value."
+  values: [String!]!
   "Where the value came from."
   source: MetafieldSource!
   updatedAt: DateTime!
@@ -865,6 +892,8 @@ type MetaobjectDefinition @access(scope: "read_customers") {
   key: String!
   name: String!
   description: String!
+  "Whether a customer may have several, such as deals."
+  many: Boolean!
   "From 1 to 20."
   fields: [MetaobjectFieldDefinition!]! @embedded
 }
@@ -877,6 +906,10 @@ type MetaobjectFieldDefinition @access(scope: "read_customers") {
   type: MetafieldType!
   "The values a dropdown takes. Empty for the other types."
   options: [String!]!
+  "The key of the definition a METAOBJECT field connects to. Null for the other types."
+  connectsTo: String
+  "Whether a METAOBJECT field connects to several."
+  many: Boolean!
   "Whether conversations show it without opening Show all."
   pinned: Boolean!
 }
@@ -888,6 +921,8 @@ input MetaobjectDefinitionCreateInput {
   name: String!
   "Up to 200 characters."
   description: String
+  "Whether a customer may have several, such as deals. False when left out."
+  many: Boolean
   "From 1 to 20. A field with the key `name` is what your team sees a metaobject by."
   fields: [MetaobjectFieldDefinitionCreateInput!]!
 }
@@ -903,6 +938,10 @@ input MetaobjectFieldDefinitionCreateInput {
   type: MetafieldType!
   "The values a dropdown takes, from 1 to 50."
   options: [String!]
+  "For the type METAOBJECT, the key of the definition to connect to, this one's own included. It never changes."
+  connectsTo: String
+  "For the type METAOBJECT, whether it connects to several. False when left out."
+  many: Boolean
   "True when left out."
   pinned: Boolean
 }
@@ -919,6 +958,8 @@ input MetaobjectDefinitionUpdateInput {
   id: ID!
   name: String
   description: String
+  "False is refused while a customer has several."
+  many: Boolean
   "Fields to add."
   fieldsCreate: [MetaobjectFieldDefinitionCreateInput!]
   "Fields to change, by their key."
@@ -934,6 +975,8 @@ input MetaobjectFieldDefinitionUpdateInput {
   description: String
   "Every value the dropdown takes from now on. One in use cannot be left out."
   options: [String!]
+  "For a field of the type METAOBJECT. False is refused while a metaobject connects to several."
+  many: Boolean
   pinned: Boolean
 }
 
@@ -975,8 +1018,14 @@ input MetaobjectInput {
 input MetaobjectFieldInput {
   "The key of one of the definition's fields."
   key: String!
-  "Null clears it."
+  "For a connection, the metaobject's `externalId`; you can send the metaobject itself later. Null clears it."
   value: String
+  """
+  For a connection, in place of `value`: the `externalId` of each metaobject it
+  is to, up to 100. They replace the ones you sent before, and an empty list
+  clears them. More than one needs a field with `many`.
+  """
+  values: [String!]
 }
 
 type MetaobjectsUpsertPayload {

@@ -57,8 +57,8 @@ your team changed by hand.
 You don't have to define a metafield before you send it. Looma keeps the value as text and shows it to your
 team. To use it in SLA targets, rules, filters and macros, define it:
 
-1. Go to **Settings → Metadata** and find it under **Without a definition**.
-2. Click **Define**, choose the type and save.
+1. Go to **Settings → Metadata**. It's at the top of the list, marked **Not defined**.
+2. Click its row, choose the type and save.
 
 Values that fit the type are ready to use at once. Looma keeps the ones that don't, unused, until your system
 sends them again.
@@ -72,7 +72,9 @@ sends them again.
 
 ## Edit or delete a metafield
 
-- Click **Edit** to change the name, the description or a dropdown's allowed values. A value in use can't be
+Go to **Settings → Metadata** and click the metafield's row.
+
+- Change the name, the description or a dropdown's allowed values, then click **Save**. A value in use can't be
   removed or renamed. Add a new one next to it.
 - Click **Delete** to remove the definition. You choose whether to keep your customers' values as text or
   delete them too.

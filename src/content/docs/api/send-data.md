@@ -98,6 +98,16 @@ A [metaobject](/inbox/metaobjects/) is something several customers share, such a
 To link a customer to it, set the metafield with the definition's key to its `externalId`. In the example above,
 `"key": "team", "value": "t-9"` puts Jane in Red squad. You can send the two in either order.
 
+Where a customer may have several, send a list in `values` instead. It replaces the list you sent before, and an
+empty one clears it:
+
+```json
+{ "key": "contract", "values": ["c-1", "c-2"] }
+```
+
+A field that [connects to another metaobject](/inbox/metaobjects/#connect-metaobjects-to-each-other) takes an
+`externalId` in `value`, or up to 100 in `values`, the same way.
+
 ## Check what was kept
 
 Looma answers right away with a job, and works through your data after. Ask for the
