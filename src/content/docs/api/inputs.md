@@ -131,6 +131,9 @@ A value to set on a customer Looma knows. Give `key` or `definitionId`, not both
 - **`value`** `String`
 
   For a link, the metaobject's `externalId`; you can send the metaobject itself later. Null clears it.
+- **`values`** `[String!]`
+
+  For a link, in place of `value`: the `externalId` of each metaobject the customer has, up to 100. They replace the ones you sent before, and an empty list clears them. More than one needs a definition with `many`.
 
 </div>
 
@@ -287,6 +290,9 @@ A value to set on a customer you send. Give `key` or `definitionId`, not both.
 - **`value`** `String`
 
   For a link, the metaobject's `externalId`; you can send the metaobject itself later. Null clears it.
+- **`values`** `[String!]`
+
+  For a link, in place of `value`: the `externalId` of each metaobject the customer has, up to 100. They replace the ones you sent before, and an empty list clears them. More than one needs a definition with `many`.
 
 </div>
 
@@ -313,6 +319,9 @@ A value to set on a customer you send. Give `key` or `definitionId`, not both.
 - **`description`** `String`
 
   Up to 200 characters.
+- **`many`** `Boolean`
+
+  Whether a customer may have several, such as deals. False when left out.
 - **`fields`** [`[MetaobjectFieldDefinitionCreateInput!]!`](/api/inputs/#metaobjectfielddefinitioncreateinput) _Required_
 
   From 1 to 20. A field with the key `name` is what your team sees a metaobject by.
@@ -338,6 +347,9 @@ A value to set on a customer you send. Give `key` or `definitionId`, not both.
   Starts with `mod_`.
 - **`name`** `String`
 - **`description`** `String`
+- **`many`** `Boolean`
+
+  False is refused while a customer has several.
 - **`fieldsCreate`** [`[MetaobjectFieldDefinitionCreateInput!]`](/api/inputs/#metaobjectfielddefinitioncreateinput)
 
   Fields to add.
@@ -382,6 +394,12 @@ A value to set on a customer you send. Give `key` or `definitionId`, not both.
 - **`options`** `[String!]`
 
   The values a dropdown takes, from 1 to 50.
+- **`connectsTo`** `String`
+
+  For the type METAOBJECT, the key of the definition to connect to, this one's own included. It never changes.
+- **`many`** `Boolean`
+
+  For the type METAOBJECT, whether it connects to several. False when left out.
 - **`pinned`** `Boolean`
 
   True when left out.
@@ -400,6 +418,9 @@ A value to set on a customer you send. Give `key` or `definitionId`, not both.
 - **`options`** `[String!]`
 
   Every value the dropdown takes from now on. One in use cannot be left out.
+- **`many`** `Boolean`
+
+  For a field of the type METAOBJECT. False is refused while a metaobject connects to several.
 - **`pinned`** `Boolean`
 
 </div>
@@ -415,7 +436,10 @@ A value to set on a metaobject.
   The key of one of the definition's fields.
 - **`value`** `String`
 
-  Null clears it.
+  For a connection, the metaobject's `externalId`; you can send the metaobject itself later. Null clears it.
+- **`values`** `[String!]`
+
+  For a connection, in place of `value`: the `externalId` of each metaobject it is to, up to 100. They replace the ones you sent before, and an empty list clears them. More than one needs a field with `many`.
 
 </div>
 

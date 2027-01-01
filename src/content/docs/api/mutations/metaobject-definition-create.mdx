@@ -34,6 +34,9 @@ Defines a metaobject: something several customers share, such as a company, and 
 - **`description`** `String`
 
   Up to 200 characters.
+- **`many`** `Boolean`
+
+  Whether a customer may have several, such as deals. False when left out.
 - **`fields`** [`[MetaobjectFieldDefinitionCreateInput!]!`](/api/inputs/#metaobjectfielddefinitioncreateinput) _Required_
 
   From 1 to 20. A field with the key `name` is what your team sees a metaobject by.

@@ -143,6 +143,9 @@ A conversation with a customer, on any channel.
 - **`isSpam`** `Boolean!`
 
   Whether it is in Spam: your team marked it, or its sender is blocked. It is deleted after 30 days.
+- **`mergedIntoId`** `ID`
+
+  The conversation its messages are in, when your team merged it into another. It has no messages itself.
 - **`createdAt`** [`DateTime!`](/api/enums/#datetime)
 - **`updatedAt`** [`DateTime!`](/api/enums/#datetime)
 - **`resolvedAt`** [`DateTime`](/api/enums/#datetime)
@@ -587,13 +590,19 @@ One value your organization keeps about a customer, by its key.
 - **`key`** `String!`
 - **`value`** `String!`
 
-  A number or a date is written as text, such as `42` or `2027-01-15`. For a link to a metaobject it is the metaobject's `externalId`.
+  A number or a date is written as text, such as `42` or `2027-01-15`. For a link to a metaobject it is the metaobject's `externalId`, the newest one's when the customer has several.
+- **`values`** `[String!]!`
+
+  The `externalId` of every metaobject a link is to, the newest first. For any other metafield, its one value.
 - **`definitionId`** `ID`
 
   The definition of this key: `mfd_…`, or `mod_…` for a link to a metaobject. Null while the key has none.
 - **`metaobject`** [`Metaobject`](/api/objects/#metaobject)
 
-  The metaobject this links to, such as the customer's company. Null for any other metafield.
+  The metaobject this links to, such as the customer's company, the newest one when there are several. Null for any other metafield.
+- **`metaobjects`** [`[Metaobject!]!`](/api/objects/#metaobject)
+
+  Every metaobject this links to, the newest first. Empty for any other metafield.
 - **`source`** [`MetafieldSource!`](/api/enums/#metafieldsource)
 
   Where the value came from.
@@ -761,6 +770,9 @@ What a metaobject is: its name, its key and its fields.
   It names the definition in every request, and is the key of the metafield that links a customer to one.
 - **`name`** `String!`
 - **`description`** `String!`
+- **`many`** `Boolean!`
+
+  Whether a customer may have several, such as deals.
 - **`fields`** [`[MetaobjectFieldDefinition!]!`](/api/objects/#metaobjectfielddefinition)
 
   From 1 to 20.
@@ -834,7 +846,10 @@ One value of a metaobject, by its field's key.
 - **`key`** `String!`
 - **`value`** `String!`
 
-  A number or a date is written as text, such as `42` or `2027-01-15`.
+  A number or a date is written as text, such as `42` or `2027-01-15`. For a connection it is the newest connected metaobject's `externalId`.
+- **`values`** `[String!]!`
+
+  The `externalId` of every metaobject a connection is to, the newest first. For any other field, its one value.
 - **`source`** [`MetafieldSource!`](/api/enums/#metafieldsource)
 
   Where the value came from.
@@ -861,6 +876,12 @@ A field of a metaobject definition.
 - **`options`** `[String!]!`
 
   The values a dropdown takes. Empty for the other types.
+- **`connectsTo`** `String`
+
+  The key of the definition a METAOBJECT field connects to. Null for the other types.
+- **`many`** `Boolean!`
+
+  Whether a METAOBJECT field connects to several.
 - **`pinned`** `Boolean!`
 
   Whether conversations show it without opening Show all.

@@ -87,7 +87,8 @@ rules. Add either claim next to `name`:
   [metafields](../../inbox/metafields/).
 - **`metaobjects`** link the customer to something several customers share. Define it in **Settings →
   Metadata** first, then use its key. `id` is your own id for it, and `fields` is optional. See
-  [metaobjects](../../inbox/metaobjects/).
+  [metaobjects](../../inbox/metaobjects/). Where a customer may have several, send a list of them, such as
+  `contract: [{ id: 'c-1' }, { id: 'c-2' }]`.
 
 Send `null` to clear a metafield or remove a link. What you leave out keeps its value. Looma updates them each
 time the customer sends a message. A key or value Looma can't use is left out, and the message still

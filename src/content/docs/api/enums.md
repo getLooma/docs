@@ -56,6 +56,7 @@ Where a conversation takes place.
 - **`DISCORD`**
 - **`MESSENGER`**
 - **`INSTAGRAM`**
+- **`WHATSAPP`**
 - **`PHONE`**
 
   Text messages.
@@ -231,6 +232,9 @@ Who wrote a message you send.
 - **`DATE`**
 
   A day, written as `2027-01-15`.
+- **`METAOBJECT`**
+
+  A connection to other metaobjects. Only a field of a metaobject definition has this type.
 
 </div>
 

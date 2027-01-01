@@ -90,7 +90,7 @@ can set it when a reply is sent. Its status and assignee are set the same ways.
 [metafield](../metafields/) or a [metaobject](../metaobjects/).
 
 1. Under **Field**, choose what to filter by. A metaobject's fields are named after it, such as **Team →
-   Tier**.
+   Tier** or **Company → Contracts → Renewal date**.
 2. Choose a **Condition**, such as **is** or **is at least**, and enter the **Value**.
 3. Click **Add condition**.
 

@@ -18,11 +18,11 @@ For a detail about the customer, which follows them into every conversation, use
 
 ## Add a field
 
-1. Go to **Settings → Metadata** and find **Conversation fields**.
+1. Go to **Settings → Metadata**, open **Conversation fields** and click **Add a field**.
 2. Enter a **Label** of up to 60 characters. This is the name your team sees.
 3. Leave **Key** empty to use the one Looma makes from the label, or enter your own. Macros and the
    [Looma API](../../api/) use the key.
-4. Choose a **Type**. For a dropdown, enter its **Options**, separated by commas.
+4. Choose a **Type**. For a dropdown, enter its **Options, one per line**.
 5. Click **Add field**.
 
 | Type         | Holds                                     |
@@ -44,10 +44,12 @@ To clear a value, empty the box, or choose **None** in a dropdown, and click **S
 
 ## Edit or archive
 
-- Click **Edit** to change the label or a dropdown's options. An option in use can't be removed or
+Go to **Settings → Metadata**, open **Conversation fields** and click the field's row.
+
+- Change the label or a dropdown's options, then click **Save**. An option in use can't be removed or
   renamed. Add a new one next to it.
 - Click **Archive** to stop using a field. Values already recorded stay on their conversations, and
-  can't be changed. Click **Restore** to use it again.
+  can't be changed. To use it again, click its row, then **Restore**.
 
 ## Where you can use them
 
