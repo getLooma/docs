@@ -113,3 +113,4 @@
 /team/plans-and-billing/
 /inbox/internal-notes/
 /integrations/connect-whatsapp/
+/inbox/rules-that-wait/
