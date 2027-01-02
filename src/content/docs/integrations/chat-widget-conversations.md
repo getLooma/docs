@@ -73,6 +73,7 @@ snippet, visitors can't send messages. Conversations already in your inbox stay 
 ## Related
 
 - [Add the chat widget to your website](../add-the-chat-widget/)
+- [Read and "is writing" in the chat](../read-and-writing-in-chat/)
 - [Find a customer and their conversations](../../inbox/customers/)
 - [Filter the inbox](../../inbox/filter-the-inbox/)
 - [Set a conversation's status, assignee and priority](../../inbox/conversation-settings/)
